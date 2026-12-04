@@ -1,0 +1,3456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Personal Growth, Nutrition &amp; Study Hub — Step 7</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(155deg, #eef2ff 0%, #f8fafc 55%, #ecfdf5 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      padding: 20px 12px 48px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        padding: 28px 28px;
+      }
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #4f46e5;
+      background: #eef2ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .date-label {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .header-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .start-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #4338ca;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .save-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Journey Banner */
+    .journey-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+      border: 1px solid #c7d2fe;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: #312e81;
+    }
+
+    .journey-banner strong {
+      color: #1e1b4b;
+    }
+
+    .journey-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid #c7d2fe;
+      background: #ffffff;
+      color: #4338ca;
+      font-size: 0.76rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .mini-btn:hover,
+    .mini-btn.active {
+      background: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+
+    .date-picker-mini {
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid #c7d2fe;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 0.78rem;
+      font-family: inherit;
+      font-weight: 600;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: #475569;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      color: #0f172a;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: #4f46e5;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* Focus Study Timer */
+    .timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      margin-bottom: 16px;
+    }
+
+    .timer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .timer-clock {
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: #38bdf8;
+      min-width: 76px;
+    }
+
+    .timer-meta {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    .timer-meta strong {
+      color: #ffffff;
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 0.76rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .timer-btn:hover {
+      background: #334155;
+    }
+
+    .timer-btn.primary {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    .timer-btn.primary:hover {
+      background: #059669;
+    }
+
+    .timer-btn.active-preset {
+      background: #4f46e5;
+      border-color: #6366f1;
+      color: #ffffff;
+    }
+
+    /* Unique Personal Dashboard */
+    .hero-score-card {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0f766e 100%);
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .hero-score-left {
+      flex: 1 1 240px;
+    }
+
+    .hero-kicker {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a5b4fc;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero-insight {
+      font-size: 0.84rem;
+      color: #e0e7ff;
+      line-height: 1.45;
+    }
+
+    .score-ring-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 12px 16px;
+      border-radius: 14px;
+    }
+
+    .score-big {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #34d399;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-sub {
+      font-size: 0.75rem;
+      color: #e2e8f0;
+      line-height: 1.3;
+    }
+
+    .dash-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .dash-kpi {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .dash-kpi-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .dash-kpi-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 3px;
+    }
+
+    .dash-kpi-sub {
+      font-size: 0.72rem;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .charts-two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 700px) {
+      .charts-two-col {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    .chart-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .chart-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chart-card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .chart-range-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #4f46e5;
+      background: #eef2ff;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 220px;
+      width: 100%;
+    }
+
+    .week-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      background: #ffffff;
+    }
+
+    .week-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .week-table th,
+    .week-table td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid #f1f5f9;
+      white-space: nowrap;
+    }
+
+    .week-table th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      font-size: 0.74rem;
+    }
+
+    .week-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .week-table tr.is-active-row {
+      background: #eef2ff;
+    }
+
+    .mini-status {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .mini-status.good {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .mini-status.warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* Mode bar & Progress box */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .mode-badge.weekday {
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+    }
+
+    .mode-badge.weekend {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .progress-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: #334155;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-percent {
+      font-weight: 700;
+      color: #10b981;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.indigo {
+      background: linear-gradient(90deg, #4f46e5, #818cf8);
+    }
+
+    .progress-fill.sky {
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+    }
+
+    .progress-fill.amber {
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+    }
+
+    .progress-fill.teal {
+      background: linear-gradient(90deg, #0d9488, #2dd4bf);
+    }
+
+    /* Forms */
+    .add-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .time-input {
+      width: 118px;
+      padding: 10px 9px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    .time-input:focus,
+    .add-input:focus,
+    .select-input:focus,
+    .textarea-input:focus {
+      border-color: #4f46e5;
+      background: #ffffff;
+    }
+
+    .add-input,
+    .select-input {
+      flex: 1 1 155px;
+      min-width: 0;
+      padding: 10px 13px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .select-input {
+      flex: 0 1 155px;
+    }
+
+    .add-btn {
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: #ffffff;
+      background: #4f46e5;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .add-btn:hover {
+      background: #4338ca;
+    }
+
+    .add-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Habit & Meal lists */
+    .habit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .habit-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .habit-item {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: #0f172a;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .habit-item:hover {
+      border-color: #c7d2fe;
+      background: #fafaff;
+    }
+
+    .habit-item.done {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .checkbox-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #ffffff;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .habit-item.done .checkbox-circle {
+      background: #10b981;
+      border-color: #10b981;
+    }
+
+    .check-icon {
+      width: 13px;
+      height: 13px;
+      stroke: #ffffff;
+      stroke-width: 3;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.15s, transform 0.15s;
+    }
+
+    .habit-item.done .check-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .time-chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #4338ca;
+      background: #eef2ff;
+      padding: 4px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .habit-item.done .time-chip {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .habit-name {
+      flex: 1 1 180px;
+      min-width: 0;
+      font-weight: 500;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .habit-sub {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 400;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .habit-item.done .habit-name {
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    .habit-item.done .habit-sub {
+      text-decoration: none;
+    }
+
+    .day-type-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .day-type-tag.weekday {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .day-type-tag.weekend {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .day-type-tag.daily {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .meal-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #0f766e;
+      flex-shrink: 0;
+    }
+
+    .streak-pill {
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #64748b;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .icon-btn.edit:hover {
+      background: #eef2ff;
+      color: #4338ca;
+      border-color: #c7d2fe;
+    }
+
+    .all-done-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .all-done-banner.visible {
+      display: block;
+    }
+
+    /* Nutrition weight log bar */
+    .weight-card {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%);
+      border: 1px solid #99f6e4;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: #115e59;
+    }
+
+    .weight-form {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .weight-input {
+      width: 96px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #5eead4;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    /* Syllabus Modules */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: #ffffff;
+    }
+
+    .today-study-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .module-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+    }
+
+    .module-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .module-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .module-meta {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #4f46e5;
+      background: #eef2ff;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .topic-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .topic-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: #0f172a;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .topic-btn:hover {
+      border-color: #c7d2fe;
+    }
+
+    .topic-btn.done {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .topic-btn.done .checkbox-circle {
+      background: #10b981;
+      border-color: #10b981;
+    }
+
+    .topic-btn.done .check-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .topic-btn.done .habit-name {
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    .topic-date {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #15803d;
+      background: #dcfce7;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Night Ritual */
+    .gratitude-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fde68a;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .gratitude-card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    .gratitude-sub {
+      font-size: 0.84rem;
+      color: #78350f;
+      margin-bottom: 12px;
+    }
+
+    .textarea-input {
+      width: 100%;
+      min-height: 82px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1.5px solid #fcd34d;
+      border-radius: 12px;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .gratitude-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gratitude-status {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #92400e;
+    }
+
+    .gratitude-history {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gratitude-entry {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      color: #451a03;
+    }
+
+    .gratitude-entry strong {
+      display: block;
+      font-size: 0.75rem;
+      color: #b45309;
+      margin-bottom: 2px;
+    }
+
+    .affirmation-group {
+      margin-bottom: 16px;
+    }
+
+    .affirmation-group-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .aff-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .aff-edit-wrap {
+      display: flex;
+      flex: 1;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Quit Bad Habits */
+    .quit-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    .quit-card {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+
+    .quit-card.clean-today {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .quit-card.slipped-today {
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+
+    .quit-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .quit-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .quit-note {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .quit-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .metric-tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .metric-tag.green {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .seven-day-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .seven-day-label {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-right: 4px;
+    }
+
+    .day-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #64748b;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .day-dot.clean {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    .day-dot.slip {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .quit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-clean {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #10b981;
+      color: #ffffff;
+      font-size: 0.83rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-clean:hover {
+      background: #059669;
+    }
+
+    .btn-slip {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid #fecaca;
+      background: #ffffff;
+      color: #b91c1c;
+      font-size: 0.83rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-slip:hover {
+      background: #fee2e2;
+    }
+
+    /* Backup Footer */
+    .backup-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .backup-info {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .backup-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .backup-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .backup-btn:hover {
+      background: #eef2ff;
+      border-color: #a5b4fc;
+      color: #3730a3;
+    }
+
+    .backup-status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #047857;
+      margin-left: 6px;
+    }
+
+    .backup-status.error {
+      color: #b91c1c;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.9rem;
+      padding: 20px 10px;
+    }
+
+    .theme-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .theme-btn:hover {
+      background: #eef2ff;
+      color: #3730a3;
+      border-color: #a5b4fc;
+    }
+
+    /* Dark Mode Theme */
+    body.dark {
+      background: linear-gradient(155deg, #0b1120 0%, #0f172a 60%, #06211c 100%);
+      color: #f1f5f9;
+    }
+
+    body.dark .app-shell {
+      background: #111827;
+      border-color: #1f2937;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    body.dark .header h1,
+    body.dark .dash-kpi-val,
+    body.dark .chart-card-title,
+    body.dark .module-title,
+    body.dark .affirmation-group-title,
+    body.dark .quit-name,
+    body.dark .stat-value {
+      color: #f8fafc;
+    }
+
+    body.dark .date-label,
+    body.dark .dash-kpi-label,
+    body.dark .dash-kpi-sub,
+    body.dark .habit-sub,
+    body.dark .quit-note,
+    body.dark .stat-label,
+    body.dark .backup-info,
+    body.dark .seven-day-label,
+    body.dark .empty-msg {
+      color: #94a3b8;
+    }
+
+    body.dark .step-badge,
+    body.dark .start-pill,
+    body.dark .chart-range-label,
+    body.dark .module-meta {
+      background: #1e1b4b;
+      color: #a5b4fc;
+      border-color: #312e81;
+    }
+
+    body.dark .save-pill {
+      background: #064e3b;
+      color: #6ee7b7;
+      border-color: #065f46;
+    }
+
+    body.dark .theme-btn {
+      background: #1f2937;
+      color: #e2e8f0;
+      border-color: #374151;
+    }
+
+    body.dark .journey-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #172554 100%);
+      border-color: #312e81;
+      color: #c7d2fe;
+    }
+
+    body.dark .journey-banner strong {
+      color: #ffffff;
+    }
+
+    body.dark .mini-btn,
+    body.dark .date-picker-mini,
+    body.dark .filter-pill,
+    body.dark .backup-btn,
+    body.dark .icon-btn {
+      background: #1f2937;
+      color: #e2e8f0;
+      border-color: #374151;
+    }
+
+    body.dark .mini-btn.active,
+    body.dark .filter-pill.active {
+      background: #4f46e5;
+      color: #ffffff;
+      border-color: #6366f1;
+    }
+
+    body.dark .tabs {
+      background: #1f2937;
+    }
+
+    body.dark .tab-btn {
+      color: #94a3b8;
+    }
+
+    body.dark .tab-btn:hover {
+      color: #f8fafc;
+    }
+
+    body.dark .tab-btn.active {
+      background: #0f172a;
+      color: #818cf8;
+    }
+
+    body.dark .dash-kpi,
+    body.dark .progress-box,
+    body.dark .module-card,
+    body.dark .stat-card {
+      background: #1f2937;
+      border-color: #374151;
+    }
+
+    body.dark .progress-header {
+      color: #e2e8f0;
+    }
+
+    body.dark .progress-track {
+      background: #374151;
+    }
+
+    body.dark .chart-card,
+    body.dark .week-table-wrap,
+    body.dark .habit-item,
+    body.dark .topic-btn,
+    body.dark .quit-card {
+      background: #172033;
+      border-color: #293548;
+      color: #f1f5f9;
+    }
+
+    body.dark .habit-item:hover,
+    body.dark .topic-btn:hover {
+      border-color: #4f46e5;
+      background: #1e293b;
+    }
+
+    body.dark .habit-item.done,
+    body.dark .topic-btn.done,
+    body.dark .quit-card.clean-today {
+      background: #062b22;
+      border-color: #065f46;
+    }
+
+    body.dark .quit-card.slipped-today {
+      background: #311216;
+      border-color: #7f1d1d;
+    }
+
+    body.dark .checkbox-circle {
+      background: #0f172a;
+      border-color: #475569;
+    }
+
+    body.dark .time-chip {
+      background: #1e1b4b;
+      color: #a5b4fc;
+    }
+
+    body.dark .habit-item.done .time-chip {
+      background: #064e3b;
+      color: #6ee7b7;
+    }
+
+    body.dark .day-type-tag.weekday,
+    body.dark .metric-tag,
+    body.dark .mini-status {
+      background: #1f2937;
+      color: #cbd5e1;
+    }
+
+    body.dark .mini-status.good,
+    body.dark .metric-tag.green {
+      background: #064e3b;
+      color: #6ee7b7;
+    }
+
+    body.dark .mini-status.warn,
+    body.dark .day-type-tag.weekend {
+      background: #451a03;
+      color: #fcd34d;
+    }
+
+    body.dark .week-table th {
+      background: #1f2937;
+      color: #cbd5e1;
+    }
+
+    body.dark .week-table td {
+      border-bottom-color: #1f2937;
+      color: #e2e8f0;
+    }
+
+    body.dark .week-table tr.is-active-row {
+      background: #1e1b4b;
+    }
+
+    body.dark .time-input,
+    body.dark .add-input,
+    body.dark .select-input,
+    body.dark .textarea-input,
+    body.dark .weight-input {
+      background: #0f172a;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+
+    body.dark .weight-card {
+      background: linear-gradient(135deg, #062b26 0%, #062b22 100%);
+      border-color: #115e59;
+      color: #99f6e4;
+    }
+
+    body.dark .gratitude-card {
+      background: linear-gradient(135deg, #2d1c06 0%, #3b2306 100%);
+      border-color: #78350f;
+    }
+
+    body.dark .gratitude-card h2 {
+      color: #fde68a;
+    }
+
+    body.dark .gratitude-sub,
+    body.dark .gratitude-status {
+      color: #fcd34d;
+    }
+
+    body.dark .gratitude-entry {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: #78350f;
+      color: #fef3c7;
+    }
+
+    body.dark .backup-footer {
+      border-top-color: #1f2937;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="header">
+      <div>
+        <span class="step-badge">Step 7 · Ready for Dec 7 + Night Dark Mode</span>
+        <h1>Personal Growth &amp; Habit Hub</h1>
+        <p id="today-date" class="date-label"></p>
+      </div>
+      <div class="header-badges">
+        <span id="journey-pill" class="start-pill">Starts Dec 7, 2026</span>
+        <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+        <span id="save-status" class="save-pill">Auto-saved</span>
+      </div>
+    </header>
+
+    <div class="journey-banner">
+      <div id="journey-message">Official tracking starts <strong>Mon, Dec 7, 2026</strong>.</div>
+      <div class="journey-controls">
+        <button type="button" id="btn-jump-start" class="mini-btn">Mon Dec 7</button>
+        <button type="button" id="btn-jump-sat" class="mini-btn">Sat Dec 12 (Weekend)</button>
+        <input type="date" id="active-date-picker" class="date-picker-mini" aria-label="Select date to view or log" />
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="App windows">
+      <button type="button" class="tab-btn active" data-tab="weekly" role="tab" aria-selected="true">Dashboard</button>
+      <button type="button" class="tab-btn" data-tab="daily" role="tab" aria-selected="false">Daily Tasks</button>
+      <button type="button" class="tab-btn" data-tab="meals" role="tab" aria-selected="false">Nutrition &amp; Meals</button>
+      <button type="button" class="tab-btn" data-tab="vcf" role="tab" aria-selected="false">VCF Syllabus</button>
+      <button type="button" class="tab-btn" data-tab="k8s" role="tab" aria-selected="false">Kubernetes</button>
+      <button type="button" class="tab-btn" data-tab="night" role="tab" aria-selected="false">Night Ritual</button>
+      <button type="button" class="tab-btn" data-tab="quit" role="tab" aria-selected="false">Quit Habits</button>
+    </nav>
+
+    <!-- SHARED FOCUS STUDY TIMER -->
+    <div id="focus-timer-bar" class="timer-bar" aria-label="Study focus timer">
+      <div class="timer-left">
+        <div id="timer-display" class="timer-clock">25:00</div>
+        <div class="timer-meta">
+          <strong>Study Focus Timer</strong> (VCF &amp; Kubernetes)<br />
+          <span id="study-minutes-today">0 min logged on selected day</span>
+        </div>
+      </div>
+      <div class="timer-controls">
+        <button type="button" class="timer-btn active-preset" data-mins="25">25m</button>
+        <button type="button" class="timer-btn" data-mins="45">45m</button>
+        <button type="button" class="timer-btn" data-mins="60">60m</button>
+        <button type="button" id="timer-toggle-btn" class="timer-btn primary">Start</button>
+        <button type="button" id="timer-reset-btn" class="timer-btn">Reset</button>
+        <button type="button" id="timer-log-btn" class="timer-btn">+ Log Min</button>
+      </div>
+    </div>
+
+    <!-- WINDOW 1: UNIQUE PERSONAL DASHBOARD -->
+    <section id="panel-weekly" class="view-panel active">
+      <div class="hero-score-card">
+        <div class="hero-score-left">
+          <div id="dash-hero-kicker" class="hero-kicker">Daily Life-Pillar Score · Weekday Routine</div>
+          <div id="dash-hero-title" class="hero-title">Ready to build momentum!</div>
+          <p id="dash-hero-insight" class="hero-insight">Check off your morning routine, oats + Kapiva Shilajit, and a VCF/Kubernetes topic to watch your 5-pillar balance grow.</p>
+        </div>
+        <div class="score-ring-box">
+          <div id="dash-live-score" class="score-big">0</div>
+          <div class="score-sub">out of 100<br />Daily Score</div>
+        </div>
+      </div>
+
+      <div class="dash-kpi-grid">
+        <div class="dash-kpi">
+          <div class="dash-kpi-label">Weekly Task Avg</div>
+          <div id="dash-task-avg" class="dash-kpi-val">0%</div>
+          <div id="dash-task-sub" class="dash-kpi-sub">0 of 0 scheduled</div>
+        </div>
+        <div class="dash-kpi">
+          <div class="dash-kpi-label">Meals &amp; Fuel Today</div>
+          <div id="dash-meals-today" class="dash-kpi-val">0 / 7</div>
+          <div id="dash-weight-latest" class="dash-kpi-sub">Weight: Not logged</div>
+        </div>
+        <div class="dash-kpi">
+          <div class="dash-kpi-label">Weekly Study Time</div>
+          <div id="dash-study-total" class="dash-kpi-val">0 min</div>
+          <div id="dash-syllabus-sub" class="dash-kpi-sub">0 of 0 syllabus topics</div>
+        </div>
+        <div class="dash-kpi">
+          <div class="dash-kpi-label">Clean Habit Logs</div>
+          <div id="dash-clean-total" class="dash-kpi-val">0</div>
+          <div class="dash-kpi-sub">This Mon–Sun week</div>
+        </div>
+      </div>
+
+      <div class="charts-two-col">
+        <div class="chart-card">
+          <div class="chart-card-head">
+            <span class="chart-card-title">Mon–Sun Routine (%) &amp; Nutrition (%)</span>
+            <span id="dash-week-range" class="chart-range-label">Dec 7 – Dec 13</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="weekly-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-head">
+            <span class="chart-card-title">Today's 5-Pillar Balance</span>
+            <span class="chart-range-label">Live</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="pillar-radar-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="week-table-wrap">
+        <table class="week-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Mode</th>
+              <th>Tasks</th>
+              <th>Meals</th>
+              <th>Study</th>
+              <th>Gratitude</th>
+              <th>Quit Habits</th>
+            </tr>
+          </thead>
+          <tbody id="week-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- WINDOW 2: DAILY TIMED HABITS -->
+    <section id="panel-daily" class="view-panel">
+      <div class="mode-bar">
+        <span id="day-mode-badge" class="mode-badge weekday">Weekday Routine (Mon–Fri)</span>
+        <div class="filter-pills" id="daily-view-toggle">
+          <button type="button" class="filter-pill active" data-view="scheduled">Scheduled for This Day</button>
+          <button type="button" class="filter-pill" data-view="all">All Tasks (Mon–Sun)</button>
+        </div>
+      </div>
+
+      <div class="progress-box" aria-label="Selected day's progress">
+        <div class="progress-header">
+          <span id="progress-text">0 of 0 completed</span>
+          <span id="progress-percent" class="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <form id="add-form" class="add-form">
+        <input id="habit-time" class="time-input" type="time" value="07:00" aria-label="Start time (optional)" title="Start time (leave blank for All Day)" />
+        <input id="habit-end-time" class="time-input" type="time" value="" aria-label="End time (optional)" title="End time (optional)" />
+        <select id="habit-days" class="select-input" aria-label="Schedule days">
+          <option value="weekday">Mon–Fri</option>
+          <option value="weekend">Sat–Sun</option>
+          <option value="daily">Every Day</option>
+        </select>
+        <input
+          id="habit-input"
+          class="add-input"
+          type="text"
+          placeholder="Add a daily task..."
+          aria-label="New habit name"
+          autocomplete="off"
+        />
+        <button type="submit" class="add-btn">Add</button>
+      </form>
+
+      <ul id="habit-list" class="habit-list"></ul>
+
+      <div id="all-done-banner" class="all-done-banner" role="status">
+        All scheduled tasks completed for this day — awesome discipline!
+      </div>
+    </section>
+
+    <!-- WINDOW 3: NUTRITION & HEALTHY MEALS (WEIGHT GAIN & MUSCLE STRENGTH) -->
+    <section id="panel-meals" class="view-panel">
+      <div class="weight-card">
+        <div>
+          <strong>Weight Gain &amp; Muscle Strength Fuel</strong><br />
+          <span id="weight-status-text">Log your morning body weight to track steady lean gain.</span>
+        </div>
+        <form id="weight-form" class="weight-form">
+          <input id="weight-input" class="weight-input" type="number" step="0.1" min="30" max="200" placeholder="kg (e.g. 64.5)" aria-label="Body weight in kg" />
+          <button type="submit" class="add-btn">Save kg</button>
+        </form>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-header">
+          <span id="meals-progress-text">0 of 7 healthy meals &amp; energy fuel logged</span>
+          <span id="meals-progress-percent" class="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="meals-progress-fill" class="progress-fill teal"></div>
+        </div>
+      </div>
+
+      <form id="meal-add-form" class="add-form">
+        <input id="meal-time" class="time-input" type="time" value="12:30" aria-label="Meal time" />
+        <select id="meal-tag-select" class="select-input" aria-label="Meal category">
+          <option value="Breakfast">Breakfast</option>
+          <option value="Supplement">Supplement</option>
+          <option value="Fruits">Healthy Fruits</option>
+          <option value="Lunch">Lunch</option>
+          <option value="Pre-Workout">Pre-Workout</option>
+          <option value="Snack">Strength Snack</option>
+          <option value="Dinner">Dinner</option>
+        </select>
+        <input id="meal-name-input" class="add-input" type="text" placeholder="Add a meal (e.g. Sprouts &amp; Paneer bowl)" autocomplete="off" />
+        <input id="meal-benefit-input" class="add-input" type="text" placeholder="Benefit (e.g. High protein)" autocomplete="off" />
+        <button type="submit" class="add-btn">Add Meal</button>
+      </form>
+
+      <ul id="meal-list" class="habit-list"></ul>
+    </section>
+
+    <!-- WINDOW 4: VCF 9.0 SYLLABUS -->
+    <section id="panel-vcf" class="view-panel">
+      <div class="progress-box">
+        <div class="progress-header">
+          <span id="vcf-progress-text">VCF 9.0 Syllabus: 0 of 0 topics completed</span>
+          <span id="vcf-progress-percent" class="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="vcf-progress-fill" class="progress-fill indigo"></div>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-pills" id="vcf-filters">
+          <button type="button" class="filter-pill active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="pending">Pending</button>
+          <button type="button" class="filter-pill" data-filter="done">Completed</button>
+        </div>
+        <span id="vcf-today-count" class="today-study-badge">0 studied on selected day</span>
+      </div>
+
+      <form id="vcf-add-form" class="add-form">
+        <select id="vcf-module-select" class="select-input" aria-label="VCF module"></select>
+        <input id="vcf-topic-input" class="add-input" type="text" placeholder="Add a custom VCF topic..." autocomplete="off" />
+        <button type="submit" class="add-btn">Add Topic</button>
+      </form>
+
+      <div id="vcf-modules-container"></div>
+    </section>
+
+    <!-- WINDOW 5: KUBERNETES SYLLABUS -->
+    <section id="panel-k8s" class="view-panel">
+      <div class="progress-box">
+        <div class="progress-header">
+          <span id="k8s-progress-text">Kubernetes (CKA) Syllabus: 0 of 0 topics completed</span>
+          <span id="k8s-progress-percent" class="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="k8s-progress-fill" class="progress-fill sky"></div>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-pills" id="k8s-filters">
+          <button type="button" class="filter-pill active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="pending">Pending</button>
+          <button type="button" class="filter-pill" data-filter="done">Completed</button>
+        </div>
+        <span id="k8s-today-count" class="today-study-badge">0 studied on selected day</span>
+      </div>
+
+      <form id="k8s-add-form" class="add-form">
+        <select id="k8s-module-select" class="select-input" aria-label="Kubernetes domain"></select>
+        <input id="k8s-topic-input" class="add-input" type="text" placeholder="Add a custom Kubernetes topic..." autocomplete="off" />
+        <button type="submit" class="add-btn">Add Topic</button>
+      </form>
+
+      <div id="k8s-modules-container"></div>
+    </section>
+
+    <!-- WINDOW 6: BEFORE-SLEEP GRATITUDE & 15 AFFIRMATIONS -->
+    <section id="panel-night" class="view-panel">
+      <div class="gratitude-card">
+        <h2>Before-Sleep Gratitude to God</h2>
+        <p class="gratitude-sub">Pause before bed and thank God for today's blessings, lessons, and peace.</p>
+        <textarea
+          id="gratitude-input"
+          class="textarea-input"
+          placeholder="Thank you God for my health, my family, my growth today, and..."
+        ></textarea>
+        <div class="gratitude-actions">
+          <span id="gratitude-status" class="gratitude-status">Not logged yet for this date</span>
+          <button type="button" id="save-gratitude-btn" class="add-btn">Save Tonight's Gratitude</button>
+        </div>
+        <div id="gratitude-history" class="gratitude-history"></div>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-header">
+          <span id="aff-progress-text">Affirmations: 0 of 15 read</span>
+          <span id="aff-progress-percent" class="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="aff-progress-fill" class="progress-fill amber"></div>
+        </div>
+      </div>
+
+      <form id="aff-add-form" class="add-form">
+        <select id="aff-cat-select" class="select-input" aria-label="Affirmation category">
+          <option value="Health">Health</option>
+          <option value="Money">Money</option>
+          <option value="Life">Life</option>
+        </select>
+        <input id="aff-input" class="add-input" type="text" placeholder="Add your own positive affirmation..." autocomplete="off" />
+        <button type="submit" class="add-btn">Add</button>
+      </form>
+
+      <div id="affirmations-container"></div>
+    </section>
+
+    <!-- WINDOW 7: QUIT BAD HABITS MONITOR -->
+    <section id="panel-quit" class="view-panel">
+      <div class="quit-summary-grid">
+        <div class="stat-card">
+          <div class="stat-label">Clean on Selected Day</div>
+          <div id="quit-clean-today" class="stat-value">0 / 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Longest Active Streak</div>
+          <div id="quit-best-streak" class="stat-value">0 days</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Overall Clean Rate</div>
+          <div id="quit-clean-rate" class="stat-value">0%</div>
+        </div>
+      </div>
+
+      <form id="quit-add-form" class="add-form">
+        <input id="quit-name-input" class="add-input" type="text" placeholder="Bad habit to leave (e.g. Late-night scrolling)" autocomplete="off" />
+        <input id="quit-note-input" class="add-input" type="text" placeholder="Healthy replacement (optional)" autocomplete="off" />
+        <button type="submit" class="add-btn">Track</button>
+      </form>
+
+      <div id="quit-list-container"></div>
+    </section>
+
+    <!-- BACKUP & SYNC FOOTER -->
+    <footer class="backup-footer">
+      <div class="backup-info">
+        <strong>Backup &amp; Sync:</strong> Export your records to move between laptop and Android.
+        <span id="backup-status" class="backup-status"></span>
+      </div>
+      <div class="backup-actions">
+        <button type="button" id="export-backup-btn" class="backup-btn">Export Backup (.json)</button>
+        <button type="button" id="import-backup-btn" class="backup-btn">Import Backup</button>
+        <input type="file" id="import-file-input" accept="application/json,.json" style="display:none" />
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "personal_growth_hub_v5";
+    const START_DATE = "2026-12-07";
+
+    function toDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const day = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseDateKey(dateStr) {
+      return new Date(dateStr + "T12:00:00");
+    }
+
+    function addDays(dateStr, delta) {
+      const d = parseDateKey(dateStr);
+      d.setDate(d.getDate() + delta);
+      return toDateKey(d);
+    }
+
+    function isWeekendDate(dateStr) {
+      const day = parseDateKey(dateStr).getDay();
+      return day === 0 || day === 6;
+    }
+
+    function isHabitScheduledOn(habit, dateStr) {
+      const days = habit.days || "daily";
+      if (days === "daily") return true;
+      const weekend = isWeekendDate(dateStr);
+      return days === "weekend" ? weekend : !weekend;
+    }
+
+    function dayTypeLabel(days) {
+      if (days === "weekday") return "Mon–Fri";
+      if (days === "weekend") return "Sat–Sun";
+      return "Every Day";
+    }
+
+    const REAL_TODAY = toDateKey(new Date());
+    let activeDate = REAL_TODAY < START_DATE ? START_DATE : REAL_TODAY;
+    let dailyViewMode = "scheduled";
+
+    function formatTime12h(time24) {
+      if (!time24 || !time24.includes(":")) return "All Day";
+      const [hStr, mStr] = time24.split(":");
+      let h = parseInt(hStr, 10);
+      const suffix = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      return `${h}:${mStr} ${suffix}`;
+    }
+
+    function formatTimeRange(start, end) {
+      if (!start) return "All Day";
+      if (end) return `${formatTime12h(start)} – ${formatTime12h(end)}`;
+      return formatTime12h(start);
+    }
+
+    function createDefaultState() {
+      return {
+        activeTab: "weekly",
+        darkMode: false,
+        dailyHabits: [
+          { id: 1, time: "04:45", endTime: "", days: "weekday", name: "Wake Up", completedDates: [] },
+          { id: 2, time: "05:30", endTime: "06:30", days: "weekday", name: "Daily Meditation", completedDates: [] },
+          { id: 3, time: "06:45", endTime: "07:30", days: "weekday", name: "GYM", completedDates: [] },
+          { id: 4, time: "08:00", endTime: "", days: "weekday", name: "VCF / Kubernetes focused study session", completedDates: [] },
+          { id: 101, time: "06:30", endTime: "", days: "weekend", name: "Relaxed Wake Up & Morning Gratitude", completedDates: [] },
+          { id: 102, time: "07:00", endTime: "07:45", days: "weekend", name: "Morning Meditation & Light Walk", completedDates: [] },
+          { id: 103, time: "10:00", endTime: "", days: "weekend", name: "Quality Family Time & Home Priorities", completedDates: [] },
+          { id: 104, time: "16:00", endTime: "", days: "weekend", name: "Weekly Review & Light VCF/K8s Revision", completedDates: [] },
+          { id: 5, time: "22:15", endTime: "", days: "daily", name: "Night gratitude to God & 15 affirmations", completedDates: [] },
+          { id: 6, time: "", endTime: "", days: "daily", name: "Drink 5 Liter Water", completedDates: [] },
+          { id: 7, time: "", endTime: "", days: "daily", name: "Daily 10,000 Steps", completedDates: [] }
+        ],
+        meals: [
+          {
+            id: "m1",
+            time: "06:30",
+            tag: "Pre-Workout",
+            name: "Soaked Almonds (6–8), 2 Dates & 1 Banana",
+            benefit: "Clean natural energy before 6:45 AM GYM",
+            completedDates: []
+          },
+          {
+            id: "m2",
+            time: "07:45",
+            tag: "Breakfast",
+            name: "Power Oats Bowl (Oats + Milk + Peanut Butter + Banana/Seeds)",
+            benefit: "Complex carbs & protein for weight gain & muscle recovery",
+            completedDates: []
+          },
+          {
+            id: "m3",
+            time: "08:15",
+            tag: "Supplement",
+            name: "Kapiva Shilajit (after breakfast/oats in lukewarm milk or water)",
+            benefit: "Daily stamina, energy & post-gym recovery",
+            completedDates: []
+          },
+          {
+            id: "m4",
+            time: "11:00",
+            tag: "Fruits",
+            name: "Seasonal Healthy Fruits (Apple / Papaya / Pomegranate / Guava) + Roasted Chana",
+            benefit: "Vitamins, fiber, digestion & clean calories",
+            completedDates: []
+          },
+          {
+            id: "m5",
+            time: "13:30",
+            tag: "Lunch",
+            name: "2 Bowls Dal (Moong/Toor/Masoor) + Dahi (Curd) + 2–3 Roti/Rice + Paneer or Sprouts",
+            benefit: "Complete plant protein, probiotics & muscle strength",
+            completedDates: []
+          },
+          {
+            id: "m6",
+            time: "17:00",
+            tag: "Snack",
+            name: "High-Calorie Strength Snack (Banana Shake / Sprouts Chaat / Roasted Makhana & Nuts)",
+            benefit: "Healthy calorie surplus for lean weight gain",
+            completedDates: []
+          },
+          {
+            id: "m7",
+            time: "20:30",
+            tag: "Dinner",
+            name: "Dal / Khichdi or Roti + Sabzi + Paneer/Tofu (optional warm Haldi Milk before bed)",
+            benefit: "Steady overnight muscle repair & restful sleep",
+            completedDates: []
+          }
+        ],
+        weightByDate: {},
+        vcfModules: [
+          {
+            id: "vcf-1",
+            title: "1. VCF 9.0 Overview & Architecture",
+            meta: "Core",
+            topics: [
+              { id: "v1-1", name: "VCF private cloud architecture & use cases", completedDate: null },
+              { id: "v1-2", name: "Fleet-level vs instance-level components", completedDate: null },
+              { id: "v1-3", name: "Core stack: vCenter, ESX, vSAN, NSX, vSphere Supervisor", completedDate: null }
+            ]
+          },
+          {
+            id: "vcf-2",
+            title: "2. VCF Private Cloud Deployment",
+            meta: "Deploy",
+            topics: [
+              { id: "v2-1", name: "Planning & Preparation Workbook prerequisites (DNS, NTP, certs)", completedDate: null },
+              { id: "v2-2", name: "VCF Installer wizard & fleet management deployment", completedDate: null },
+              { id: "v2-3", name: "Post-deployment: VCF Operations, Logs, Networks & Identity Broker", completedDate: null }
+            ]
+          },
+          {
+            id: "vcf-3",
+            title: "3. Workload Domains & Storage",
+            meta: "Day-2",
+            topics: [
+              { id: "v3-1", name: "Creating & scaling VI workload domains and vCenter linked groups", completedDate: null },
+              { id: "v3-2", name: "vSAN deployment validation, monitoring & reports", completedDate: null },
+              { id: "v3-3", name: "External storage: Fibre Channel, iSCSI & NFS provisioning", completedDate: null }
+            ]
+          },
+          {
+            id: "vcf-4",
+            title: "4. VCF Networking & Security",
+            meta: "NSX",
+            topics: [
+              { id: "v4-1", name: "NSX networking constructs, Virtual Private Cloud & Edge clusters", completedDate: null },
+              { id: "v4-2", name: "Centralized vs Distributed Network Connectivity", completedDate: null },
+              { id: "v4-3", name: "SSO, VCF Identity Broker, RBAC & compliance/configuration drift", completedDate: null }
+            ]
+          },
+          {
+            id: "vcf-5",
+            title: "5. Certificates, Lifecycle & Troubleshooting",
+            meta: "Ops",
+            topics: [
+              { id: "v5-1", name: "PKI, CSRs, SDDC Manager CA integration (Microsoft & OpenSSL CA)", completedDate: null },
+              { id: "v5-2", name: "Software depots, patching, backup/restore & VCF 9.0 upgrade paths", completedDate: null },
+              { id: "v5-3", name: "Day-2 operations & troubleshooting common VCF issues", completedDate: null }
+            ]
+          }
+        ],
+        k8sModules: [
+          {
+            id: "k8s-1",
+            title: "1. Cluster Architecture, Installation & Configuration",
+            meta: "25% Weight",
+            topics: [
+              { id: "k1-1", name: "Prepare infrastructure & create clusters with kubeadm", completedDate: null },
+              { id: "k1-2", name: "Manage cluster lifecycle, upgrades & HA control plane", completedDate: null },
+              { id: "k1-3", name: "RBAC, Helm & Kustomize for installing cluster components", completedDate: null },
+              { id: "k1-4", name: "Extension interfaces (CNI, CSI, CRI), CRDs & Operators", completedDate: null }
+            ]
+          },
+          {
+            id: "k8s-2",
+            title: "2. Workloads & Scheduling",
+            meta: "15% Weight",
+            topics: [
+              { id: "k2-1", name: "Deployments, ReplicaSets, DaemonSets & self-healing primitives", completedDate: null },
+              { id: "k2-2", name: "Configure applications with ConfigMaps & Secrets", completedDate: null },
+              { id: "k2-3", name: "Workload autoscaling (HPA) & Pod scheduling (affinity, limits, taints)", completedDate: null }
+            ]
+          },
+          {
+            id: "k8s-3",
+            title: "3. Services & Networking",
+            meta: "20% Weight",
+            topics: [
+              { id: "k3-1", name: "ClusterIP, NodePort, LoadBalancer services & Endpoints", completedDate: null },
+              { id: "k3-2", name: "CoreDNS resolution & troubleshooting", completedDate: null },
+              { id: "k3-3", name: "Ingress controllers, Ingress resources & Gateway API", completedDate: null },
+              { id: "k3-4", name: "Define and enforce Network Policies", completedDate: null }
+            ]
+          },
+          {
+            id: "k8s-4",
+            title: "4. Storage",
+            meta: "10% Weight",
+            topics: [
+              { id: "k4-1", name: "Volume types, access modes & reclaim policies", completedDate: null },
+              { id: "k4-2", name: "Manage PersistentVolumes (PV), PVCs & StorageClasses", completedDate: null }
+            ]
+          },
+          {
+            id: "k8s-5",
+            title: "5. Troubleshooting",
+            meta: "30% Weight",
+            topics: [
+              { id: "k5-1", name: "Troubleshoot control-plane & worker-node failures", completedDate: null },
+              { id: "k5-2", name: "Monitor cluster & application resource usage", completedDate: null },
+              { id: "k5-3", name: "Evaluate container logs, output streams & networking issues", completedDate: null }
+            ]
+          }
+        ],
+        gratitudeEntries: [],
+        affirmations: [
+          { id: "a1", category: "Health", text: "My body is strong, energized, and healing every single day.", checkedDates: [] },
+          { id: "a2", category: "Health", text: "I nourish my body with clean food, water, movement, and deep sleep.", checkedDates: [] },
+          { id: "a3", category: "Health", text: "My mind is calm, focused, and free from unnecessary stress.", checkedDates: [] },
+          { id: "a4", category: "Health", text: "Every breath I take fills me with vitality, strength, and peace.", checkedDates: [] },
+          { id: "a5", category: "Health", text: "I am grateful for a healthy body that supports all my goals.", checkedDates: [] },
+          { id: "a6", category: "Money", text: "I attract abundant financial opportunities through my skills and consistency.", checkedDates: [] },
+          { id: "a7", category: "Money", text: "Money flows to me steadily, ethically, and effortlessly.", checkedDates: [] },
+          { id: "a8", category: "Money", text: "I manage, save, and grow my wealth with wisdom and discipline.", checkedDates: [] },
+          { id: "a9", category: "Money", text: "Every day my technical expertise increases my value and income.", checkedDates: [] },
+          { id: "a10", category: "Money", text: "I am worthy of financial freedom and abundance for myself and my family.", checkedDates: [] },
+          { id: "a11", category: "Life", text: "I am deeply grateful to God for this precious life and every blessing in it.", checkedDates: [] },
+          { id: "a12", category: "Life", text: "I choose discipline over distraction and grow wiser every day.", checkedDates: [] },
+          { id: "a13", category: "Life", text: "Good things are constantly unfolding in my career, home, and relationships.", checkedDates: [] },
+          { id: "a14", category: "Life", text: "I release past mistakes with grace and wake up renewed tomorrow.", checkedDates: [] },
+          { id: "a15", category: "Life", text: "My life is filled with purpose, peace, joy, and continuous progress.", checkedDates: [] }
+        ],
+        studyMinutesByDate: {},
+        badHabits: [
+          { id: "q1", name: "No Alcohol and Smoking", note: "Drink water, breathe deeply, or take a short walk", logs: {} },
+          { id: "q2", name: "No Sugar", note: "Choose fruit, nuts, or unsweetened tea instead", logs: {} },
+          { id: "q3", name: "Late-night phone scrolling", note: "Put phone away 30 min before sleep", logs: {} }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...createDefaultState(), ...parsed };
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+    let vcfFilter = "all";
+    let k8sFilter = "all";
+    let editingAffId = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const pill = document.getElementById("save-status");
+        pill.textContent = "Saved ✓";
+        clearTimeout(window._saveTimer);
+        window._saveTimer = setTimeout(() => {
+          pill.textContent = "Auto-saved";
+        }, 1200);
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function computeScheduledStreak(habit) {
+      const dates = habit.completedDates || [];
+      if (dates.length === 0) return 0;
+      const set = new Set(dates);
+      let streak = 0;
+      let cursor = activeDate;
+      if (!set.has(cursor)) cursor = addDays(cursor, -1);
+
+      let safety = 0;
+      while (cursor >= START_DATE && safety < 400) {
+        safety++;
+        if (!isHabitScheduledOn(habit, cursor)) {
+          cursor = addDays(cursor, -1);
+          continue;
+        }
+        if (set.has(cursor)) {
+          streak++;
+          cursor = addDays(cursor, -1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function renderHeaderAndJourney() {
+      const d = parseDateKey(activeDate);
+      const formatted = d.toLocaleDateString(undefined, {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+      document.getElementById("today-date").textContent = `Viewing: ${formatted}`;
+      document.getElementById("active-date-picker").value = activeDate;
+
+      const diffDays = Math.round((parseDateKey(activeDate) - parseDateKey(START_DATE)) / 86400000);
+      const journeyPill = document.getElementById("journey-pill");
+      const journeyMsg = document.getElementById("journey-message");
+
+      if (diffDays < 0) {
+        const left = Math.abs(diffDays);
+        journeyPill.textContent = `Starts in ${left} day${left === 1 ? "" : "s"}`;
+        journeyMsg.innerHTML = `Official tracking starts <strong>Mon, Dec 7, 2026</strong> (in ${left} day${left === 1 ? "" : "s"}).`;
+      } else {
+        const dayNum = diffDays + 1;
+        journeyPill.textContent = `Day ${dayNum} · Since Dec 7`;
+        journeyMsg.innerHTML = `<strong>Day ${dayNum}</strong> of your journey (started Mon, Dec 7, 2026).`;
+      }
+
+      document.getElementById("btn-jump-start").classList.toggle("active", activeDate === START_DATE);
+      document.getElementById("btn-jump-sat").classList.toggle("active", activeDate === "2026-12-12");
+    }
+
+    function renderAll() {
+      renderHeaderAndJourney();
+      renderDailyHabits();
+      renderMeals();
+      renderSyllabus("vcf");
+      renderSyllabus("k8s");
+      renderGratitude();
+      renderAffirmations();
+      renderBadHabits();
+      renderTimer();
+      renderWeeklyDashboard();
+    }
+
+    function setActiveDate(newDate) {
+      if (!newDate) return;
+      activeDate = newDate;
+      renderAll();
+    }
+
+    document.getElementById("btn-jump-start").addEventListener("click", () => setActiveDate(START_DATE));
+    document.getElementById("btn-jump-sat").addEventListener("click", () => setActiveDate("2026-12-12"));
+    document.getElementById("active-date-picker").addEventListener("change", (e) => {
+      if (e.target.value) setActiveDate(e.target.value);
+    });
+
+    // Tab navigation
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".view-panel");
+
+    function setActiveTab(tabName) {
+      state.activeTab = tabName;
+      tabBtns.forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      panels.forEach((p) => {
+        p.classList.toggle("active", p.id === `panel-${tabName}`);
+      });
+      if (tabName === "weekly") renderWeeklyDashboard();
+      saveState();
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+    });
+
+    // ---------------- DAILY TIMED HABITS ----------------
+    const habitListEl = document.getElementById("habit-list");
+    const progressTextEl = document.getElementById("progress-text");
+    const progressPercentEl = document.getElementById("progress-percent");
+    const progressFillEl = document.getElementById("progress-fill");
+    const allDoneBannerEl = document.getElementById("all-done-banner");
+    const dayModeBadgeEl = document.getElementById("day-mode-badge");
+
+    document.getElementById("daily-view-toggle").querySelectorAll(".filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.getElementById("daily-view-toggle").querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        dailyViewMode = pill.dataset.view;
+        renderDailyHabits();
+      });
+    });
+
+    function renderDailyHabits() {
+      const weekend = isWeekendDate(activeDate);
+      dayModeBadgeEl.className = `mode-badge ${weekend ? "weekend" : "weekday"}`;
+      dayModeBadgeEl.textContent = weekend ? "Weekend · Family Mode (Sat–Sun)" : "Weekday Routine (Mon–Fri)";
+
+      state.dailyHabits.sort((a, b) => (a.time || "23:59").localeCompare(b.time || "23:59"));
+      const scheduledHabits = state.dailyHabits.filter((h) => isHabitScheduledOn(h, activeDate));
+      const listToShow = dailyViewMode === "all" ? state.dailyHabits : scheduledHabits;
+
+      habitListEl.innerHTML = "";
+      if (listToShow.length === 0) {
+        habitListEl.innerHTML = `<li class="empty-msg">No tasks scheduled for this day yet.</li>`;
+      }
+
+      listToShow.forEach((habit) => {
+        const isDone = (habit.completedDates || []).includes(activeDate);
+        const streak = computeScheduledStreak(habit);
+        const daysType = habit.days || "daily";
+
+        const li = document.createElement("li");
+        li.className = "habit-row";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isDone ? "habit-item done" : "habit-item";
+        btn.setAttribute("aria-pressed", String(isDone));
+        btn.addEventListener("click", () => toggleDailyHabit(habit.id));
+
+        btn.innerHTML = `
+          <span class="checkbox-circle" aria-hidden="true">
+            <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="time-chip"></span>
+          <span class="habit-name"></span>
+          <span class="day-type-tag ${daysType}">${dayTypeLabel(daysType)}</span>
+          <span class="streak-pill">${streak}d streak</span>
+        `;
+        btn.querySelector(".time-chip").textContent = formatTimeRange(habit.time, habit.endTime);
+        btn.querySelector(".habit-name").textContent = habit.name;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "icon-btn";
+        delBtn.textContent = "✕";
+        delBtn.setAttribute("aria-label", `Delete ${habit.name}`);
+        delBtn.addEventListener("click", () => {
+          state.dailyHabits = state.dailyHabits.filter((h) => h.id !== habit.id);
+          saveState();
+          renderDailyHabits();
+          renderWeeklyDashboard();
+        });
+
+        li.appendChild(btn);
+        li.appendChild(delBtn);
+        habitListEl.appendChild(li);
+      });
+
+      const total = scheduledHabits.length;
+      const completed = scheduledHabits.filter((h) => (h.completedDates || []).includes(activeDate)).length;
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+      progressTextEl.textContent = `${completed} of ${total} scheduled tasks completed`;
+      progressPercentEl.textContent = `${percent}%`;
+      progressFillEl.style.width = `${percent}%`;
+      allDoneBannerEl.classList.toggle("visible", total > 0 && completed === total);
+    }
+
+    function toggleDailyHabit(id) {
+      const habit = state.dailyHabits.find((h) => h.id === id);
+      if (!habit) return;
+      habit.completedDates = habit.completedDates || [];
+      if (habit.completedDates.includes(activeDate)) {
+        habit.completedDates = habit.completedDates.filter((d) => d !== activeDate);
+      } else {
+        habit.completedDates.push(activeDate);
+      }
+      saveState();
+      renderDailyHabits();
+      renderWeeklyDashboard();
+    }
+
+    document.getElementById("add-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const timeVal = document.getElementById("habit-time").value || "";
+      const endTimeEl = document.getElementById("habit-end-time");
+      const endTimeVal = endTimeEl.value || "";
+      const daysVal = document.getElementById("habit-days").value || "daily";
+      const inputEl = document.getElementById("habit-input");
+      const name = inputEl.value.trim();
+      if (!name) return;
+
+      state.dailyHabits.push({
+        id: Date.now(),
+        time: timeVal,
+        endTime: endTimeVal,
+        days: daysVal,
+        name,
+        completedDates: []
+      });
+      inputEl.value = "";
+      endTimeEl.value = "";
+      saveState();
+      renderDailyHabits();
+      renderWeeklyDashboard();
+    });
+
+    // ---------------- NUTRITION & HEALTHY MEALS ----------------
+    const mealListEl = document.getElementById("meal-list");
+
+    function renderMeals() {
+      state.meals = state.meals || [];
+      state.meals.sort((a, b) => (a.time || "23:59").localeCompare(b.time || "23:59"));
+      mealListEl.innerHTML = "";
+
+      if (state.meals.length === 0) {
+        mealListEl.innerHTML = `<li class="empty-msg">Add your timed weight-gain meals and supplements above!</li>`;
+      }
+
+      state.meals.forEach((meal) => {
+        meal.completedDates = meal.completedDates || [];
+        const isDone = meal.completedDates.includes(activeDate);
+
+        const li = document.createElement("li");
+        li.className = "habit-row";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isDone ? "habit-item done" : "habit-item";
+        btn.setAttribute("aria-pressed", String(isDone));
+        btn.addEventListener("click", () => {
+          if (isDone) {
+            meal.completedDates = meal.completedDates.filter((d) => d !== activeDate);
+          } else {
+            meal.completedDates.push(activeDate);
+          }
+          saveState();
+          renderMeals();
+          renderWeeklyDashboard();
+        });
+
+        btn.innerHTML = `
+          <span class="checkbox-circle" aria-hidden="true">
+            <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="time-chip"></span>
+          <span class="habit-name"><span class="meal-title-txt"></span><span class="habit-sub"></span></span>
+          <span class="meal-tag"></span>
+        `;
+        btn.querySelector(".time-chip").textContent = formatTime12h(meal.time);
+        btn.querySelector(".meal-title-txt").textContent = meal.name;
+        btn.querySelector(".habit-sub").textContent = meal.benefit || "";
+        btn.querySelector(".meal-tag").textContent = meal.tag || "Meal";
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "icon-btn";
+        delBtn.textContent = "✕";
+        delBtn.setAttribute("aria-label", `Delete ${meal.name}`);
+        delBtn.addEventListener("click", () => {
+          state.meals = state.meals.filter((m) => m.id !== meal.id);
+          saveState();
+          renderMeals();
+          renderWeeklyDashboard();
+        });
+
+        li.appendChild(btn);
+        li.appendChild(delBtn);
+        mealListEl.appendChild(li);
+      });
+
+      const total = state.meals.length;
+      const done = state.meals.filter((m) => (m.completedDates || []).includes(activeDate)).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById("meals-progress-text").textContent = `${done} of ${total} healthy meals & fuel logged`;
+      document.getElementById("meals-progress-percent").textContent = `${pct}%`;
+      document.getElementById("meals-progress-fill").style.width = `${pct}%`;
+
+      state.weightByDate = state.weightByDate || {};
+      const wVal = state.weightByDate[activeDate];
+      const wInput = document.getElementById("weight-input");
+      const wStatus = document.getElementById("weight-status-text");
+      if (wVal) {
+        wInput.value = wVal;
+        wStatus.textContent = `Logged on ${activeDate}: ${wVal} kg`;
+      } else {
+        wInput.value = "";
+        wStatus.textContent = `Log your morning body weight on ${activeDate} to track lean weight gain.`;
+      }
+    }
+
+    document.getElementById("meal-add-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const timeVal = document.getElementById("meal-time").value || "12:00";
+      const tagVal = document.getElementById("meal-tag-select").value || "Meal";
+      const nameEl = document.getElementById("meal-name-input");
+      const benEl = document.getElementById("meal-benefit-input");
+      const name = nameEl.value.trim();
+      if (!name) return;
+
+      state.meals.push({
+        id: `m-${Date.now()}`,
+        time: timeVal,
+        tag: tagVal,
+        name,
+        benefit: benEl.value.trim() || "Healthy weight gain & strength",
+        completedDates: []
+      });
+      nameEl.value = "";
+      benEl.value = "";
+      saveState();
+      renderMeals();
+      renderWeeklyDashboard();
+    });
+
+    document.getElementById("weight-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = parseFloat(document.getElementById("weight-input").value);
+      if (isNaN(val) || val <= 0) return;
+      state.weightByDate = state.weightByDate || {};
+      state.weightByDate[activeDate] = val.toFixed(1);
+      saveState();
+      renderMeals();
+      renderWeeklyDashboard();
+    });
+
+    // ---------------- SYLLABUS TRACKERS ----------------
+    function renderSyllabus(kind) {
+      const modules = kind === "vcf" ? state.vcfModules : state.k8sModules;
+      const filter = kind === "vcf" ? vcfFilter : k8sFilter;
+      const container = document.getElementById(`${kind}-modules-container`);
+      const selectEl = document.getElementById(`${kind}-module-select`);
+
+      const prevVal = selectEl.value;
+      selectEl.innerHTML = "";
+      modules.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = m.title;
+        selectEl.appendChild(opt);
+      });
+      if (prevVal && modules.some((m) => m.id === prevVal)) {
+        selectEl.value = prevVal;
+      }
+
+      let totalTopics = 0;
+      let doneTopics = 0;
+      let studiedOnDate = 0;
+
+      container.innerHTML = "";
+
+      modules.forEach((mod) => {
+        totalTopics += mod.topics.length;
+        mod.topics.forEach((t) => {
+          if (t.completedDate) doneTopics++;
+          if (t.completedDate === activeDate) studiedOnDate++;
+        });
+
+        const visibleTopics = mod.topics.filter((t) => {
+          if (filter === "pending") return !t.completedDate;
+          if (filter === "done") return Boolean(t.completedDate);
+          return true;
+        });
+
+        if (visibleTopics.length === 0) return;
+
+        const card = document.createElement("div");
+        card.className = "module-card";
+
+        const modDone = mod.topics.filter((t) => t.completedDate).length;
+        const head = document.createElement("div");
+        head.className = "module-head";
+        head.innerHTML = `
+          <span class="module-title"></span>
+          <span class="module-meta">${mod.meta} · ${modDone}/${mod.topics.length}</span>
+        `;
+        head.querySelector(".module-title").textContent = mod.title;
+        card.appendChild(head);
+
+        const ul = document.createElement("ul");
+        ul.className = "topic-list";
+
+        visibleTopics.forEach((topic) => {
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = topic.completedDate ? "topic-btn done" : "topic-btn";
+          btn.addEventListener("click", () => {
+            topic.completedDate = topic.completedDate ? null : activeDate;
+            saveState();
+            renderSyllabus(kind);
+            renderWeeklyDashboard();
+          });
+
+          const dateLabel = topic.completedDate === activeDate ? "Selected day" : topic.completedDate;
+          btn.innerHTML = `
+            <span class="checkbox-circle" aria-hidden="true">
+              <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span class="habit-name"></span>
+            ${dateLabel ? `<span class="topic-date">${dateLabel}</span>` : ""}
+          `;
+          btn.querySelector(".habit-name").textContent = topic.name;
+          li.appendChild(btn);
+          ul.appendChild(li);
+        });
+
+        card.appendChild(ul);
+        container.appendChild(card);
+      });
+
+      if (!container.innerHTML) {
+        container.innerHTML = `<p class="empty-msg">No topics match this filter.</p>`;
+      }
+
+      const percent = totalTopics === 0 ? 0 : Math.round((doneTopics / totalTopics) * 100);
+      const label = kind === "vcf" ? "VCF 9.0 Syllabus" : "Kubernetes (CKA) Syllabus";
+      document.getElementById(`${kind}-progress-text`).textContent = `${label}: ${doneTopics} of ${totalTopics} topics completed`;
+      document.getElementById(`${kind}-progress-percent`).textContent = `${percent}%`;
+      document.getElementById(`${kind}-progress-fill`).style.width = `${percent}%`;
+      document.getElementById(`${kind}-today-count`).textContent = `${studiedOnDate} studied on ${activeDate}`;
+    }
+
+    function setupSyllabusControls(kind) {
+      const filtersWrap = document.getElementById(`${kind}-filters`);
+      filtersWrap.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          filtersWrap.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          if (kind === "vcf") vcfFilter = pill.dataset.filter;
+          else k8sFilter = pill.dataset.filter;
+          renderSyllabus(kind);
+        });
+      });
+
+      document.getElementById(`${kind}-add-form`).addEventListener("submit", (e) => {
+        e.preventDefault();
+        const modId = document.getElementById(`${kind}-module-select`).value;
+        const inputEl = document.getElementById(`${kind}-topic-input`);
+        const name = inputEl.value.trim();
+        if (!name) return;
+
+        const modules = kind === "vcf" ? state.vcfModules : state.k8sModules;
+        const mod = modules.find((m) => m.id === modId);
+        if (!mod) return;
+
+        mod.topics.push({ id: `${kind}-${Date.now()}`, name, completedDate: null });
+        inputEl.value = "";
+        saveState();
+        renderSyllabus(kind);
+        renderWeeklyDashboard();
+      });
+    }
+
+    setupSyllabusControls("vcf");
+    setupSyllabusControls("k8s");
+
+    // ---------------- NIGHT RITUAL ----------------
+    const gratitudeInputEl = document.getElementById("gratitude-input");
+    const gratitudeStatusEl = document.getElementById("gratitude-status");
+    const gratitudeHistoryEl = document.getElementById("gratitude-history");
+
+    function renderGratitude() {
+      const entry = state.gratitudeEntries.find((e) => e.date === activeDate);
+      if (entry) {
+        gratitudeInputEl.value = entry.text;
+        gratitudeStatusEl.textContent = `Logged for ${activeDate} ✓`;
+      } else {
+        gratitudeInputEl.value = "";
+        gratitudeStatusEl.textContent = `Not logged yet for ${activeDate}`;
+      }
+
+      gratitudeHistoryEl.innerHTML = "";
+      const recent = [...state.gratitudeEntries].slice(0, 3);
+      recent.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "gratitude-entry";
+        const strong = document.createElement("strong");
+        strong.textContent = item.date;
+        const span = document.createElement("span");
+        span.textContent = item.text;
+        div.appendChild(strong);
+        div.appendChild(span);
+        gratitudeHistoryEl.appendChild(div);
+      });
+    }
+
+    document.getElementById("save-gratitude-btn").addEventListener("click", () => {
+      const text = gratitudeInputEl.value.trim();
+      if (!text) return;
+      const existing = state.gratitudeEntries.find((e) => e.date === activeDate);
+      if (existing) {
+        existing.text = text;
+      } else {
+        state.gratitudeEntries.unshift({ date: activeDate, text });
+      }
+      saveState();
+      renderGratitude();
+      renderWeeklyDashboard();
+    });
+
+    function renderAffirmations() {
+      const container = document.getElementById("affirmations-container");
+      container.innerHTML = "";
+
+      const categories = ["Health", "Money", "Life"];
+      categories.forEach((cat) => {
+        const items = state.affirmations.filter((a) => a.category === cat);
+        const doneCount = items.filter((a) => (a.checkedDates || []).includes(activeDate)).length;
+
+        const group = document.createElement("div");
+        group.className = "affirmation-group";
+
+        const title = document.createElement("div");
+        title.className = "affirmation-group-title";
+        title.innerHTML = `<span>${cat} Affirmations</span><span class="module-meta">${doneCount}/${items.length}</span>`;
+        group.appendChild(title);
+
+        items.forEach((aff) => {
+          aff.checkedDates = aff.checkedDates || [];
+          const row = document.createElement("div");
+          row.className = "aff-row";
+
+          if (editingAffId === aff.id) {
+            const wrap = document.createElement("div");
+            wrap.className = "aff-edit-wrap";
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.className = "add-input";
+            input.value = aff.text;
+
+            const saveBtn = document.createElement("button");
+            saveBtn.type = "button";
+            saveBtn.className = "add-btn";
+            saveBtn.textContent = "Save";
+            saveBtn.addEventListener("click", () => {
+              const updated = input.value.trim();
+              if (updated) aff.text = updated;
+              editingAffId = null;
+              saveState();
+              renderAffirmations();
+            });
+
+            const cancelBtn = document.createElement("button");
+            cancelBtn.type = "button";
+            cancelBtn.className = "icon-btn";
+            cancelBtn.textContent = "Cancel";
+            cancelBtn.addEventListener("click", () => {
+              editingAffId = null;
+              renderAffirmations();
+            });
+
+            wrap.appendChild(input);
+            wrap.appendChild(saveBtn);
+            wrap.appendChild(cancelBtn);
+            row.appendChild(wrap);
+          } else {
+            const isChecked = aff.checkedDates.includes(activeDate);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = isChecked ? "habit-item done" : "habit-item";
+            btn.addEventListener("click", () => {
+              if (isChecked) {
+                aff.checkedDates = aff.checkedDates.filter((d) => d !== activeDate);
+              } else {
+                aff.checkedDates.push(activeDate);
+              }
+              saveState();
+              renderAffirmations();
+              renderWeeklyDashboard();
+            });
+            btn.innerHTML = `
+              <span class="checkbox-circle" aria-hidden="true">
+                <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span class="habit-name"></span>
+            `;
+            btn.querySelector(".habit-name").textContent = aff.text;
+
+            const editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.className = "icon-btn edit";
+            editBtn.textContent = "Edit";
+            editBtn.addEventListener("click", () => {
+              editingAffId = aff.id;
+              renderAffirmations();
+            });
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "icon-btn";
+            delBtn.textContent = "✕";
+            delBtn.setAttribute("aria-label", "Delete affirmation");
+            delBtn.addEventListener("click", () => {
+              state.affirmations = state.affirmations.filter((a) => a.id !== aff.id);
+              saveState();
+              renderAffirmations();
+              renderWeeklyDashboard();
+            });
+
+            row.appendChild(btn);
+            row.appendChild(editBtn);
+            row.appendChild(delBtn);
+          }
+
+          group.appendChild(row);
+        });
+
+        container.appendChild(group);
+      });
+
+      const total = state.affirmations.length;
+      const done = state.affirmations.filter((a) => (a.checkedDates || []).includes(activeDate)).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById("aff-progress-text").textContent = `Affirmations (${activeDate}): ${done} of ${total} read`;
+      document.getElementById("aff-progress-percent").textContent = `${pct}%`;
+      document.getElementById("aff-progress-fill").style.width = `${pct}%`;
+    }
+
+    document.getElementById("aff-add-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const category = document.getElementById("aff-cat-select").value;
+      const inputEl = document.getElementById("aff-input");
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      state.affirmations.push({
+        id: `a-${Date.now()}`,
+        category,
+        text,
+        checkedDates: []
+      });
+      inputEl.value = "";
+      saveState();
+      renderAffirmations();
+      renderWeeklyDashboard();
+    });
+
+    // ---------------- QUIT BAD HABITS ----------------
+    function computeCleanStreak(logs) {
+      let streak = 0;
+      let cursor = logs[activeDate] === "clean" ? activeDate : addDays(activeDate, -1);
+      let safety = 0;
+      while (cursor >= START_DATE && logs[cursor] === "clean" && safety < 400) {
+        streak++;
+        cursor = addDays(cursor, -1);
+        safety++;
+      }
+      return streak;
+    }
+
+    function renderBadHabits() {
+      const container = document.getElementById("quit-list-container");
+      container.innerHTML = "";
+
+      let cleanOnDayCount = 0;
+      let maxActiveStreak = 0;
+      let totalLogged = 0;
+      let totalClean = 0;
+
+      if (state.badHabits.length === 0) {
+        container.innerHTML = `<p class="empty-msg">Add any bad habit you want to leave and monitor it daily.</p>`;
+      }
+
+      state.badHabits.forEach((habit) => {
+        habit.logs = habit.logs || {};
+        const dayStatus = habit.logs[activeDate] || null;
+        if (dayStatus === "clean") cleanOnDayCount++;
+
+        const activeStreak = computeCleanStreak(habit.logs);
+        if (activeStreak > maxActiveStreak) maxActiveStreak = activeStreak;
+
+        const entries = Object.values(habit.logs);
+        const habitCleanDays = entries.filter((v) => v === "clean").length;
+        totalLogged += entries.length;
+        totalClean += habitCleanDays;
+
+        const card = document.createElement("div");
+        card.className = "quit-card";
+        if (dayStatus === "clean") card.classList.add("clean-today");
+        if (dayStatus === "slip") card.classList.add("slipped-today");
+
+        const top = document.createElement("div");
+        top.className = "quit-top";
+        top.innerHTML = `
+          <div>
+            <div class="quit-name"></div>
+            ${habit.note ? `<div class="quit-note"></div>` : ""}
+          </div>
+        `;
+        top.querySelector(".quit-name").textContent = habit.name;
+        if (habit.note) top.querySelector(".quit-note").textContent = `Instead: ${habit.note}`;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "icon-btn";
+        delBtn.textContent = "✕";
+        delBtn.setAttribute("aria-label", `Remove ${habit.name}`);
+        delBtn.addEventListener("click", () => {
+          state.badHabits = state.badHabits.filter((h) => h.id !== habit.id);
+          saveState();
+          renderBadHabits();
+          renderWeeklyDashboard();
+        });
+        top.appendChild(delBtn);
+        card.appendChild(top);
+
+        const metrics = document.createElement("div");
+        metrics.className = "quit-metrics";
+        metrics.innerHTML = `
+          <span class="metric-tag green">Clean streak: ${activeStreak} day${activeStreak === 1 ? "" : "s"}</span>
+          <span class="metric-tag">Total clean days: ${habitCleanDays}</span>
+          <span class="metric-tag">${activeDate}: ${dayStatus === "clean" ? "Stayed Clean" : dayStatus === "slip" ? "Slipped" : "Not logged"}</span>
+        `;
+        card.appendChild(metrics);
+
+        const sevenRow = document.createElement("div");
+        sevenRow.className = "seven-day-row";
+        sevenRow.innerHTML = `<span class="seven-day-label">7-day window:</span>`;
+        for (let i = -6; i <= 0; i++) {
+          const dk = addDays(activeDate, i);
+          const status = habit.logs[dk];
+          const dot = document.createElement("span");
+          dot.className = "day-dot" + (status === "clean" ? " clean" : status === "slip" ? " slip" : "");
+          dot.title = `${dk}: ${status || "not logged"}`;
+          dot.textContent = String(parseDateKey(dk).getDate());
+          sevenRow.appendChild(dot);
+        }
+        card.appendChild(sevenRow);
+
+        const actions = document.createElement("div");
+        actions.className = "quit-actions";
+
+        const cleanBtn = document.createElement("button");
+        cleanBtn.type = "button";
+        cleanBtn.className = "btn-clean";
+        cleanBtn.textContent = dayStatus === "clean" ? "✓ Clean (Logged)" : "✓ Stayed Clean";
+        cleanBtn.addEventListener("click", () => {
+          habit.logs[activeDate] = "clean";
+          saveState();
+          renderBadHabits();
+          renderWeeklyDashboard();
+        });
+
+        const slipBtn = document.createElement("button");
+        slipBtn.type = "button";
+        slipBtn.className = "btn-slip";
+        slipBtn.textContent = dayStatus === "slip" ? "↺ Slipped (Reset)" : "↺ Slipped";
+        slipBtn.addEventListener("click", () => {
+          habit.logs[activeDate] = "slip";
+          saveState();
+          renderBadHabits();
+          renderWeeklyDashboard();
+        });
+
+        actions.appendChild(cleanBtn);
+        actions.appendChild(slipBtn);
+        card.appendChild(actions);
+        container.appendChild(card);
+      });
+
+      document.getElementById("quit-clean-today").textContent = `${cleanOnDayCount} / ${state.badHabits.length}`;
+      document.getElementById("quit-best-streak").textContent = `${maxActiveStreak} day${maxActiveStreak === 1 ? "" : "s"}`;
+      const rate = totalLogged === 0 ? 0 : Math.round((totalClean / totalLogged) * 100);
+      document.getElementById("quit-clean-rate").textContent = `${rate}%`;
+    }
+
+    document.getElementById("quit-add-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameEl = document.getElementById("quit-name-input");
+      const noteEl = document.getElementById("quit-note-input");
+      const name = nameEl.value.trim();
+      if (!name) return;
+
+      state.badHabits.push({
+        id: `q-${Date.now()}`,
+        name,
+        note: noteEl.value.trim(),
+        logs: {}
+      });
+      nameEl.value = "";
+      noteEl.value = "";
+      saveState();
+      renderBadHabits();
+      renderWeeklyDashboard();
+    });
+
+    // ---------------- FOCUS STUDY TIMER & BACKUP ----------------
+    let timerPresetMins = 25;
+    let timerSecondsLeft = 25 * 60;
+    let timerInterval = null;
+    let timerElapsedSec = 0;
+
+    const timerDisplayEl = document.getElementById("timer-display");
+    const timerToggleBtn = document.getElementById("timer-toggle-btn");
+    const studyMinsTodayEl = document.getElementById("study-minutes-today");
+
+    function renderTimer() {
+      const m = Math.floor(timerSecondsLeft / 60);
+      const s = timerSecondsLeft % 60;
+      timerDisplayEl.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      timerToggleBtn.textContent = timerInterval ? "Pause" : "Start";
+
+      state.studyMinutesByDate = state.studyMinutesByDate || {};
+      const mins = state.studyMinutesByDate[activeDate] || 0;
+      studyMinsTodayEl.textContent = `${mins} min logged on ${activeDate}`;
+    }
+
+    function logStudyMinutes(minsToAdd) {
+      if (minsToAdd <= 0) return;
+      state.studyMinutesByDate = state.studyMinutesByDate || {};
+      state.studyMinutesByDate[activeDate] = (state.studyMinutesByDate[activeDate] || 0) + minsToAdd;
+      saveState();
+      renderTimer();
+      renderWeeklyDashboard();
+    }
+
+    function stopTimerInterval() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    document.querySelectorAll(".timer-btn[data-mins]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopTimerInterval();
+        timerPresetMins = parseInt(btn.dataset.mins, 10) || 25;
+        timerSecondsLeft = timerPresetMins * 60;
+        timerElapsedSec = 0;
+        document.querySelectorAll(".timer-btn[data-mins]").forEach((b) => b.classList.remove("active-preset"));
+        btn.classList.add("active-preset");
+        renderTimer();
+      });
+    });
+
+    timerToggleBtn.addEventListener("click", () => {
+      if (timerInterval) {
+        stopTimerInterval();
+        renderTimer();
+        return;
+      }
+      if (timerSecondsLeft <= 0) {
+        timerSecondsLeft = timerPresetMins * 60;
+        timerElapsedSec = 0;
+      }
+      stopTimerInterval();
+      timerInterval = setInterval(() => {
+        if (timerSecondsLeft > 0) {
+          timerSecondsLeft--;
+          timerElapsedSec++;
+          if (timerSecondsLeft === 0) {
+            stopTimerInterval();
+            logStudyMinutes(Math.max(1, Math.round(timerElapsedSec / 60)));
+            timerElapsedSec = 0;
+          }
+          renderTimer();
+        }
+      }, 1000);
+      renderTimer();
+    });
+
+    document.getElementById("timer-reset-btn").addEventListener("click", () => {
+      stopTimerInterval();
+      timerSecondsLeft = timerPresetMins * 60;
+      timerElapsedSec = 0;
+      renderTimer();
+    });
+
+    document.getElementById("timer-log-btn").addEventListener("click", () => {
+      const minsToLog = timerElapsedSec >= 60 ? Math.round(timerElapsedSec / 60) : 15;
+      timerElapsedSec = 0;
+      logStudyMinutes(minsToLog);
+    });
+
+    const backupStatusEl = document.getElementById("backup-status");
+
+    function showBackupMessage(msg, isError = false) {
+      backupStatusEl.textContent = msg;
+      backupStatusEl.classList.toggle("error", isError);
+      clearTimeout(window._backupMsgTimer);
+      window._backupMsgTimer = setTimeout(() => {
+        backupStatusEl.textContent = "";
+      }, 3500);
+    }
+
+    document.getElementById("export-backup-btn").addEventListener("click", () => {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `habit-hub-backup-${activeDate}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showBackupMessage("Backup downloaded ✓");
+      } catch (e) {
+        showBackupMessage("Could not export backup.", true);
+      }
+    });
+
+    const importFileInput = document.getElementById("import-file-input");
+    document.getElementById("import-backup-btn").addEventListener("click", () => {
+      importFileInput.click();
+    });
+
+    importFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ""));
+          if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.dailyHabits)) {
+            showBackupMessage("Invalid backup file.", true);
+            return;
+          }
+          state = { ...createDefaultState(), ...parsed };
+          saveState();
+          applyTheme();
+          setActiveTab(state.activeTab || "weekly");
+          renderAll();
+          showBackupMessage("Backup restored ✓");
+        } catch (err) {
+          showBackupMessage("Could not read JSON file.", true);
+        }
+      };
+      reader.readAsText(file);
+      importFileInput.value = "";
+    });
+
+    // ---------------- UNIQUE 5-PILLAR DASHBOARD ----------------
+    let weeklyChartInstance = null;
+    let radarChartInstance = null;
+
+    function getMondayOfWeek(dateStr) {
+      const d = parseDateKey(dateStr);
+      const day = d.getDay();
+      const diffToMon = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diffToMon);
+      return toDateKey(d);
+    }
+
+    function renderWeeklyDashboard() {
+      // 1. Live 5-pillar scores for activeDate
+      const scheduledToday = state.dailyHabits.filter((h) => isHabitScheduledOn(h, activeDate));
+      const doneToday = scheduledToday.filter((h) => (h.completedDates || []).includes(activeDate)).length;
+      const routineScore = scheduledToday.length === 0 ? 0 : Math.round((doneToday / scheduledToday.length) * 100);
+
+      const mealsList = state.meals || [];
+      const mealsDoneToday = mealsList.filter((m) => (m.completedDates || []).includes(activeDate)).length;
+      const nutritionScore = mealsList.length === 0 ? 0 : Math.round((mealsDoneToday / mealsList.length) * 100);
+
+      const studyMinsToday = (state.studyMinutesByDate && state.studyMinutesByDate[activeDate]) || 0;
+      const allTopics = [
+        ...state.vcfModules.flatMap((m) => m.topics),
+        ...state.k8sModules.flatMap((m) => m.topics)
+      ];
+      const topicsDoneToday = allTopics.filter((t) => t.completedDate === activeDate).length;
+      const studyScore = Math.min(100, Math.round((studyMinsToday / 45) * 60 + Math.min(topicsDoneToday, 2) * 20));
+
+      const hasGratitudeToday = state.gratitudeEntries.some((g) => g.date === activeDate);
+      const affDoneToday = state.affirmations.filter((a) => (a.checkedDates || []).includes(activeDate)).length;
+      const affRatio = state.affirmations.length === 0 ? 0 : affDoneToday / state.affirmations.length;
+      const mindsetScore = Math.round((hasGratitudeToday ? 40 : 0) + affRatio * 60);
+
+      const quitTotal = state.badHabits.length;
+      const quitCleanToday = state.badHabits.filter((b) => b.logs && b.logs[activeDate] === "clean").length;
+      const disciplineScore = quitTotal === 0 ? 0 : Math.round((quitCleanToday / quitTotal) * 100);
+
+      const overallScore = Math.round(
+        routineScore * 0.25 +
+        nutritionScore * 0.25 +
+        studyScore * 0.2 +
+        mindsetScore * 0.15 +
+        disciplineScore * 0.15
+      );
+
+      document.getElementById("dash-live-score").textContent = String(overallScore);
+      const weekend = isWeekendDate(activeDate);
+      document.getElementById("dash-hero-kicker").textContent =
+        `Daily Life-Pillar Score · ${weekend ? "Weekend Family Mode" : "Weekday Focus Mode"} (${activeDate})`;
+
+      const heroTitle = document.getElementById("dash-hero-title");
+      const heroInsight = document.getElementById("dash-hero-insight");
+
+      if (overallScore >= 85) {
+        heroTitle.textContent = "Outstanding day — all 5 pillars firing!";
+        heroInsight.textContent = "You crushed your routine, weight-gain nutrition, study, and discipline today. Finish with your bedtime gratitude to God.";
+      } else if (overallScore >= 50) {
+        heroTitle.textContent = "Strong momentum — keep stacking wins!";
+        const pendingParts = [];
+        if (nutritionScore < 70) pendingParts.push("log your remaining meals (oats, dal + dahi, fruits, Kapiva Shilajit)");
+        if (studyScore < 50) pendingParts.push("complete a VCF or Kubernetes focus block");
+        if (disciplineScore < 100) pendingParts.push("check in on Quit Habits");
+        if (mindsetScore < 60) pendingParts.push("save tonight's gratitude & affirmations");
+        heroInsight.textContent = pendingParts.length
+          ? `Next boost: ${pendingParts.slice(0, 2).join(" and ")}.`
+          : "You're right on track—wrap up your remaining check-ins before bed.";
+      } else {
+        heroTitle.textContent = "Fresh day — start with one small win!";
+        heroInsight.textContent = weekend
+          ? "Enjoy your family weekend while keeping your weight-gain meals, 5L water, and clean habits steady."
+          : "Start by checking off 4:45 AM Wake Up, GYM, your Oats + Kapiva Shilajit, and one VCF/Kubernetes topic.";
+      }
+
+      // 2. Weekly Mon-Sun aggregation
+      const mondayKey = getMondayOfWeek(activeDate);
+      const weekDates = [];
+      for (let i = 0; i < 7; i++) weekDates.push(addDays(mondayKey, i));
+
+      const startFmt = parseDateKey(weekDates[0]).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+      const endFmt = parseDateKey(weekDates[6]).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+      document.getElementById("dash-week-range").textContent = `${startFmt} – ${endFmt}`;
+
+      const labels = [];
+      const taskPcts = [];
+      const mealPcts = [];
+
+      let weekScheduledTotal = 0;
+      let weekCompletedTotal = 0;
+      let weekStudyTotal = 0;
+      let weekCleanTotal = 0;
+
+      const tbody = document.getElementById("week-table-body");
+      tbody.innerHTML = "";
+
+      weekDates.forEach((dk) => {
+        const dObj = parseDateKey(dk);
+        const shortDay = dObj.toLocaleDateString(undefined, { weekday: "short", day: "numeric" });
+        labels.push(shortDay);
+
+        const sched = state.dailyHabits.filter((h) => isHabitScheduledOn(h, dk));
+        const done = sched.filter((h) => (h.completedDates || []).includes(dk)).length;
+        const pct = sched.length === 0 ? 0 : Math.round((done / sched.length) * 100);
+        weekScheduledTotal += sched.length;
+        weekCompletedTotal += done;
+        taskPcts.push(pct);
+
+        const mDone = mealsList.filter((m) => (m.completedDates || []).includes(dk)).length;
+        const mPct = mealsList.length === 0 ? 0 : Math.round((mDone / mealsList.length) * 100);
+        mealPcts.push(mPct);
+
+        const mins = (state.studyMinutesByDate && state.studyMinutesByDate[dk]) || 0;
+        weekStudyTotal += mins;
+
+        const hasGrat = state.gratitudeEntries.some((g) => g.date === dk);
+        const cleanC = state.badHabits.filter((b) => b.logs && b.logs[dk] === "clean").length;
+        const slipC = state.badHabits.filter((b) => b.logs && b.logs[dk] === "slip").length;
+        weekCleanTotal += cleanC;
+
+        const isWknd = isWeekendDate(dk);
+        const tr = document.createElement("tr");
+        if (dk === activeDate) tr.className = "is-active-row";
+        tr.innerHTML = `
+          <td><strong>${shortDay}</strong></td>
+          <td><span class="mini-status ${isWknd ? "warn" : ""}">${isWknd ? "Weekend" : "Weekday"}</span></td>
+          <td><span class="mini-status ${pct === 100 && sched.length > 0 ? "good" : ""}">${done}/${sched.length} (${pct}%)</span></td>
+          <td><span class="mini-status ${mPct >= 85 ? "good" : ""}">${mDone}/${mealsList.length}</span></td>
+          <td>${mins} min</td>
+          <td><span class="mini-status ${hasGrat ? "good" : ""}">${hasGrat ? "Done ✓" : "—"}</span></td>
+          <td><span class="mini-status ${cleanC > 0 && slipC === 0 ? "good" : ""}">${cleanC} clean${slipC > 0 ? `, ${slipC} slip` : ""}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const weekAvg = weekScheduledTotal === 0 ? 0 : Math.round((weekCompletedTotal / weekScheduledTotal) * 100);
+      document.getElementById("dash-task-avg").textContent = `${weekAvg}%`;
+      document.getElementById("dash-task-sub").textContent = `${weekCompletedTotal} of ${weekScheduledTotal} scheduled`;
+      document.getElementById("dash-meals-today").textContent = `${mealsDoneToday} / ${mealsList.length}`;
+
+      const weights = Object.entries(state.weightByDate || {}).sort((a, b) => b[0].localeCompare(a[0]));
+      document.getElementById("dash-weight-latest").textContent = weights.length
+        ? `Latest: ${weights[0][1]} kg`
+        : "Weight: Not logged";
+
+      const doneTopicsAll = allTopics.filter((t) => t.completedDate).length;
+      document.getElementById("dash-study-total").textContent = `${weekStudyTotal} min`;
+      document.getElementById("dash-syllabus-sub").textContent = `${doneTopicsAll} of ${allTopics.length} syllabus topics`;
+      document.getElementById("dash-clean-total").textContent = String(weekCleanTotal);
+
+      // 3. Charts
+      if (typeof Chart !== "undefined") {
+        const barCanvas = document.getElementById("weekly-chart");
+        if (weeklyChartInstance) weeklyChartInstance.destroy();
+        weeklyChartInstance = new Chart(barCanvas, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "Tasks (%)",
+                data: taskPcts,
+                backgroundColor: "rgba(79, 70, 229, 0.82)",
+                borderRadius: 5
+              },
+              {
+                label: "Nutrition (%)",
+                data: mealPcts,
+                backgroundColor: "rgba(13, 148, 136, 0.82)",
+                borderRadius: 5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "bottom", labels: { boxWidth: 11, font: { size: 11 }, color: state.darkMode ? "#cbd5e1" : "#334155" } }
+            },
+            scales: {
+              x: {
+                ticks: { color: state.darkMode ? "#94a3b8" : "#475569" },
+                grid: { display: false }
+              },
+              y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { callback: (v) => v + "%", color: state.darkMode ? "#94a3b8" : "#475569" },
+                grid: { color: state.darkMode ? "#1f2937" : "#f1f5f9" }
+              }
+            }
+          }
+        });
+
+        const radarCanvas = document.getElementById("pillar-radar-chart");
+        if (radarChartInstance) radarChartInstance.destroy();
+        radarChartInstance = new Chart(radarCanvas, {
+          type: "radar",
+          data: {
+            labels: ["Routine", "Nutrition", "Tech Study", "Mindset", "Discipline"],
+            datasets: [
+              {
+                label: "Today's Pillars",
+                data: [routineScore, nutritionScore, studyScore, mindsetScore, disciplineScore],
+                backgroundColor: "rgba(16, 185, 129, 0.22)",
+                borderColor: "#10b981",
+                pointBackgroundColor: "#059669",
+                borderWidth: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              r: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { stepSize: 25, display: false },
+                grid: { color: state.darkMode ? "#334155" : "#e2e8f0" },
+                angleLines: { color: state.darkMode ? "#334155" : "#e2e8f0" },
+                pointLabels: { font: { size: 11, weight: "600" }, color: state.darkMode ? "#e2e8f0" : "#334155" }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // ---------------- DARK MODE TOGGLE ----------------
+    const themeToggleBtn = document.getElementById("theme-toggle-btn");
+
+    function applyTheme() {
+      const isDark = Boolean(state.darkMode);
+      document.body.classList.toggle("dark", isDark);
+      themeToggleBtn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", isDark ? "#0f172a" : "#4f46e5");
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+      saveState();
+      renderWeeklyDashboard();
+    });
+
+    // Initial render
+    applyTheme();
+    setActiveTab(state.activeTab || "weekly");
+    renderAll();
+  </script>
+</body>
+</html>
