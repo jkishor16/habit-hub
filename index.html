@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f46e5" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Personal Growth, Nutrition &amp; Study Hub — Step 7</title>
@@ -2234,17 +2236,44 @@
     let k8sFilter = "all";
     let editingAffId = null;
 
+    let storageWorks = false;
+    try {
+      const testKey = "__pgh_test__";
+      localStorage.setItem(testKey, "1");
+      localStorage.removeItem(testKey);
+      storageWorks = true;
+    } catch (e) {
+      storageWorks = false;
+    }
+
+    function updateStorageBadge(justSaved = false) {
+      const pill = document.getElementById("save-status");
+      if (!pill) return;
+      if (!storageWorks) {
+        pill.textContent = "Offline file: won't save on refresh";
+        pill.style.background = "#fef3c7";
+        pill.style.color = "#92400e";
+        pill.style.borderColor = "#fcd34d";
+        return;
+      }
+      pill.textContent = justSaved ? "Saved ✓" : "Auto-saved";
+    }
+
     function saveState() {
+      if (!storageWorks) {
+        updateStorageBadge(false);
+        return;
+      }
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        const pill = document.getElementById("save-status");
-        pill.textContent = "Saved ✓";
+        updateStorageBadge(true);
         clearTimeout(window._saveTimer);
         window._saveTimer = setTimeout(() => {
-          pill.textContent = "Auto-saved";
+          updateStorageBadge(false);
         }, 1200);
       } catch (e) {
-        // Ignore storage errors
+        storageWorks = false;
+        updateStorageBadge(false);
       }
     }
 
@@ -3449,8 +3478,15 @@
 
     // Initial render
     applyTheme();
+    updateStorageBadge(false);
     setActiveTab(state.activeTab || "weekly");
     renderAll();
+
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
