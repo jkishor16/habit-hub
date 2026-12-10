@@ -39,7 +39,10 @@
 
   <!-- Top Header -->
   <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-white text-center py-1 px-3 text-xs sm:text-sm font-bold tracking-wide shadow-sm">
+      🙏 श्री गुरुदेव दत्त 🙏
+    </div>
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">H</div>
         <div>
@@ -96,24 +99,47 @@
               <span class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Today's Dress Code &amp; Numerology</span>
               <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Moolank 3 · Bhagyank 5 · Kua 9</span>
             </div>
-            <div class="flex items-center gap-3">
-              <span id="dash-dress-swatch" class="w-8 h-8 rounded-full border-2 border-slate-300 dark:border-slate-600 shadow-inner shrink-0"></span>
-              <div>
-                <p class="text-base sm:text-lg font-bold leading-snug" id="dash-dress-title">White</p>
-                <p class="text-xs text-slate-600 dark:text-slate-400" id="dash-dress-sub">Lucky color for Monday · Avoid Indigo</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="rounded-xl bg-white/85 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 p-3 flex items-center gap-3">
+                <span id="dash-dress-swatch" class="w-9 h-9 rounded-full border-2 border-slate-300 dark:border-slate-500 shadow-inner shrink-0"></span>
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">👕 आजचा Shirt Color</p>
+                  <p class="text-sm sm:text-base font-bold leading-snug" id="dash-dress-title">White</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400" id="dash-dress-sub">Avoid Indigo</p>
+                </div>
+              </div>
+              <div id="dash-decision-box" class="rounded-xl border p-3 flex flex-col justify-center">
+                <p class="text-[11px] font-bold uppercase tracking-wider opacity-80">📅 Lucky Date Decision Check</p>
+                <p class="text-sm font-bold leading-snug mt-0.5" id="dash-decision-title">Checking date...</p>
+                <p class="text-[11px] opacity-85 mt-0.5" id="dash-decision-sub"></p>
               </div>
             </div>
             <p class="text-sm text-slate-700 dark:text-slate-300 pt-1" id="dash-num-cue"></p>
             <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
               <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">⌚ Silver + Gold Watch</span>
               <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">🪙 Metal Coins in Wallet</span>
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">🔢 Lucky: 1, 2, 3, 5 (Avoid 6)</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">🔢 Lucky: 1, 3, 5 (Avoid 6)</span>
             </div>
           </div>
           <div class="flex flex-col items-end gap-2">
             <button id="dash-num-toggle" type="button" class="px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm"></button>
             <span class="text-[11px] text-slate-500 dark:text-slate-400" id="dash-year-note">2026 Year 4: Discipline &amp; Savings</span>
           </div>
+        </div>
+
+        <!-- 90-Day Name & Signature Practice Strip -->
+        <div class="mt-4 pt-3.5 border-t border-amber-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1 flex-1 min-w-[230px]">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">✍️ 5-Min Name &amp; Signature Practice</span>
+              <span id="name-90-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">0 / 90 days</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Write <strong class="text-slate-800 dark:text-slate-200">Kiishor Baalasaheb Jaaddhav</strong> 21× in Green/Red ink · Signature: legible, 45° upward slant, single extended underline.</p>
+            <div class="w-full max-w-sm h-1.5 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
+              <div id="name-90-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <button id="dash-name-toggle" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm shrink-0"></button>
         </div>
       </div>
 
@@ -329,16 +355,19 @@
         </div>
       </div>
 
-      <!-- 15 Positive Affirmations -->
+      <!-- 15 Positive Affirmations (Marathi) -->
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold">15 Positive Affirmations (Health, Money, Life)</h2>
+            <h2 class="text-sm font-bold">15 Positive Affirmations (Career, Money, Peace &amp; Family)</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400">Check each one off before sleep or click Edit to customize wording.</p>
           </div>
           <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400" id="aff-count-label">0 / 15</span>
         </div>
-        <div id="affirmations-list" class="space-y-2"></div>
+        <div id="affirmations-list" class="space-y-3"></div>
+        <div class="rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 p-3.5 text-sm leading-relaxed text-slate-800 dark:text-amber-100 font-medium">
+          🙏 देवाचे आणि या सुंदर आयुष्याचे मी मनापासून आभार मानतो. माझ्या आयुष्यात जे काही चांगले आहे त्याबद्दल मी कृतज्ञ आहे. मी सुरक्षित आहे, मी आनंदी आहे आणि माझे भविष्य उज्ज्वल आहे. ❤️
+        </div>
       </div>
     </section>
 
@@ -435,7 +464,8 @@
         { id: 't8', time: '', endTime: '', title: 'Daily 10,000 Steps', days: 'everyday' },
         { id: 't9', time: '09:00', endTime: '', title: 'Hanuman Chalisa & Kindness to Elders/Staff', days: 'sat' },
         { id: 't10', time: '10:00', endTime: '', title: 'Quality Family Time & Weekend Reset', days: 'weekend' },
-        { id: 't11', time: '22:00', endTime: '', title: 'Night Gratitude to God & 15 Affirmations', days: 'everyday' }
+        { id: 't11', time: '22:00', endTime: '', title: 'Night Gratitude to God & 15 Affirmations', days: 'everyday' },
+        { id: 't12', time: '21:30', endTime: '', title: '5m Name & Signature Practice (Green/Red Pen · 21x)', days: 'everyday' }
       ];
 
       const DEFAULT_CKA = [
@@ -464,21 +494,21 @@
       ];
 
       const DEFAULT_AFFIRMATIONS = [
-        { id: 'a1', cat: 'Health', text: 'My body is strong, energetic, and gaining healthy lean muscle every day.' },
-        { id: 'a2', cat: 'Health', text: 'I nourish my body on time with clean, balanced food and 5 liters of water.' },
-        { id: 'a3', cat: 'Health', text: 'My mind is calm, disciplined, and deeply focused through daily meditation.' },
-        { id: 'a4', cat: 'Health', text: 'I sleep deeply on time and wake up refreshed at 4:45 AM.' },
-        { id: 'a5', cat: 'Health', text: 'Every workout and step makes me healthier and more resilient.' },
-        { id: 'a6', cat: 'Money', text: 'I manage my money with discipline, clarity, and smart saving habits.' },
-        { id: 'a7', cat: 'Money', text: 'Abundant, stable career and financial opportunities flow into my life.' },
-        { id: 'a8', cat: 'Money', text: 'My Kubernetes and SRE mastery multiplies my professional value.' },
-        { id: 'a9', cat: 'Money', text: 'I spend mindfully and build lasting wealth for my family.' },
-        { id: 'a10', cat: 'Money', text: 'Financial peace and security grow stronger for me every month.' },
-        { id: 'a11', cat: 'Life', text: 'I focus on one important goal at a time and finish what I start.' },
-        { id: 'a12', cat: 'Life', text: 'I am grateful to God, my parents, and my family for every blessing.' },
-        { id: 'a13', cat: 'Life', text: 'I communicate calmly, wisely, and respectfully with everyone.' },
-        { id: 'a14', cat: 'Life', text: 'I honor my routines on weekdays and cherish my family on weekends.' },
-        { id: 'a15', cat: 'Life', text: 'Each day I become a calmer, stronger, and better version of myself.' }
+        { id: 'a1', cat: '💻 Career & IT Growth', text: 'मी माझ्या IT Career मध्ये दिवसेंदिवस प्रगती करत आहे आणि माझे ज्ञान व कौशल्य सतत वाढत आहे.' },
+        { id: 'a2', cat: '💻 Career & IT Growth', text: 'माझ्याकडे नवीन संधी, चांगले Projects आणि मोठ्या Career Growth च्या संधी आकर्षित होत आहेत.' },
+        { id: 'a3', cat: '💻 Career & IT Growth', text: 'मी माझ्या कामात हुशार, आत्मविश्वासू, Creative आणि यशस्वी आहे.' },
+        { id: 'a4', cat: '💰 Money & Financial Abundance', text: 'पैसा माझ्याकडे अनेक चांगल्या आणि प्रामाणिक मार्गांनी आकर्षित होत आहे.' },
+        { id: 'a5', cat: '💰 Money & Financial Abundance', text: 'मी आर्थिकदृष्ट्या दिवसेंदिवस अधिक मजबूत, स्वतंत्र आणि समृद्ध होत आहे.' },
+        { id: 'a6', cat: '💰 Money & Financial Abundance', text: 'माझ्या आयुष्यात पैसा, संपत्ती आणि आर्थिक स्थैर्य सातत्याने वाढत आहे.' },
+        { id: 'a7', cat: '💰 Money & Financial Abundance', text: 'मी पैशाचा योग्य वापर करतो, चांगली बचत करतो आणि माझे आर्थिक भविष्य सुरक्षित बनवत आहे.' },
+        { id: 'a8', cat: '🧘 Peaceful & Happy Life', text: 'मी नेहमी शांत, आनंदी, सकारात्मक आणि समाधानी राहतो.' },
+        { id: 'a9', cat: '🧘 Peaceful & Happy Life', text: 'माझ्या आयुष्यातील प्रत्येक परिस्थिती मी संयमाने आणि सकारात्मक विचारांनी हाताळतो.' },
+        { id: 'a10', cat: '🧘 Peaceful & Happy Life', text: 'माझे शरीर निरोगी, मन शांत आणि विचार सकारात्मक आहेत.' },
+        { id: 'a11', cat: '🧘 Peaceful & Happy Life', text: 'मी प्रत्येक दिवस आनंदाने जगतो आणि माझ्या आयुष्यातील छोट्या छोट्या गोष्टींसाठी कृतज्ञ आहे.' },
+        { id: 'a12', cat: '❤️ Family Happiness & Love', text: 'माझे संपूर्ण कुटुंब निरोगी, आनंदी, सुरक्षित आणि समाधानी आहे.' },
+        { id: 'a13', cat: '❤️ Family Happiness & Love', text: 'माझ्या कुटुंबात नेहमी प्रेम, आनंद, एकमेकांचा आदर आणि एकता नांदते.' },
+        { id: 'a14', cat: '❤️ Family Happiness & Love', text: 'मी माझ्या कुटुंबाला चांगले आयुष्य, आर्थिक सुरक्षितता आणि आनंद देण्यासाठी सक्षम होत आहे.' },
+        { id: 'a15', cat: '❤️ Family Happiness & Love', text: 'माझ्या आणि माझ्या कुटुंबाच्या आयुष्यात सुख, समृद्धी, उत्तम आरोग्य आणि सकारात्मकता नांदत आहे.' }
       ];
 
       const DEFAULT_QUIT = [
@@ -544,6 +574,8 @@
           gratitudeLogs: {},
           budgetLogs: {},
           numerologyLogs: {},
+          namePracticeLogs: {},
+          affVersion: 3,
           affirmations: DEFAULT_AFFIRMATIONS,
           affLogs: {},
           quitHabits: DEFAULT_QUIT
@@ -567,7 +599,10 @@
           if (!Array.isArray(merged.tasks) || !merged.tasks.length) merged.tasks = DEFAULT_TASKS;
           if (!Array.isArray(merged.ckaTopics) || !merged.ckaTopics.length) merged.ckaTopics = DEFAULT_CKA;
           if (!Array.isArray(merged.meals) || !merged.meals.length) merged.meals = DEFAULT_MEALS;
-          if (!Array.isArray(merged.affirmations) || !merged.affirmations.length) merged.affirmations = DEFAULT_AFFIRMATIONS;
+          if (!Array.isArray(merged.affirmations) || !merged.affirmations.length || (merged.affVersion || 0) < 3) {
+            merged.affirmations = DEFAULT_AFFIRMATIONS;
+            merged.affVersion = 3;
+          }
           if (!Array.isArray(merged.quitHabits)) merged.quitHabits = DEFAULT_QUIT;
           // Ensure VCF references are never shown if migrating from an older backup
           merged.tasks = merged.tasks.filter(t => !/vcf/i.test(t.title || ''));
@@ -731,10 +766,35 @@
         const numInfo = NUMEROLOGY_BY_DAY[dow];
         const doneNum = Boolean(state.numerologyLogs[d]);
 
+        const dayOfMonth = parseISO(d).getDate();
+        let dateRoot = dayOfMonth;
+        while (dateRoot > 9) {
+          dateRoot = String(dateRoot).split('').reduce((acc, ch) => acc + Number(ch), 0);
+        }
+        const isLuckyDate = [1, 3, 5].includes(dateRoot);
+        const isUnluckyDate = dateRoot === 6;
+
         document.getElementById('dash-dress-swatch').style.backgroundColor = numInfo.swatch;
-        document.getElementById('dash-dress-title').textContent = `${numInfo.day} Dress Code: ${numInfo.dress}`;
+        document.getElementById('dash-dress-title').textContent = `${numInfo.day}: ${numInfo.dress} Shirt घाला`;
         document.getElementById('dash-dress-sub').textContent = numInfo.sub;
         document.getElementById('dash-num-cue').textContent = numInfo.cue;
+
+        const decBox = document.getElementById('dash-decision-box');
+        const decTitle = document.getElementById('dash-decision-title');
+        const decSub = document.getElementById('dash-decision-sub');
+        if (isLuckyDate) {
+          decBox.className = 'rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 p-3 flex flex-col justify-center';
+          decTitle.textContent = `✅ हो, आज Decision घेणे खूप योग्य आहे! (Date ${dayOfMonth} → ${dateRoot})`;
+          decSub.textContent = 'Lucky Date (1, 3, 5): नवीन काम, मीटिंग, प्रवास किंवा महत्त्वाच्या निर्णयासाठी उत्तम दिवस.';
+        } else if (isUnluckyDate) {
+          decBox.className = 'rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50/90 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200 p-3 flex flex-col justify-center';
+          decTitle.textContent = `⚠️ आज मोठे Decision टाळा (Date ${dayOfMonth} → 6)`;
+          decSub.textContent = 'Unlucky Date (6): मोठे आर्थिक निर्णय, नवीन सुरुवात किंवा प्रवास आज टाळा; नियमित काम करा.';
+        } else {
+          decBox.className = 'rounded-xl border border-sky-200 dark:border-sky-800 bg-sky-50/90 dark:bg-sky-950/40 text-sky-900 dark:text-sky-200 p-3 flex flex-col justify-center';
+          decTitle.textContent = `🟡 Neutral दिवस — सामान्य निर्णयासाठी ठीक (Date ${dayOfMonth} → ${dateRoot})`;
+          decSub.textContent = 'नियमित कामासाठी चांगला; खूप मोठ्या निर्णयासाठी 1, 3, किंवा 5 बेरीज येणारी तारीख निवडा.';
+        }
 
         const year = parseISO(d).getFullYear();
         document.getElementById('dash-year-note').textContent = year >= 2027
@@ -746,6 +806,18 @@
         numBtn.className = doneNum
           ? 'px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition'
           : 'px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition';
+
+        const nameLogs = state.namePracticeLogs || {};
+        const doneNameToday = Boolean(nameLogs[d]);
+        const totalNameDays = Object.values(nameLogs).filter(Boolean).length;
+        const namePct = Math.min(100, Math.round((totalNameDays / 90) * 100));
+        document.getElementById('name-90-count').textContent = `${totalNameDays} / 90 days`;
+        document.getElementById('name-90-bar').style.width = `${namePct}%`;
+        const nameBtn = document.getElementById('dash-name-toggle');
+        nameBtn.textContent = doneNameToday ? '✓ Practiced Today' : 'Mark 5m Practice Done';
+        nameBtn.className = doneNameToday
+          ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition shrink-0'
+          : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white shadow-sm transition shrink-0';
 
         const m = computeDayMetrics(d);
         document.getElementById('dash-date-short').textContent = d;
@@ -1028,17 +1100,24 @@
 
         const container = document.getElementById('affirmations-list');
         container.innerHTML = '';
+        let lastCat = '';
         state.affirmations.forEach((a, idx) => {
+          if (a.cat !== lastCat) {
+            lastCat = a.cat;
+            const heading = document.createElement('h3');
+            heading.className = 'text-xs font-bold text-slate-700 dark:text-slate-200 pt-2 first:pt-0';
+            heading.textContent = a.cat;
+            container.appendChild(heading);
+          }
           const checked = Boolean(affLog[a.id]);
           const row = document.createElement('div');
           row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40';
           row.innerHTML = `
-            <label class="flex items-center gap-3 flex-1 cursor-pointer">
-              <input type="checkbox" data-aff-id="${a.id}" ${checked ? 'checked' : ''} class="aff-cb w-4 h-4 accent-emerald-600 shrink-0" />
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 shrink-0">${a.cat}</span>
-              <span class="text-xs sm:text-sm ${checked ? 'line-through text-slate-400' : ''}">${idx + 1}. ${a.text}</span>
+            <label class="flex items-start gap-3 flex-1 cursor-pointer">
+              <input type="checkbox" data-aff-id="${a.id}" ${checked ? 'checked' : ''} class="aff-cb w-4 h-4 mt-0.5 accent-emerald-600 shrink-0" />
+              <span class="text-xs sm:text-sm leading-relaxed ${checked ? 'line-through text-slate-400' : ''}">${idx + 1}. ${a.text}</span>
             </label>
-            <button data-edit-aff="${a.id}" type="button" class="edit-aff-btn text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline px-2">Edit</button>
+            <button data-edit-aff="${a.id}" type="button" class="edit-aff-btn text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline px-2 shrink-0">Edit</button>
           `;
           container.appendChild(row);
         });
@@ -1156,6 +1235,15 @@
         saveState();
         renderAll();
         showToast(state.numerologyLogs[d] ? 'Numerology habit completed!' : 'Unmarked');
+      });
+
+      document.getElementById('dash-name-toggle').addEventListener('click', () => {
+        const d = state.selectedDate;
+        if (!state.namePracticeLogs) state.namePracticeLogs = {};
+        state.namePracticeLogs[d] = !state.namePracticeLogs[d];
+        saveState();
+        renderAll();
+        showToast(state.namePracticeLogs[d] ? '5-min Name & Signature practice logged!' : 'Unmarked');
       });
 
       document.getElementById('toggle-all-tasks').addEventListener('click', () => {
