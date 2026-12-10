@@ -3,3490 +3,1463 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#4f46e5" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0f172a" id="theme-color-meta" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Personal Growth, Nutrition &amp; Study Hub — Step 7</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>Habit Hub — Personal Growth & Numerology Planner</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M18 34l9 9 19-21' stroke='%2310b981' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: linear-gradient(155deg, #eef2ff 0%, #f8fafc 55%, #ecfdf5 100%);
-      color: #0f172a;
-      min-height: 100vh;
-      padding: 20px 12px 48px;
-    }
-
-    .app-shell {
-      width: 100%;
-      max-width: 860px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 22px;
-      padding: 22px 18px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
-      border: 1px solid #e2e8f0;
-    }
-
-    @media (min-width: 640px) {
-      .app-shell {
-        padding: 28px 28px;
-      }
-    }
-
-    /* Header */
-    .header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .step-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #4f46e5;
-      background: #eef2ff;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .header h1 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #0f172a;
-    }
-
-    .date-label {
-      font-size: 0.85rem;
-      color: #64748b;
-      margin-top: 3px;
-    }
-
-    .header-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .start-pill {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: #4338ca;
-      background: #eef2ff;
-      border: 1px solid #c7d2fe;
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
-
-    .save-pill {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: #047857;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
-
-    /* Journey Banner */
-    .journey-banner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 15px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
-      border: 1px solid #c7d2fe;
-      margin-bottom: 16px;
-      font-size: 0.84rem;
-      color: #312e81;
-    }
-
-    .journey-banner strong {
-      color: #1e1b4b;
-    }
-
-    .journey-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mini-btn {
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: 1px solid #c7d2fe;
-      background: #ffffff;
-      color: #4338ca;
-      font-size: 0.76rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .mini-btn:hover,
-    .mini-btn.active {
-      background: #4f46e5;
-      color: #ffffff;
-      border-color: #4f46e5;
-    }
-
-    .date-picker-mini {
-      padding: 4px 8px;
-      border-radius: 8px;
-      border: 1px solid #c7d2fe;
-      background: #ffffff;
-      color: #1e293b;
-      font-size: 0.78rem;
-      font-family: inherit;
-      font-weight: 600;
-    }
-
-    /* Navigation Tabs */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      background: #f1f5f9;
-      padding: 5px;
-      border-radius: 14px;
-      margin-bottom: 18px;
-    }
-
-    .tab-btn {
-      flex: 1 1 auto;
-      padding: 8px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      font-family: inherit;
-      color: #475569;
-      background: transparent;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.18s, color 0.18s, box-shadow 0.18s;
-      white-space: nowrap;
-      text-align: center;
-    }
-
-    .tab-btn:hover {
-      color: #0f172a;
-    }
-
-    .tab-btn.active {
-      background: #ffffff;
-      color: #4f46e5;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-    }
-
-    .view-panel {
-      display: none;
-    }
-
-    .view-panel.active {
-      display: block;
-    }
-
-    /* Focus Study Timer */
-    .timer-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 16px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #f8fafc;
-      margin-bottom: 16px;
-    }
-
-    .timer-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .timer-clock {
-      font-size: 1.5rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.02em;
-      color: #38bdf8;
-      min-width: 76px;
-    }
-
-    .timer-meta {
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      line-height: 1.35;
-    }
-
-    .timer-meta strong {
-      color: #ffffff;
-    }
-
-    .timer-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .timer-btn {
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #e2e8f0;
-      font-size: 0.76rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .timer-btn:hover {
-      background: #334155;
-    }
-
-    .timer-btn.primary {
-      background: #10b981;
-      border-color: #10b981;
-      color: #ffffff;
-    }
-
-    .timer-btn.primary:hover {
-      background: #059669;
-    }
-
-    .timer-btn.active-preset {
-      background: #4f46e5;
-      border-color: #6366f1;
-      color: #ffffff;
-    }
-
-    /* Unique Personal Dashboard */
-    .hero-score-card {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 18px 20px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0f766e 100%);
-      color: #ffffff;
-      margin-bottom: 16px;
-    }
-
-    .hero-score-left {
-      flex: 1 1 240px;
-    }
-
-    .hero-kicker {
-      font-size: 0.74rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #a5b4fc;
-      margin-bottom: 4px;
-    }
-
-    .hero-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .hero-insight {
-      font-size: 0.84rem;
-      color: #e0e7ff;
-      line-height: 1.45;
-    }
-
-    .score-ring-box {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 12px 16px;
-      border-radius: 14px;
-    }
-
-    .score-big {
-      font-size: 2rem;
-      font-weight: 700;
-      line-height: 1;
-      color: #34d399;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .score-sub {
-      font-size: 0.75rem;
-      color: #e2e8f0;
-      line-height: 1.3;
-    }
-
-    .dash-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .dash-kpi {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-
-    .dash-kpi-label {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: #64748b;
-    }
-
-    .dash-kpi-val {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #0f172a;
-      margin-top: 3px;
-    }
-
-    .dash-kpi-sub {
-      font-size: 0.72rem;
-      color: #64748b;
-      margin-top: 2px;
-    }
-
-    .charts-two-col {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 700px) {
-      .charts-two-col {
-        grid-template-columns: 1.35fr 1fr;
-      }
-    }
-
-    .chart-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 15px;
-    }
-
-    .chart-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .chart-card-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .chart-range-label {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: #4f46e5;
-      background: #eef2ff;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .chart-wrap {
-      position: relative;
-      height: 220px;
-      width: 100%;
-    }
-
-    .week-table-wrap {
-      overflow-x: auto;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      background: #ffffff;
-    }
-
-    .week-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.8rem;
-    }
-
-    .week-table th,
-    .week-table td {
-      padding: 9px 11px;
-      text-align: left;
-      border-bottom: 1px solid #f1f5f9;
-      white-space: nowrap;
-    }
-
-    .week-table th {
-      background: #f8fafc;
-      color: #475569;
-      font-weight: 700;
-      font-size: 0.74rem;
-    }
-
-    .week-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .week-table tr.is-active-row {
-      background: #eef2ff;
-    }
-
-    .mini-status {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.71rem;
-      font-weight: 600;
-      background: #f1f5f9;
-      color: #64748b;
-    }
-
-    .mini-status.good {
-      background: #dcfce7;
-      color: #15803d;
-    }
-
-    .mini-status.warn {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    /* Mode bar & Progress box */
-    .mode-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .mode-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    .mode-badge.weekday {
-      background: #eef2ff;
-      color: #3730a3;
-      border: 1px solid #c7d2fe;
-    }
-
-    .mode-badge.weekend {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fcd34d;
-    }
-
-    .progress-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
-
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: #334155;
-      margin-bottom: 8px;
-      gap: 8px;
-    }
-
-    .progress-percent {
-      font-weight: 700;
-      color: #10b981;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #10b981, #34d399);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .progress-fill.indigo {
-      background: linear-gradient(90deg, #4f46e5, #818cf8);
-    }
-
-    .progress-fill.sky {
-      background: linear-gradient(90deg, #0284c7, #38bdf8);
-    }
-
-    .progress-fill.amber {
-      background: linear-gradient(90deg, #d97706, #fbbf24);
-    }
-
-    .progress-fill.teal {
-      background: linear-gradient(90deg, #0d9488, #2dd4bf);
-    }
-
-    /* Forms */
-    .add-form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .time-input {
-      width: 118px;
-      padding: 10px 9px;
-      font-size: 0.86rem;
-      font-family: inherit;
-      color: #0f172a;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      outline: none;
-    }
-
-    .time-input:focus,
-    .add-input:focus,
-    .select-input:focus,
-    .textarea-input:focus {
-      border-color: #4f46e5;
-      background: #ffffff;
-    }
-
-    .add-input,
-    .select-input {
-      flex: 1 1 155px;
-      min-width: 0;
-      padding: 10px 13px;
-      font-size: 0.9rem;
-      font-family: inherit;
-      color: #0f172a;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      outline: none;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .select-input {
-      flex: 0 1 155px;
-    }
-
-    .add-btn {
-      padding: 10px 16px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      font-family: inherit;
-      color: #ffffff;
-      background: #4f46e5;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-      white-space: nowrap;
-    }
-
-    .add-btn:hover {
-      background: #4338ca;
-    }
-
-    .add-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* Habit & Meal lists */
-    .habit-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .habit-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .habit-item {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      flex: 1;
-      min-width: 0;
-      padding: 12px 14px;
-      background: #ffffff;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 14px;
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
-      font-size: 0.93rem;
-      color: #0f172a;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .habit-item:hover {
-      border-color: #c7d2fe;
-      background: #fafaff;
-    }
-
-    .habit-item.done {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
-    }
-
-    .checkbox-circle {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid #cbd5e1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: #ffffff;
-      transition: background 0.2s, border-color 0.2s;
-    }
-
-    .habit-item.done .checkbox-circle {
-      background: #10b981;
-      border-color: #10b981;
-    }
-
-    .check-icon {
-      width: 13px;
-      height: 13px;
-      stroke: #ffffff;
-      stroke-width: 3;
-      fill: none;
-      opacity: 0;
-      transform: scale(0.5);
-      transition: opacity 0.15s, transform 0.15s;
-    }
-
-    .habit-item.done .check-icon {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .time-chip {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #4338ca;
-      background: #eef2ff;
-      padding: 4px 8px;
-      border-radius: 8px;
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .habit-item.done .time-chip {
-      background: #dcfce7;
-      color: #15803d;
-    }
-
-    .habit-name {
-      flex: 1 1 180px;
-      min-width: 0;
-      font-weight: 500;
-      line-height: 1.4;
-      word-break: break-word;
-    }
-
-    .habit-sub {
-      display: block;
-      font-size: 0.77rem;
-      font-weight: 400;
-      color: #64748b;
-      margin-top: 2px;
-    }
-
-    .habit-item.done .habit-name {
-      color: #64748b;
-      text-decoration: line-through;
-    }
-
-    .habit-item.done .habit-sub {
-      text-decoration: none;
-    }
-
-    .day-type-tag {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-
-    .day-type-tag.weekday {
-      background: #f1f5f9;
-      color: #475569;
-    }
-
-    .day-type-tag.weekend {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .day-type-tag.daily {
-      background: #e0f2fe;
-      color: #0369a1;
-    }
-
-    .meal-tag {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: #ccfbf1;
-      color: #0f766e;
-      flex-shrink: 0;
-    }
-
-    .streak-pill {
-      font-size: 0.73rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: #fff7ed;
-      color: #c2410c;
-      border: 1px solid #fed7aa;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid #e2e8f0;
-      background: #ffffff;
-      color: #64748b;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
-      flex-shrink: 0;
-    }
-
-    .icon-btn:hover {
-      background: #fee2e2;
-      color: #b91c1c;
-      border-color: #fecaca;
-    }
-
-    .icon-btn.edit:hover {
-      background: #eef2ff;
-      color: #4338ca;
-      border-color: #c7d2fe;
-    }
-
-    .all-done-banner {
-      display: none;
-      margin-top: 16px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-align: center;
-    }
-
-    .all-done-banner.visible {
-      display: block;
-    }
-
-    /* Nutrition weight log bar */
-    .weight-card {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 15px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%);
-      border: 1px solid #99f6e4;
-      margin-bottom: 16px;
-      font-size: 0.84rem;
-      color: #115e59;
-    }
-
-    .weight-form {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .weight-input {
-      width: 96px;
-      padding: 7px 10px;
-      border-radius: 10px;
-      border: 1.5px solid #5eead4;
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: #0f172a;
-    }
-
-    /* Syllabus Modules */
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .filter-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .filter-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #475569;
-      font-size: 0.78rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .filter-pill.active {
-      background: #4f46e5;
-      border-color: #4f46e5;
-      color: #ffffff;
-    }
-
-    .today-study-badge {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #0369a1;
-      background: #e0f2fe;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .module-card {
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      background: #f8fafc;
-    }
-
-    .module-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .module-title {
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: #1e293b;
-    }
-
-    .module-meta {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #4f46e5;
-      background: #eef2ff;
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .topic-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .topic-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      padding: 10px 12px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
-      font-size: 0.88rem;
-      color: #0f172a;
-      transition: border-color 0.15s, background 0.15s;
-    }
-
-    .topic-btn:hover {
-      border-color: #c7d2fe;
-    }
-
-    .topic-btn.done {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
-    }
-
-    .topic-btn.done .checkbox-circle {
-      background: #10b981;
-      border-color: #10b981;
-    }
-
-    .topic-btn.done .check-icon {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .topic-btn.done .habit-name {
-      color: #64748b;
-      text-decoration: line-through;
-    }
-
-    .topic-date {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #15803d;
-      background: #dcfce7;
-      padding: 2px 8px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-
-    /* Night Ritual */
-    .gratitude-card {
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-      border: 1px solid #fde68a;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 20px;
-    }
-
-    .gratitude-card h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #92400e;
-      margin-bottom: 4px;
-    }
-
-    .gratitude-sub {
-      font-size: 0.84rem;
-      color: #78350f;
-      margin-bottom: 12px;
-    }
-
-    .textarea-input {
-      width: 100%;
-      min-height: 82px;
-      padding: 12px 14px;
-      font-size: 0.92rem;
-      font-family: inherit;
-      color: #0f172a;
-      background: #ffffff;
-      border: 1.5px solid #fcd34d;
-      border-radius: 12px;
-      resize: vertical;
-      outline: none;
-      margin-bottom: 10px;
-    }
-
-    .gratitude-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .gratitude-status {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #92400e;
-    }
-
-    .gratitude-history {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .gratitude-entry {
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid #fde68a;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.84rem;
-      color: #451a03;
-    }
-
-    .gratitude-entry strong {
-      display: block;
-      font-size: 0.75rem;
-      color: #b45309;
-      margin-bottom: 2px;
-    }
-
-    .affirmation-group {
-      margin-bottom: 16px;
-    }
-
-    .affirmation-group-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .aff-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .aff-edit-wrap {
-      display: flex;
-      flex: 1;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    /* Quit Bad Habits */
-    .quit-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .stat-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-
-    .stat-label {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #64748b;
-    }
-
-    .stat-value {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #0f172a;
-      margin-top: 2px;
-    }
-
-    .quit-card {
-      border: 1.5px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      background: #ffffff;
-    }
-
-    .quit-card.clean-today {
-      border-color: #86efac;
-      background: #f0fdf4;
-    }
-
-    .quit-card.slipped-today {
-      border-color: #fca5a5;
-      background: #fef2f2;
-    }
-
-    .quit-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .quit-name {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .quit-note {
-      font-size: 0.8rem;
-      color: #64748b;
-      margin-top: 2px;
-    }
-
-    .quit-metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .metric-tag {
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: #334155;
-    }
-
-    .metric-tag.green {
-      background: #dcfce7;
-      color: #15803d;
-    }
-
-    .seven-day-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .seven-day-label {
-      font-size: 0.75rem;
-      color: #64748b;
-      margin-right: 4px;
-    }
-
-    .day-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      background: #e2e8f0;
-      color: #64748b;
-      font-size: 0.68rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .day-dot.clean {
-      background: #10b981;
-      color: #ffffff;
-    }
-
-    .day-dot.slip {
-      background: #ef4444;
-      color: #ffffff;
-    }
-
-    .quit-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn-clean {
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: none;
-      background: #10b981;
-      color: #ffffff;
-      font-size: 0.83rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .btn-clean:hover {
-      background: #059669;
-    }
-
-    .btn-slip {
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid #fecaca;
-      background: #ffffff;
-      color: #b91c1c;
-      font-size: 0.83rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .btn-slip:hover {
-      background: #fee2e2;
-    }
-
-    /* Backup Footer */
-    .backup-footer {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid #e2e8f0;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .backup-info {
-      font-size: 0.8rem;
-      color: #64748b;
-    }
-
-    .backup-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .backup-btn {
-      padding: 7px 13px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #334155;
-      font-size: 0.8rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .backup-btn:hover {
-      background: #eef2ff;
-      border-color: #a5b4fc;
-      color: #3730a3;
-    }
-
-    .backup-status {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #047857;
-      margin-left: 6px;
-    }
-
-    .backup-status.error {
-      color: #b91c1c;
-    }
-
-    .empty-msg {
-      text-align: center;
-      color: #64748b;
-      font-size: 0.9rem;
-      padding: 20px 10px;
-    }
-
-    .theme-btn {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #334155;
-      font-size: 0.75rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
-    }
-
-    .theme-btn:hover {
-      background: #eef2ff;
-      color: #3730a3;
-      border-color: #a5b4fc;
-    }
-
-    /* Dark Mode Theme */
-    body.dark {
-      background: linear-gradient(155deg, #0b1120 0%, #0f172a 60%, #06211c 100%);
-      color: #f1f5f9;
-    }
-
-    body.dark .app-shell {
-      background: #111827;
-      border-color: #1f2937;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-    }
-
-    body.dark .header h1,
-    body.dark .dash-kpi-val,
-    body.dark .chart-card-title,
-    body.dark .module-title,
-    body.dark .affirmation-group-title,
-    body.dark .quit-name,
-    body.dark .stat-value {
-      color: #f8fafc;
-    }
-
-    body.dark .date-label,
-    body.dark .dash-kpi-label,
-    body.dark .dash-kpi-sub,
-    body.dark .habit-sub,
-    body.dark .quit-note,
-    body.dark .stat-label,
-    body.dark .backup-info,
-    body.dark .seven-day-label,
-    body.dark .empty-msg {
-      color: #94a3b8;
-    }
-
-    body.dark .step-badge,
-    body.dark .start-pill,
-    body.dark .chart-range-label,
-    body.dark .module-meta {
-      background: #1e1b4b;
-      color: #a5b4fc;
-      border-color: #312e81;
-    }
-
-    body.dark .save-pill {
-      background: #064e3b;
-      color: #6ee7b7;
-      border-color: #065f46;
-    }
-
-    body.dark .theme-btn {
-      background: #1f2937;
-      color: #e2e8f0;
-      border-color: #374151;
-    }
-
-    body.dark .journey-banner {
-      background: linear-gradient(135deg, #1e1b4b 0%, #172554 100%);
-      border-color: #312e81;
-      color: #c7d2fe;
-    }
-
-    body.dark .journey-banner strong {
-      color: #ffffff;
-    }
-
-    body.dark .mini-btn,
-    body.dark .date-picker-mini,
-    body.dark .filter-pill,
-    body.dark .backup-btn,
-    body.dark .icon-btn {
-      background: #1f2937;
-      color: #e2e8f0;
-      border-color: #374151;
-    }
-
-    body.dark .mini-btn.active,
-    body.dark .filter-pill.active {
-      background: #4f46e5;
-      color: #ffffff;
-      border-color: #6366f1;
-    }
-
-    body.dark .tabs {
-      background: #1f2937;
-    }
-
-    body.dark .tab-btn {
-      color: #94a3b8;
-    }
-
-    body.dark .tab-btn:hover {
-      color: #f8fafc;
-    }
-
-    body.dark .tab-btn.active {
-      background: #0f172a;
-      color: #818cf8;
-    }
-
-    body.dark .dash-kpi,
-    body.dark .progress-box,
-    body.dark .module-card,
-    body.dark .stat-card {
-      background: #1f2937;
-      border-color: #374151;
-    }
-
-    body.dark .progress-header {
-      color: #e2e8f0;
-    }
-
-    body.dark .progress-track {
-      background: #374151;
-    }
-
-    body.dark .chart-card,
-    body.dark .week-table-wrap,
-    body.dark .habit-item,
-    body.dark .topic-btn,
-    body.dark .quit-card {
-      background: #172033;
-      border-color: #293548;
-      color: #f1f5f9;
-    }
-
-    body.dark .habit-item:hover,
-    body.dark .topic-btn:hover {
-      border-color: #4f46e5;
-      background: #1e293b;
-    }
-
-    body.dark .habit-item.done,
-    body.dark .topic-btn.done,
-    body.dark .quit-card.clean-today {
-      background: #062b22;
-      border-color: #065f46;
-    }
-
-    body.dark .quit-card.slipped-today {
-      background: #311216;
-      border-color: #7f1d1d;
-    }
-
-    body.dark .checkbox-circle {
-      background: #0f172a;
-      border-color: #475569;
-    }
-
-    body.dark .time-chip {
-      background: #1e1b4b;
-      color: #a5b4fc;
-    }
-
-    body.dark .habit-item.done .time-chip {
-      background: #064e3b;
-      color: #6ee7b7;
-    }
-
-    body.dark .day-type-tag.weekday,
-    body.dark .metric-tag,
-    body.dark .mini-status {
-      background: #1f2937;
-      color: #cbd5e1;
-    }
-
-    body.dark .mini-status.good,
-    body.dark .metric-tag.green {
-      background: #064e3b;
-      color: #6ee7b7;
-    }
-
-    body.dark .mini-status.warn,
-    body.dark .day-type-tag.weekend {
-      background: #451a03;
-      color: #fcd34d;
-    }
-
-    body.dark .week-table th {
-      background: #1f2937;
-      color: #cbd5e1;
-    }
-
-    body.dark .week-table td {
-      border-bottom-color: #1f2937;
-      color: #e2e8f0;
-    }
-
-    body.dark .week-table tr.is-active-row {
-      background: #1e1b4b;
-    }
-
-    body.dark .time-input,
-    body.dark .add-input,
-    body.dark .select-input,
-    body.dark .textarea-input,
-    body.dark .weight-input {
-      background: #0f172a;
-      border-color: #334155;
-      color: #f8fafc;
-    }
-
-    body.dark .weight-card {
-      background: linear-gradient(135deg, #062b26 0%, #062b22 100%);
-      border-color: #115e59;
-      color: #99f6e4;
-    }
-
-    body.dark .gratitude-card {
-      background: linear-gradient(135deg, #2d1c06 0%, #3b2306 100%);
-      border-color: #78350f;
-    }
-
-    body.dark .gratitude-card h2 {
-      color: #fde68a;
-    }
-
-    body.dark .gratitude-sub,
-    body.dark .gratitude-status {
-      color: #fcd34d;
-    }
-
-    body.dark .gratitude-entry {
-      background: rgba(15, 23, 42, 0.72);
-      border-color: #78350f;
-      color: #fef3c7;
-    }
-
-    body.dark .backup-footer {
-      border-top-color: #1f2937;
-    }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
-  <main class="app-shell">
-    <header class="header">
-      <div>
-        <span class="step-badge">Step 7 · Ready for Dec 7 + Night Dark Mode</span>
-        <h1>Personal Growth &amp; Habit Hub</h1>
-        <p id="today-date" class="date-label"></p>
-      </div>
-      <div class="header-badges">
-        <span id="journey-pill" class="start-pill">Starts Dec 7, 2026</span>
-        <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Toggle dark mode">🌙 Dark</button>
-        <span id="save-status" class="save-pill">Auto-saved</span>
-      </div>
-    </header>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
 
-    <div class="journey-banner">
-      <div id="journey-message">Official tracking starts <strong>Mon, Dec 7, 2026</strong>.</div>
-      <div class="journey-controls">
-        <button type="button" id="btn-jump-start" class="mini-btn">Mon Dec 7</button>
-        <button type="button" id="btn-jump-sat" class="mini-btn">Sat Dec 12 (Weekend)</button>
-        <input type="date" id="active-date-picker" class="date-picker-mini" aria-label="Select date to view or log" />
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-xs rounded-xl bg-slate-900 dark:bg-emerald-600 text-white px-4 py-3 text-sm font-medium shadow-xl transition-all"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">H</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Habit Hub</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400" id="day-counter-label">Day 1 · Since Dec 7, 2026</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="storage-badge" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Auto-saved
+        </span>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          🌙 Dark
+        </button>
       </div>
     </div>
 
-    <nav class="tabs" role="tablist" aria-label="App windows">
-      <button type="button" class="tab-btn active" data-tab="weekly" role="tab" aria-selected="true">Dashboard</button>
-      <button type="button" class="tab-btn" data-tab="daily" role="tab" aria-selected="false">Daily Tasks</button>
-      <button type="button" class="tab-btn" data-tab="meals" role="tab" aria-selected="false">Nutrition &amp; Meals</button>
-      <button type="button" class="tab-btn" data-tab="vcf" role="tab" aria-selected="false">VCF Syllabus</button>
-      <button type="button" class="tab-btn" data-tab="k8s" role="tab" aria-selected="false">Kubernetes</button>
-      <button type="button" class="tab-btn" data-tab="night" role="tab" aria-selected="false">Night Ritual</button>
-      <button type="button" class="tab-btn" data-tab="quit" role="tab" aria-selected="false">Quit Habits</button>
+    <!-- Date & Mode Bar -->
+    <div class="max-w-5xl mx-auto px-4 pb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="prev-day-btn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold">←</button>
+        <input id="date-picker" type="date" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-medium text-xs" />
+        <button id="next-day-btn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold">→</button>
+        <button id="today-btn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-semibold">Today</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="mode-pill" class="px-2.5 py-1 rounded-full font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Weekday Routine (Mon–Fri)</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-5xl mx-auto px-4 flex gap-1.5 overflow-x-auto no-scrollbar pb-2.5" id="nav-tabs" aria-label="Main sections">
+      <button data-tab="dashboard" type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">Dashboard</button>
+      <button data-tab="daily" type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">Daily Tasks</button>
+      <button data-tab="cka" type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">Kubernetes CKA</button>
+      <button data-tab="nutrition" type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">Nutrition</button>
+      <button data-tab="night" type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">Night Ritual</button>
+      <button data-tab="quit" type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">Quit Habits</button>
     </nav>
+  </header>
 
-    <!-- SHARED FOCUS STUDY TIMER -->
-    <div id="focus-timer-bar" class="timer-bar" aria-label="Study focus timer">
-      <div class="timer-left">
-        <div id="timer-display" class="timer-clock">25:00</div>
-        <div class="timer-meta">
-          <strong>Study Focus Timer</strong> (VCF &amp; Kubernetes)<br />
-          <span id="study-minutes-today">0 min logged on selected day</span>
-        </div>
-      </div>
-      <div class="timer-controls">
-        <button type="button" class="timer-btn active-preset" data-mins="25">25m</button>
-        <button type="button" class="timer-btn" data-mins="45">45m</button>
-        <button type="button" class="timer-btn" data-mins="60">60m</button>
-        <button type="button" id="timer-toggle-btn" class="timer-btn primary">Start</button>
-        <button type="button" id="timer-reset-btn" class="timer-btn">Reset</button>
-        <button type="button" id="timer-log-btn" class="timer-btn">+ Log Min</button>
-      </div>
-    </div>
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-6">
 
-    <!-- WINDOW 1: UNIQUE PERSONAL DASHBOARD -->
-    <section id="panel-weekly" class="view-panel active">
-      <div class="hero-score-card">
-        <div class="hero-score-left">
-          <div id="dash-hero-kicker" class="hero-kicker">Daily Life-Pillar Score · Weekday Routine</div>
-          <div id="dash-hero-title" class="hero-title">Ready to build momentum!</div>
-          <p id="dash-hero-insight" class="hero-insight">Check off your morning routine, oats + Kapiva Shilajit, and a VCF/Kubernetes topic to watch your 5-pillar balance grow.</p>
-        </div>
-        <div class="score-ring-box">
-          <div id="dash-live-score" class="score-big">0</div>
-          <div class="score-sub">out of 100<br />Daily Score</div>
-        </div>
-      </div>
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-panel space-y-5">
 
-      <div class="dash-kpi-grid">
-        <div class="dash-kpi">
-          <div class="dash-kpi-label">Weekly Task Avg</div>
-          <div id="dash-task-avg" class="dash-kpi-val">0%</div>
-          <div id="dash-task-sub" class="dash-kpi-sub">0 of 0 scheduled</div>
-        </div>
-        <div class="dash-kpi">
-          <div class="dash-kpi-label">Meals &amp; Fuel Today</div>
-          <div id="dash-meals-today" class="dash-kpi-val">0 / 7</div>
-          <div id="dash-weight-latest" class="dash-kpi-sub">Weight: Not logged</div>
-        </div>
-        <div class="dash-kpi">
-          <div class="dash-kpi-label">Weekly Study Time</div>
-          <div id="dash-study-total" class="dash-kpi-val">0 min</div>
-          <div id="dash-syllabus-sub" class="dash-kpi-sub">0 of 0 syllabus topics</div>
-        </div>
-        <div class="dash-kpi">
-          <div class="dash-kpi-label">Clean Habit Logs</div>
-          <div id="dash-clean-total" class="dash-kpi-val">0</div>
-          <div class="dash-kpi-sub">This Mon–Sun week</div>
-        </div>
-      </div>
-
-      <div class="charts-two-col">
-        <div class="chart-card">
-          <div class="chart-card-head">
-            <span class="chart-card-title">Mon–Sun Routine (%) &amp; Nutrition (%)</span>
-            <span id="dash-week-range" class="chart-range-label">Dec 7 – Dec 13</span>
+      <!-- Today's Numerology & Dress Code Card -->
+      <div class="rounded-2xl border border-amber-200/80 dark:border-amber-900/60 bg-gradient-to-br from-amber-50/90 via-white to-emerald-50/60 dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/30 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-2 flex-1 min-w-[240px]">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Today's Dress Code &amp; Numerology</span>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Moolank 3 · Bhagyank 5 · Kua 9</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="dash-dress-swatch" class="w-8 h-8 rounded-full border-2 border-slate-300 dark:border-slate-600 shadow-inner shrink-0"></span>
+              <div>
+                <p class="text-base sm:text-lg font-bold leading-snug" id="dash-dress-title">White</p>
+                <p class="text-xs text-slate-600 dark:text-slate-400" id="dash-dress-sub">Lucky color for Monday · Avoid Indigo</p>
+              </div>
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-300 pt-1" id="dash-num-cue"></p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">⌚ Silver + Gold Watch</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">🪙 Metal Coins in Wallet</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">🔢 Lucky: 1, 2, 3, 5 (Avoid 6)</span>
+            </div>
           </div>
-          <div class="chart-wrap">
+          <div class="flex flex-col items-end gap-2">
+            <button id="dash-num-toggle" type="button" class="px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm"></button>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400" id="dash-year-note">2026 Year 4: Discipline &amp; Savings</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Score Hero + 4 Quick KPIs -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-slate-900 dark:bg-slate-900 border border-slate-800 text-white p-5 flex flex-col justify-between shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Daily Life-Pillar Score</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold" id="dash-date-short">Today</span>
+          </div>
+          <div class="my-3 flex items-baseline gap-2">
+            <span class="text-5xl font-extrabold tracking-tight" id="dash-score">0</span>
+            <span class="text-slate-400 text-sm font-medium">/ 100</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed" id="dash-next-step">Complete your morning routine and CKA focus block to build momentum.</p>
+        </div>
+
+        <div class="md:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Routine</p>
+            <p class="text-2xl font-bold mt-1" id="kpi-routine">0%</p>
+            <p class="text-[11px] text-slate-400 mt-1" id="kpi-routine-sub">0/0 done</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Nutrition</p>
+            <p class="text-2xl font-bold mt-1" id="kpi-nutrition">0%</p>
+            <p class="text-[11px] text-slate-400 mt-1" id="kpi-nutrition-sub">0/7 meals</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">CKA Focus</p>
+            <p class="text-2xl font-bold mt-1" id="kpi-cka">0m</p>
+            <p class="text-[11px] text-slate-400 mt-1" id="kpi-cka-sub">0% syllabus</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Clean Streak</p>
+            <p class="text-2xl font-bold mt-1" id="kpi-clean">0d</p>
+            <p class="text-[11px] text-slate-400 mt-1" id="kpi-clean-sub">Quit habits</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <h2 class="text-sm font-bold mb-3">Today's 5-Pillar Balance</h2>
+          <div class="relative h-72">
+            <canvas id="radar-chart"></canvas>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold">Weekly Routine vs. Nutrition</h2>
+            <span class="text-xs text-slate-500 dark:text-slate-400" id="week-range-label"></span>
+          </div>
+          <div class="relative h-72">
             <canvas id="weekly-chart"></canvas>
           </div>
         </div>
-
-        <div class="chart-card">
-          <div class="chart-card-head">
-            <span class="chart-card-title">Today's 5-Pillar Balance</span>
-            <span class="chart-range-label">Live</span>
-          </div>
-          <div class="chart-wrap">
-            <canvas id="pillar-radar-chart"></canvas>
-          </div>
-        </div>
       </div>
 
-      <div class="week-table-wrap">
-        <table class="week-table">
+      <!-- 7-Day Weekly Breakdown Table -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm overflow-x-auto">
+        <h2 class="text-sm font-bold mb-3">Mon–Sun Weekly Snapshot</h2>
+        <table class="w-full text-left text-xs border-collapse">
           <thead>
-            <tr>
-              <th>Day</th>
-              <th>Mode</th>
-              <th>Tasks</th>
-              <th>Meals</th>
-              <th>Study</th>
-              <th>Gratitude</th>
-              <th>Quit Habits</th>
+            <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+              <th class="py-2 pr-3 font-semibold">Day</th>
+              <th class="py-2 pr-3 font-semibold">Dress Code</th>
+              <th class="py-2 pr-3 font-semibold">Routine</th>
+              <th class="py-2 pr-3 font-semibold">Nutrition</th>
+              <th class="py-2 pr-3 font-semibold">CKA Study</th>
+              <th class="py-2 pr-3 font-semibold">Numerology</th>
+              <th class="py-2 font-semibold">Gratitude</th>
             </tr>
           </thead>
-          <tbody id="week-table-body"></tbody>
+          <tbody id="weekly-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/70"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- WINDOW 2: DAILY TIMED HABITS -->
-    <section id="panel-daily" class="view-panel">
-      <div class="mode-bar">
-        <span id="day-mode-badge" class="mode-badge weekday">Weekday Routine (Mon–Fri)</span>
-        <div class="filter-pills" id="daily-view-toggle">
-          <button type="button" class="filter-pill active" data-view="scheduled">Scheduled for This Day</button>
-          <button type="button" class="filter-pill" data-view="all">All Tasks (Mon–Sun)</button>
+    <!-- ==================== TAB 2: DAILY TASKS ==================== -->
+    <section id="tab-daily" class="tab-panel hidden space-y-4">
+      <!-- Compact Day Dress & Numerology Banner -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <span id="daily-dress-swatch" class="w-7 h-7 rounded-full border-2 border-slate-300 dark:border-slate-600 shrink-0"></span>
+          <div>
+            <p class="text-sm font-bold" id="daily-dress-line">Dress Code: White</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400" id="daily-num-line"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="toggle-all-tasks" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700">Show All (Mon–Sun)</button>
         </div>
       </div>
 
-      <div class="progress-box" aria-label="Selected day's progress">
-        <div class="progress-header">
-          <span id="progress-text">0 of 0 completed</span>
-          <span id="progress-percent" class="progress-percent">0%</span>
-        </div>
-        <div class="progress-track">
-          <div id="progress-fill" class="progress-fill"></div>
-        </div>
-      </div>
-
-      <form id="add-form" class="add-form">
-        <input id="habit-time" class="time-input" type="time" value="07:00" aria-label="Start time (optional)" title="Start time (leave blank for All Day)" />
-        <input id="habit-end-time" class="time-input" type="time" value="" aria-label="End time (optional)" title="End time (optional)" />
-        <select id="habit-days" class="select-input" aria-label="Schedule days">
+      <!-- Add Task Form -->
+      <form id="add-task-form" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <input id="task-time" type="time" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" title="Start time (optional)" />
+        <input id="task-end-time" type="time" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" title="End time (optional)" />
+        <input id="task-title" type="text" placeholder="Add a daily habit or task..." required class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+        <select id="task-days" class="sm:col-span-2 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-medium">
           <option value="weekday">Mon–Fri</option>
+          <option value="everyday">Every Day</option>
           <option value="weekend">Sat–Sun</option>
-          <option value="daily">Every Day</option>
+          <option value="mon">Mondays Only</option>
+          <option value="thu">Thursdays Only</option>
+          <option value="sat">Saturdays Only</option>
         </select>
-        <input
-          id="habit-input"
-          class="add-input"
-          type="text"
-          placeholder="Add a daily task..."
-          aria-label="New habit name"
-          autocomplete="off"
-        />
-        <button type="submit" class="add-btn">Add</button>
+        <button type="submit" class="sm:col-span-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Add Task</button>
       </form>
 
-      <ul id="habit-list" class="habit-list"></ul>
-
-      <div id="all-done-banner" class="all-done-banner" role="status">
-        All scheduled tasks completed for this day — awesome discipline!
-      </div>
+      <!-- Task List -->
+      <div id="task-list" class="space-y-2.5"></div>
     </section>
 
-    <!-- WINDOW 3: NUTRITION & HEALTHY MEALS (WEIGHT GAIN & MUSCLE STRENGTH) -->
-    <section id="panel-meals" class="view-panel">
-      <div class="weight-card">
-        <div>
-          <strong>Weight Gain &amp; Muscle Strength Fuel</strong><br />
-          <span id="weight-status-text">Log your morning body weight to track steady lean gain.</span>
+    <!-- ==================== TAB 3: KUBERNETES CKA (SINGLE FOCUS) ==================== -->
+    <section id="tab-cka" class="tab-panel hidden space-y-4">
+      <!-- Single-Focus Banner & Timer -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Single-Focus Mode</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">One goal at a time · CKA Exam</span>
+          </div>
+          <h2 class="text-lg font-bold">Kubernetes CKA Study Focus</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Finish one topic completely before moving to the next. Today logged: <strong id="cka-today-mins" class="text-slate-800 dark:text-slate-200">0 min</strong> · Mastery: <strong id="cka-mastery-pct" class="text-emerald-600 dark:text-emerald-400">0%</strong></p>
         </div>
-        <form id="weight-form" class="weight-form">
-          <input id="weight-input" class="weight-input" type="number" step="0.1" min="30" max="200" placeholder="kg (e.g. 64.5)" aria-label="Body weight in kg" />
-          <button type="submit" class="add-btn">Save kg</button>
+
+        <div class="flex flex-col items-end gap-2">
+          <div class="text-3xl font-extrabold tabular-nums tracking-tight" id="timer-display">25:00</div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button data-preset="25" type="button" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">25m</button>
+            <button data-preset="45" type="button" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">45m</button>
+            <button data-preset="60" type="button" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">60m</button>
+            <button id="timer-start-btn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">Start</button>
+            <button id="timer-reset-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-700">Reset</button>
+            <button id="log-min-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">+15m Log</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter + Add CKA Topic -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex gap-1.5">
+          <button data-ckafilter="all" type="button" class="cka-filter px-3 py-1.5 rounded-lg text-xs font-semibold">All</button>
+          <button data-ckafilter="pending" type="button" class="cka-filter px-3 py-1.5 rounded-lg text-xs font-semibold">Pending</button>
+          <button data-ckafilter="done" type="button" class="cka-filter px-3 py-1.5 rounded-lg text-xs font-semibold">Completed</button>
+        </div>
+        <form id="add-cka-form" class="flex gap-2 flex-1 max-w-md">
+          <input id="cka-topic-input" type="text" placeholder="Add custom CKA topic..." required class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+          <select id="cka-domain-select" class="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+            <option value="Cluster Architecture (25%)">Architecture</option>
+            <option value="Workloads & Scheduling (15%)">Workloads</option>
+            <option value="Services & Networking (20%)">Networking</option>
+            <option value="Storage (10%)">Storage</option>
+            <option value="Troubleshooting (30%)">Troubleshooting</option>
+          </select>
+          <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Add</button>
         </form>
       </div>
 
-      <div class="progress-box">
-        <div class="progress-header">
-          <span id="meals-progress-text">0 of 7 healthy meals &amp; energy fuel logged</span>
-          <span id="meals-progress-percent" class="progress-percent">0%</span>
-        </div>
-        <div class="progress-track">
-          <div id="meals-progress-fill" class="progress-fill teal"></div>
-        </div>
-      </div>
-
-      <form id="meal-add-form" class="add-form">
-        <input id="meal-time" class="time-input" type="time" value="12:30" aria-label="Meal time" />
-        <select id="meal-tag-select" class="select-input" aria-label="Meal category">
-          <option value="Breakfast">Breakfast</option>
-          <option value="Supplement">Supplement</option>
-          <option value="Fruits">Healthy Fruits</option>
-          <option value="Lunch">Lunch</option>
-          <option value="Pre-Workout">Pre-Workout</option>
-          <option value="Snack">Strength Snack</option>
-          <option value="Dinner">Dinner</option>
-        </select>
-        <input id="meal-name-input" class="add-input" type="text" placeholder="Add a meal (e.g. Sprouts &amp; Paneer bowl)" autocomplete="off" />
-        <input id="meal-benefit-input" class="add-input" type="text" placeholder="Benefit (e.g. High protein)" autocomplete="off" />
-        <button type="submit" class="add-btn">Add Meal</button>
-      </form>
-
-      <ul id="meal-list" class="habit-list"></ul>
+      <div id="cka-list" class="space-y-3"></div>
     </section>
 
-    <!-- WINDOW 4: VCF 9.0 SYLLABUS -->
-    <section id="panel-vcf" class="view-panel">
-      <div class="progress-box">
-        <div class="progress-header">
-          <span id="vcf-progress-text">VCF 9.0 Syllabus: 0 of 0 topics completed</span>
-          <span id="vcf-progress-percent" class="progress-percent">0%</span>
+    <!-- ==================== TAB 4: NUTRITION & MEALS ==================== -->
+    <section id="tab-nutrition" class="tab-panel hidden space-y-4">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold">Weight Gain, Muscle Strength &amp; Clean Diet</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Timed around your 6:45 AM gym · Low oil/spice · Includes numerology-friendly fruits &amp; foods (apple, pomegranate, almonds, dal, green veggies).</p>
         </div>
-        <div class="progress-track">
-          <div id="vcf-progress-fill" class="progress-fill indigo"></div>
-        </div>
+        <form id="weight-form" class="flex items-center gap-2">
+          <label for="weight-input" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Morning Weight (kg):</label>
+          <input id="weight-input" type="number" step="0.1" min="30" max="150" placeholder="e.g. 68.5" class="w-24 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold" />
+          <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Save</button>
+        </form>
       </div>
 
-      <div class="filter-row">
-        <div class="filter-pills" id="vcf-filters">
-          <button type="button" class="filter-pill active" data-filter="all">All</button>
-          <button type="button" class="filter-pill" data-filter="pending">Pending</button>
-          <button type="button" class="filter-pill" data-filter="done">Completed</button>
-        </div>
-        <span id="vcf-today-count" class="today-study-badge">0 studied on selected day</span>
-      </div>
-
-      <form id="vcf-add-form" class="add-form">
-        <select id="vcf-module-select" class="select-input" aria-label="VCF module"></select>
-        <input id="vcf-topic-input" class="add-input" type="text" placeholder="Add a custom VCF topic..." autocomplete="off" />
-        <button type="submit" class="add-btn">Add Topic</button>
+      <form id="add-meal-form" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <input id="meal-time" type="time" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+        <input id="meal-label" type="text" placeholder="Tag (e.g. Lunch)" class="sm:col-span-3 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+        <input id="meal-desc" type="text" placeholder="Meal details..." required class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+        <button type="submit" class="sm:col-span-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Add Meal</button>
       </form>
 
-      <div id="vcf-modules-container"></div>
+      <div id="meal-list" class="space-y-2.5"></div>
     </section>
 
-    <!-- WINDOW 5: KUBERNETES SYLLABUS -->
-    <section id="panel-k8s" class="view-panel">
-      <div class="progress-box">
-        <div class="progress-header">
-          <span id="k8s-progress-text">Kubernetes (CKA) Syllabus: 0 of 0 topics completed</span>
-          <span id="k8s-progress-percent" class="progress-percent">0%</span>
+    <!-- ==================== TAB 5: NIGHT RITUAL ==================== -->
+    <section id="tab-night" class="tab-panel hidden space-y-4">
+      <!-- Before-Sleep Gratitude & Budget Check -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="md:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">Before-Sleep Gratitude to God</h2>
+            <span class="text-xs text-slate-400" id="gratitude-status">Not saved yet</span>
+          </div>
+          <textarea id="gratitude-input" rows="3" placeholder="Thank You God for today's health, family, strength, and clarity..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs text-slate-500 dark:text-slate-400">Saved automatically per date.</span>
+            <button id="save-gratitude-btn" type="button" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Save Tonight's Gratitude</button>
+          </div>
         </div>
-        <div class="progress-track">
-          <div id="k8s-progress-fill" class="progress-fill sky"></div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Moolank 3 Money Habit</span>
+            <h3 class="text-sm font-bold mt-1">Daily Expense &amp; Savings Check</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Did you track today's expenses and avoid impulsive spending?</p>
+          </div>
+          <button id="budget-check-btn" type="button" class="w-full py-2.5 rounded-xl text-xs font-bold transition"></button>
         </div>
       </div>
 
-      <div class="filter-row">
-        <div class="filter-pills" id="k8s-filters">
-          <button type="button" class="filter-pill active" data-filter="all">All</button>
-          <button type="button" class="filter-pill" data-filter="pending">Pending</button>
-          <button type="button" class="filter-pill" data-filter="done">Completed</button>
+      <!-- 15 Positive Affirmations -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">15 Positive Affirmations (Health, Money, Life)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Check each one off before sleep or click Edit to customize wording.</p>
+          </div>
+          <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400" id="aff-count-label">0 / 15</span>
         </div>
-        <span id="k8s-today-count" class="today-study-badge">0 studied on selected day</span>
+        <div id="affirmations-list" class="space-y-2"></div>
       </div>
+    </section>
 
-      <form id="k8s-add-form" class="add-form">
-        <select id="k8s-module-select" class="select-input" aria-label="Kubernetes domain"></select>
-        <input id="k8s-topic-input" class="add-input" type="text" placeholder="Add a custom Kubernetes topic..." autocomplete="off" />
-        <button type="submit" class="add-btn">Add Topic</button>
+    <!-- ==================== TAB 6: QUIT HABITS ==================== -->
+    <section id="tab-quit" class="tab-panel hidden space-y-4">
+      <form id="add-quit-form" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <input id="quit-name" type="text" placeholder="Habit to quit (e.g. Late-night scrolling)" required class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+        <input id="quit-replace" type="text" placeholder="Healthy replacement (optional)" class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+        <button type="submit" class="sm:col-span-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Add</button>
       </form>
-
-      <div id="k8s-modules-container"></div>
+      <div id="quit-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- WINDOW 6: BEFORE-SLEEP GRATITUDE & 15 AFFIRMATIONS -->
-    <section id="panel-night" class="view-panel">
-      <div class="gratitude-card">
-        <h2>Before-Sleep Gratitude to God</h2>
-        <p class="gratitude-sub">Pause before bed and thank God for today's blessings, lessons, and peace.</p>
-        <textarea
-          id="gratitude-input"
-          class="textarea-input"
-          placeholder="Thank you God for my health, my family, my growth today, and..."
-        ></textarea>
-        <div class="gratitude-actions">
-          <span id="gratitude-status" class="gratitude-status">Not logged yet for this date</span>
-          <button type="button" id="save-gratitude-btn" class="add-btn">Save Tonight's Gratitude</button>
-        </div>
-        <div id="gratitude-history" class="gratitude-history"></div>
-      </div>
-
-      <div class="progress-box">
-        <div class="progress-header">
-          <span id="aff-progress-text">Affirmations: 0 of 15 read</span>
-          <span id="aff-progress-percent" class="progress-percent">0%</span>
-        </div>
-        <div class="progress-track">
-          <div id="aff-progress-fill" class="progress-fill amber"></div>
-        </div>
-      </div>
-
-      <form id="aff-add-form" class="add-form">
-        <select id="aff-cat-select" class="select-input" aria-label="Affirmation category">
-          <option value="Health">Health</option>
-          <option value="Money">Money</option>
-          <option value="Life">Life</option>
-        </select>
-        <input id="aff-input" class="add-input" type="text" placeholder="Add your own positive affirmation..." autocomplete="off" />
-        <button type="submit" class="add-btn">Add</button>
-      </form>
-
-      <div id="affirmations-container"></div>
-    </section>
-
-    <!-- WINDOW 7: QUIT BAD HABITS MONITOR -->
-    <section id="panel-quit" class="view-panel">
-      <div class="quit-summary-grid">
-        <div class="stat-card">
-          <div class="stat-label">Clean on Selected Day</div>
-          <div id="quit-clean-today" class="stat-value">0 / 0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Longest Active Streak</div>
-          <div id="quit-best-streak" class="stat-value">0 days</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Overall Clean Rate</div>
-          <div id="quit-clean-rate" class="stat-value">0%</div>
-        </div>
-      </div>
-
-      <form id="quit-add-form" class="add-form">
-        <input id="quit-name-input" class="add-input" type="text" placeholder="Bad habit to leave (e.g. Late-night scrolling)" autocomplete="off" />
-        <input id="quit-note-input" class="add-input" type="text" placeholder="Healthy replacement (optional)" autocomplete="off" />
-        <button type="submit" class="add-btn">Track</button>
-      </form>
-
-      <div id="quit-list-container"></div>
-    </section>
-
-    <!-- BACKUP & SYNC FOOTER -->
-    <footer class="backup-footer">
-      <div class="backup-info">
-        <strong>Backup &amp; Sync:</strong> Export your records to move between laptop and Android.
-        <span id="backup-status" class="backup-status"></span>
-      </div>
-      <div class="backup-actions">
-        <button type="button" id="export-backup-btn" class="backup-btn">Export Backup (.json)</button>
-        <button type="button" id="import-backup-btn" class="backup-btn">Import Backup</button>
-        <input type="file" id="import-file-input" accept="application/json,.json" style="display:none" />
-      </div>
-    </footer>
   </main>
 
+  <!-- Footer: Backup & Restore -->
+  <footer class="max-w-5xl mx-auto px-4 py-6 mt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+    <div>Habit Hub v2 · Single-Focus CKA + Numerology Edition · Data stays 100% private on your device.</div>
+    <div class="flex items-center gap-2">
+      <button id="export-btn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-slate-700 dark:text-slate-200">Export Backup (.json)</button>
+      <label class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
+        Import Backup
+        <input id="import-input" type="file" accept=".json,application/json" class="hidden" />
+      </label>
+    </div>
+  </footer>
+
   <script>
-    const STORAGE_KEY = "personal_growth_hub_v5";
-    const START_DATE = "2026-12-07";
+    (function () {
+      const STORAGE_KEY = 'habit_hub_state_v2';
+      const LEGACY_KEYS = ['habit_hub_state_v1', 'personal_growth_hub_v1', 'habitTrackerState'];
+      const START_DATE = '2026-12-07';
 
-    function toDateKey(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-      const day = String(dateObj.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
-    }
-
-    function parseDateKey(dateStr) {
-      return new Date(dateStr + "T12:00:00");
-    }
-
-    function addDays(dateStr, delta) {
-      const d = parseDateKey(dateStr);
-      d.setDate(d.getDate() + delta);
-      return toDateKey(d);
-    }
-
-    function isWeekendDate(dateStr) {
-      const day = parseDateKey(dateStr).getDay();
-      return day === 0 || day === 6;
-    }
-
-    function isHabitScheduledOn(habit, dateStr) {
-      const days = habit.days || "daily";
-      if (days === "daily") return true;
-      const weekend = isWeekendDate(dateStr);
-      return days === "weekend" ? weekend : !weekend;
-    }
-
-    function dayTypeLabel(days) {
-      if (days === "weekday") return "Mon–Fri";
-      if (days === "weekend") return "Sat–Sun";
-      return "Every Day";
-    }
-
-    const REAL_TODAY = toDateKey(new Date());
-    let activeDate = REAL_TODAY < START_DATE ? START_DATE : REAL_TODAY;
-    let dailyViewMode = "scheduled";
-
-    function formatTime12h(time24) {
-      if (!time24 || !time24.includes(":")) return "All Day";
-      const [hStr, mStr] = time24.split(":");
-      let h = parseInt(hStr, 10);
-      const suffix = h >= 12 ? "PM" : "AM";
-      h = h % 12 || 12;
-      return `${h}:${mStr} ${suffix}`;
-    }
-
-    function formatTimeRange(start, end) {
-      if (!start) return "All Day";
-      if (end) return `${formatTime12h(start)} – ${formatTime12h(end)}`;
-      return formatTime12h(start);
-    }
-
-    function createDefaultState() {
-      return {
-        activeTab: "weekly",
-        darkMode: false,
-        dailyHabits: [
-          { id: 1, time: "04:45", endTime: "", days: "weekday", name: "Wake Up", completedDates: [] },
-          { id: 2, time: "05:30", endTime: "06:30", days: "weekday", name: "Daily Meditation", completedDates: [] },
-          { id: 3, time: "06:45", endTime: "07:30", days: "weekday", name: "GYM", completedDates: [] },
-          { id: 4, time: "08:00", endTime: "", days: "weekday", name: "VCF / Kubernetes focused study session", completedDates: [] },
-          { id: 101, time: "06:30", endTime: "", days: "weekend", name: "Relaxed Wake Up & Morning Gratitude", completedDates: [] },
-          { id: 102, time: "07:00", endTime: "07:45", days: "weekend", name: "Morning Meditation & Light Walk", completedDates: [] },
-          { id: 103, time: "10:00", endTime: "", days: "weekend", name: "Quality Family Time & Home Priorities", completedDates: [] },
-          { id: 104, time: "16:00", endTime: "", days: "weekend", name: "Weekly Review & Light VCF/K8s Revision", completedDates: [] },
-          { id: 5, time: "22:15", endTime: "", days: "daily", name: "Night gratitude to God & 15 affirmations", completedDates: [] },
-          { id: 6, time: "", endTime: "", days: "daily", name: "Drink 5 Liter Water", completedDates: [] },
-          { id: 7, time: "", endTime: "", days: "daily", name: "Daily 10,000 Steps", completedDates: [] }
-        ],
-        meals: [
-          {
-            id: "m1",
-            time: "06:30",
-            tag: "Pre-Workout",
-            name: "Soaked Almonds (6–8), 2 Dates & 1 Banana",
-            benefit: "Clean natural energy before 6:45 AM GYM",
-            completedDates: []
-          },
-          {
-            id: "m2",
-            time: "07:45",
-            tag: "Breakfast",
-            name: "Power Oats Bowl (Oats + Milk + Peanut Butter + Banana/Seeds)",
-            benefit: "Complex carbs & protein for weight gain & muscle recovery",
-            completedDates: []
-          },
-          {
-            id: "m3",
-            time: "08:15",
-            tag: "Supplement",
-            name: "Kapiva Shilajit (after breakfast/oats in lukewarm milk or water)",
-            benefit: "Daily stamina, energy & post-gym recovery",
-            completedDates: []
-          },
-          {
-            id: "m4",
-            time: "11:00",
-            tag: "Fruits",
-            name: "Seasonal Healthy Fruits (Apple / Papaya / Pomegranate / Guava) + Roasted Chana",
-            benefit: "Vitamins, fiber, digestion & clean calories",
-            completedDates: []
-          },
-          {
-            id: "m5",
-            time: "13:30",
-            tag: "Lunch",
-            name: "2 Bowls Dal (Moong/Toor/Masoor) + Dahi (Curd) + 2–3 Roti/Rice + Paneer or Sprouts",
-            benefit: "Complete plant protein, probiotics & muscle strength",
-            completedDates: []
-          },
-          {
-            id: "m6",
-            time: "17:00",
-            tag: "Snack",
-            name: "High-Calorie Strength Snack (Banana Shake / Sprouts Chaat / Roasted Makhana & Nuts)",
-            benefit: "Healthy calorie surplus for lean weight gain",
-            completedDates: []
-          },
-          {
-            id: "m7",
-            time: "20:30",
-            tag: "Dinner",
-            name: "Dal / Khichdi or Roti + Sabzi + Paneer/Tofu (optional warm Haldi Milk before bed)",
-            benefit: "Steady overnight muscle repair & restful sleep",
-            completedDates: []
-          }
-        ],
-        weightByDate: {},
-        vcfModules: [
-          {
-            id: "vcf-1",
-            title: "1. VCF 9.0 Overview & Architecture",
-            meta: "Core",
-            topics: [
-              { id: "v1-1", name: "VCF private cloud architecture & use cases", completedDate: null },
-              { id: "v1-2", name: "Fleet-level vs instance-level components", completedDate: null },
-              { id: "v1-3", name: "Core stack: vCenter, ESX, vSAN, NSX, vSphere Supervisor", completedDate: null }
-            ]
-          },
-          {
-            id: "vcf-2",
-            title: "2. VCF Private Cloud Deployment",
-            meta: "Deploy",
-            topics: [
-              { id: "v2-1", name: "Planning & Preparation Workbook prerequisites (DNS, NTP, certs)", completedDate: null },
-              { id: "v2-2", name: "VCF Installer wizard & fleet management deployment", completedDate: null },
-              { id: "v2-3", name: "Post-deployment: VCF Operations, Logs, Networks & Identity Broker", completedDate: null }
-            ]
-          },
-          {
-            id: "vcf-3",
-            title: "3. Workload Domains & Storage",
-            meta: "Day-2",
-            topics: [
-              { id: "v3-1", name: "Creating & scaling VI workload domains and vCenter linked groups", completedDate: null },
-              { id: "v3-2", name: "vSAN deployment validation, monitoring & reports", completedDate: null },
-              { id: "v3-3", name: "External storage: Fibre Channel, iSCSI & NFS provisioning", completedDate: null }
-            ]
-          },
-          {
-            id: "vcf-4",
-            title: "4. VCF Networking & Security",
-            meta: "NSX",
-            topics: [
-              { id: "v4-1", name: "NSX networking constructs, Virtual Private Cloud & Edge clusters", completedDate: null },
-              { id: "v4-2", name: "Centralized vs Distributed Network Connectivity", completedDate: null },
-              { id: "v4-3", name: "SSO, VCF Identity Broker, RBAC & compliance/configuration drift", completedDate: null }
-            ]
-          },
-          {
-            id: "vcf-5",
-            title: "5. Certificates, Lifecycle & Troubleshooting",
-            meta: "Ops",
-            topics: [
-              { id: "v5-1", name: "PKI, CSRs, SDDC Manager CA integration (Microsoft & OpenSSL CA)", completedDate: null },
-              { id: "v5-2", name: "Software depots, patching, backup/restore & VCF 9.0 upgrade paths", completedDate: null },
-              { id: "v5-3", name: "Day-2 operations & troubleshooting common VCF issues", completedDate: null }
-            ]
-          }
-        ],
-        k8sModules: [
-          {
-            id: "k8s-1",
-            title: "1. Cluster Architecture, Installation & Configuration",
-            meta: "25% Weight",
-            topics: [
-              { id: "k1-1", name: "Prepare infrastructure & create clusters with kubeadm", completedDate: null },
-              { id: "k1-2", name: "Manage cluster lifecycle, upgrades & HA control plane", completedDate: null },
-              { id: "k1-3", name: "RBAC, Helm & Kustomize for installing cluster components", completedDate: null },
-              { id: "k1-4", name: "Extension interfaces (CNI, CSI, CRI), CRDs & Operators", completedDate: null }
-            ]
-          },
-          {
-            id: "k8s-2",
-            title: "2. Workloads & Scheduling",
-            meta: "15% Weight",
-            topics: [
-              { id: "k2-1", name: "Deployments, ReplicaSets, DaemonSets & self-healing primitives", completedDate: null },
-              { id: "k2-2", name: "Configure applications with ConfigMaps & Secrets", completedDate: null },
-              { id: "k2-3", name: "Workload autoscaling (HPA) & Pod scheduling (affinity, limits, taints)", completedDate: null }
-            ]
-          },
-          {
-            id: "k8s-3",
-            title: "3. Services & Networking",
-            meta: "20% Weight",
-            topics: [
-              { id: "k3-1", name: "ClusterIP, NodePort, LoadBalancer services & Endpoints", completedDate: null },
-              { id: "k3-2", name: "CoreDNS resolution & troubleshooting", completedDate: null },
-              { id: "k3-3", name: "Ingress controllers, Ingress resources & Gateway API", completedDate: null },
-              { id: "k3-4", name: "Define and enforce Network Policies", completedDate: null }
-            ]
-          },
-          {
-            id: "k8s-4",
-            title: "4. Storage",
-            meta: "10% Weight",
-            topics: [
-              { id: "k4-1", name: "Volume types, access modes & reclaim policies", completedDate: null },
-              { id: "k4-2", name: "Manage PersistentVolumes (PV), PVCs & StorageClasses", completedDate: null }
-            ]
-          },
-          {
-            id: "k8s-5",
-            title: "5. Troubleshooting",
-            meta: "30% Weight",
-            topics: [
-              { id: "k5-1", name: "Troubleshoot control-plane & worker-node failures", completedDate: null },
-              { id: "k5-2", name: "Monitor cluster & application resource usage", completedDate: null },
-              { id: "k5-3", name: "Evaluate container logs, output streams & networking issues", completedDate: null }
-            ]
-          }
-        ],
-        gratitudeEntries: [],
-        affirmations: [
-          { id: "a1", category: "Health", text: "My body is strong, energized, and healing every single day.", checkedDates: [] },
-          { id: "a2", category: "Health", text: "I nourish my body with clean food, water, movement, and deep sleep.", checkedDates: [] },
-          { id: "a3", category: "Health", text: "My mind is calm, focused, and free from unnecessary stress.", checkedDates: [] },
-          { id: "a4", category: "Health", text: "Every breath I take fills me with vitality, strength, and peace.", checkedDates: [] },
-          { id: "a5", category: "Health", text: "I am grateful for a healthy body that supports all my goals.", checkedDates: [] },
-          { id: "a6", category: "Money", text: "I attract abundant financial opportunities through my skills and consistency.", checkedDates: [] },
-          { id: "a7", category: "Money", text: "Money flows to me steadily, ethically, and effortlessly.", checkedDates: [] },
-          { id: "a8", category: "Money", text: "I manage, save, and grow my wealth with wisdom and discipline.", checkedDates: [] },
-          { id: "a9", category: "Money", text: "Every day my technical expertise increases my value and income.", checkedDates: [] },
-          { id: "a10", category: "Money", text: "I am worthy of financial freedom and abundance for myself and my family.", checkedDates: [] },
-          { id: "a11", category: "Life", text: "I am deeply grateful to God for this precious life and every blessing in it.", checkedDates: [] },
-          { id: "a12", category: "Life", text: "I choose discipline over distraction and grow wiser every day.", checkedDates: [] },
-          { id: "a13", category: "Life", text: "Good things are constantly unfolding in my career, home, and relationships.", checkedDates: [] },
-          { id: "a14", category: "Life", text: "I release past mistakes with grace and wake up renewed tomorrow.", checkedDates: [] },
-          { id: "a15", category: "Life", text: "My life is filled with purpose, peace, joy, and continuous progress.", checkedDates: [] }
-        ],
-        studyMinutesByDate: {},
-        badHabits: [
-          { id: "q1", name: "No Alcohol and Smoking", note: "Drink water, breathe deeply, or take a short walk", logs: {} },
-          { id: "q2", name: "No Sugar", note: "Choose fruit, nuts, or unsweetened tea instead", logs: {} },
-          { id: "q3", name: "Late-night phone scrolling", note: "Put phone away 30 min before sleep", logs: {} }
-        ]
+      const NUMEROLOGY_BY_DAY = {
+        1: {
+          day: 'Monday',
+          dress: 'White',
+          swatch: '#f8fafc',
+          sub: 'Lucky color for Monday · Avoid Indigo',
+          cue: 'Offer water to Shivling + chant Om Namah Shivaya + express gratitude to your mother (Missing 2).'
+        },
+        2: {
+          day: 'Tuesday',
+          dress: 'Red or Orange',
+          swatch: '#ea580c',
+          sub: 'Lucky colors for Tuesday · Avoid Indigo',
+          cue: 'Feed birds or a stray dog during your walk + strong physical workout (Missing 4 & 7).'
+        },
+        3: {
+          day: 'Wednesday',
+          dress: 'Green',
+          swatch: '#16a34a',
+          sub: 'Lucky color for Wednesday · Avoid Indigo',
+          cue: '5-minute mid-week expense & savings check + deep single-topic Kubernetes CKA focus (Bhagyank 5).'
+        },
+        4: {
+          day: 'Thursday',
+          dress: 'Yellow',
+          swatch: '#eab308',
+          sub: 'Lucky color for Thursday · Avoid Indigo',
+          cue: 'Thursday Fast + pray to Lord Vishnu / Dattatreya + seek blessings from elders/mentors (Moolank 3).'
+        },
+        5: {
+          day: 'Friday',
+          dress: 'White or Light Green',
+          swatch: '#dcfce7',
+          sub: 'Lucky colors for Friday · Avoid Indigo',
+          cue: 'Quick Mahalakshmi prayer + extra respect & appreciation for women in your family (Missing 6).'
+        },
+        6: {
+          day: 'Saturday',
+          dress: 'White, Yellow, or Green',
+          swatch: '#22c55e',
+          sub: 'Weekend Lucky Colors · Avoid Indigo',
+          cue: 'Hanuman Chalisa + feed dogs + help elders & respect service/labor staff (Missing 8).'
+        },
+        0: {
+          day: 'Sunday',
+          dress: 'Red, Orange, or Yellow',
+          swatch: '#f97316',
+          sub: 'Weekend Lucky Colors · Avoid Indigo',
+          cue: 'Family recharge, sunlight walk, and plan one focused goal for the week ahead.'
+        }
       };
-    }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createDefaultState();
-        const parsed = JSON.parse(raw);
-        return { ...createDefaultState(), ...parsed };
-      } catch (e) {
-        return createDefaultState();
-      }
-    }
+      const DEFAULT_TASKS = [
+        { id: 't1', time: '04:45', endTime: '', title: 'Wake Up', days: 'weekday' },
+        { id: 't2', time: '05:30', endTime: '06:30', title: 'Daily Meditation + 5m Anulom Vilom', days: 'weekday' },
+        { id: 't3', time: '06:45', endTime: '07:30', title: 'GYM Workout', days: 'weekday' },
+        { id: 't4', time: '08:00', endTime: '', title: 'Shivling Pani & Om Namah Shivaya', days: 'mon' },
+        { id: 't5', time: '08:00', endTime: '', title: 'Thursday Fast & Vishnu / Dattatreya Prayer', days: 'thu' },
+        { id: 't6', time: '20:00', endTime: '21:00', title: 'Single-Focus Kubernetes CKA Study (1 Topic Only)', days: 'weekday' },
+        { id: 't7', time: '', endTime: '', title: 'Drink 5 Liter Water', days: 'everyday' },
+        { id: 't8', time: '', endTime: '', title: 'Daily 10,000 Steps', days: 'everyday' },
+        { id: 't9', time: '09:00', endTime: '', title: 'Hanuman Chalisa & Kindness to Elders/Staff', days: 'sat' },
+        { id: 't10', time: '10:00', endTime: '', title: 'Quality Family Time & Weekend Reset', days: 'weekend' },
+        { id: 't11', time: '22:00', endTime: '', title: 'Night Gratitude to God & 15 Affirmations', days: 'everyday' }
+      ];
 
-    let state = loadState();
-    let vcfFilter = "all";
-    let k8sFilter = "all";
-    let editingAffId = null;
+      const DEFAULT_CKA = [
+        { id: 'c1', domain: 'Cluster Architecture (25%)', title: 'RBAC, ServiceAccounts & ClusterRoles', doneDate: '' },
+        { id: 'c2', domain: 'Cluster Architecture (25%)', title: 'kubeadm Cluster Setup & Version Upgrade', doneDate: '' },
+        { id: 'c3', domain: 'Cluster Architecture (25%)', title: 'etcd Backup and Restore (etcdctl)', doneDate: '' },
+        { id: 'c4', domain: 'Workloads & Scheduling (15%)', title: 'Deployments, Rolling Updates & Rollbacks', doneDate: '' },
+        { id: 'c5', domain: 'Workloads & Scheduling (15%)', title: 'ConfigMaps, Secrets & Resource Limits', doneDate: '' },
+        { id: 'c6', domain: 'Workloads & Scheduling (15%)', title: 'Node Affinity, Taints & Tolerations', doneDate: '' },
+        { id: 'c7', domain: 'Services & Networking (20%)', title: 'ClusterIP, NodePort & LoadBalancer Services', doneDate: '' },
+        { id: 'c8', domain: 'Services & Networking (20%)', title: 'Ingress Controllers & Gateway / NetworkPolicies', doneDate: '' },
+        { id: 'c9', domain: 'Services & Networking (20%)', title: 'CoreDNS & Pod-to-Pod Connectivity', doneDate: '' },
+        { id: 'c10', domain: 'Storage (10%)', title: 'PersistentVolumes, PVCs & StorageClasses', doneDate: '' },
+        { id: 'c11', domain: 'Troubleshooting (30%)', title: 'Debug CrashLoopBackOff, ImagePull & Pod Logs', doneDate: '' },
+        { id: 'c12', domain: 'Troubleshooting (30%)', title: 'Fix NotReady Nodes, kubelet & Control Plane', doneDate: '' }
+      ];
 
-    let storageWorks = false;
-    try {
-      const testKey = "__pgh_test__";
-      localStorage.setItem(testKey, "1");
-      localStorage.removeItem(testKey);
-      storageWorks = true;
-    } catch (e) {
-      storageWorks = false;
-    }
+      const DEFAULT_MEALS = [
+        { id: 'm1', time: '06:30', label: 'Pre-Workout', desc: 'Soaked almonds, 2 dates & 1 banana' },
+        { id: 'm2', time: '07:45', label: 'Breakfast', desc: 'Power Oats Bowl (oats, milk, peanut butter, banana/seeds)' },
+        { id: 'm3', time: '08:15', label: 'Supplement', desc: 'Kapiva Shilajit in lukewarm milk or water' },
+        { id: 'm4', time: '11:00', label: 'Healthy Fruits', desc: 'Apple, pomegranate, or seasonal fruit + roasted chana' },
+        { id: 'm5', time: '13:30', label: 'Lunch', desc: '2 bowls Dal + Dahi + green veggies + roti/rice + paneer/sprouts (low oil & spice)' },
+        { id: 'm6', time: '17:00', label: 'Strength Snack', desc: 'Banana shake, coconut water, sprouts chaat, or makhana & nuts' },
+        { id: 'm7', time: '20:30', label: 'Dinner', desc: 'Dal/khichdi or roti + sabzi + paneer/tofu (light & on time)' }
+      ];
 
-    function updateStorageBadge(justSaved = false) {
-      const pill = document.getElementById("save-status");
-      if (!pill) return;
-      if (!storageWorks) {
-        pill.textContent = "Offline file: won't save on refresh";
-        pill.style.background = "#fef3c7";
-        pill.style.color = "#92400e";
-        pill.style.borderColor = "#fcd34d";
-        return;
-      }
-      pill.textContent = justSaved ? "Saved ✓" : "Auto-saved";
-    }
+      const DEFAULT_AFFIRMATIONS = [
+        { id: 'a1', cat: 'Health', text: 'My body is strong, energetic, and gaining healthy lean muscle every day.' },
+        { id: 'a2', cat: 'Health', text: 'I nourish my body on time with clean, balanced food and 5 liters of water.' },
+        { id: 'a3', cat: 'Health', text: 'My mind is calm, disciplined, and deeply focused through daily meditation.' },
+        { id: 'a4', cat: 'Health', text: 'I sleep deeply on time and wake up refreshed at 4:45 AM.' },
+        { id: 'a5', cat: 'Health', text: 'Every workout and step makes me healthier and more resilient.' },
+        { id: 'a6', cat: 'Money', text: 'I manage my money with discipline, clarity, and smart saving habits.' },
+        { id: 'a7', cat: 'Money', text: 'Abundant, stable career and financial opportunities flow into my life.' },
+        { id: 'a8', cat: 'Money', text: 'My Kubernetes and SRE mastery multiplies my professional value.' },
+        { id: 'a9', cat: 'Money', text: 'I spend mindfully and build lasting wealth for my family.' },
+        { id: 'a10', cat: 'Money', text: 'Financial peace and security grow stronger for me every month.' },
+        { id: 'a11', cat: 'Life', text: 'I focus on one important goal at a time and finish what I start.' },
+        { id: 'a12', cat: 'Life', text: 'I am grateful to God, my parents, and my family for every blessing.' },
+        { id: 'a13', cat: 'Life', text: 'I communicate calmly, wisely, and respectfully with everyone.' },
+        { id: 'a14', cat: 'Life', text: 'I honor my routines on weekdays and cherish my family on weekends.' },
+        { id: 'a15', cat: 'Life', text: 'Each day I become a calmer, stronger, and better version of myself.' }
+      ];
 
-    function saveState() {
-      if (!storageWorks) {
-        updateStorageBadge(false);
-        return;
-      }
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        updateStorageBadge(true);
-        clearTimeout(window._saveTimer);
-        window._saveTimer = setTimeout(() => {
-          updateStorageBadge(false);
-        }, 1200);
-      } catch (e) {
-        storageWorks = false;
-        updateStorageBadge(false);
-      }
-    }
+      const DEFAULT_QUIT = [
+        { id: 'q1', name: 'No Alcohol and Smoking', replace: 'Warm water, meditation, or evening walk', logs: {} },
+        { id: 'q2', name: 'No Sugar', replace: 'Fresh fruits (apple/pomegranate) or dates', logs: {} }
+      ];
 
-    function computeScheduledStreak(habit) {
-      const dates = habit.completedDates || [];
-      if (dates.length === 0) return 0;
-      const set = new Set(dates);
-      let streak = 0;
-      let cursor = activeDate;
-      if (!set.has(cursor)) cursor = addDays(cursor, -1);
-
-      let safety = 0;
-      while (cursor >= START_DATE && safety < 400) {
-        safety++;
-        if (!isHabitScheduledOn(habit, cursor)) {
-          cursor = addDays(cursor, -1);
-          continue;
-        }
-        if (set.has(cursor)) {
-          streak++;
-          cursor = addDays(cursor, -1);
-        } else {
-          break;
-        }
-      }
-      return streak;
-    }
-
-    function renderHeaderAndJourney() {
-      const d = parseDateKey(activeDate);
-      const formatted = d.toLocaleDateString(undefined, {
-        weekday: "long",
-        month: "long",
-        day: "numeric",
-        year: "numeric"
-      });
-      document.getElementById("today-date").textContent = `Viewing: ${formatted}`;
-      document.getElementById("active-date-picker").value = activeDate;
-
-      const diffDays = Math.round((parseDateKey(activeDate) - parseDateKey(START_DATE)) / 86400000);
-      const journeyPill = document.getElementById("journey-pill");
-      const journeyMsg = document.getElementById("journey-message");
-
-      if (diffDays < 0) {
-        const left = Math.abs(diffDays);
-        journeyPill.textContent = `Starts in ${left} day${left === 1 ? "" : "s"}`;
-        journeyMsg.innerHTML = `Official tracking starts <strong>Mon, Dec 7, 2026</strong> (in ${left} day${left === 1 ? "" : "s"}).`;
-      } else {
-        const dayNum = diffDays + 1;
-        journeyPill.textContent = `Day ${dayNum} · Since Dec 7`;
-        journeyMsg.innerHTML = `<strong>Day ${dayNum}</strong> of your journey (started Mon, Dec 7, 2026).`;
+      function todayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
       }
 
-      document.getElementById("btn-jump-start").classList.toggle("active", activeDate === START_DATE);
-      document.getElementById("btn-jump-sat").classList.toggle("active", activeDate === "2026-12-12");
-    }
-
-    function renderAll() {
-      renderHeaderAndJourney();
-      renderDailyHabits();
-      renderMeals();
-      renderSyllabus("vcf");
-      renderSyllabus("k8s");
-      renderGratitude();
-      renderAffirmations();
-      renderBadHabits();
-      renderTimer();
-      renderWeeklyDashboard();
-    }
-
-    function setActiveDate(newDate) {
-      if (!newDate) return;
-      activeDate = newDate;
-      renderAll();
-    }
-
-    document.getElementById("btn-jump-start").addEventListener("click", () => setActiveDate(START_DATE));
-    document.getElementById("btn-jump-sat").addEventListener("click", () => setActiveDate("2026-12-12"));
-    document.getElementById("active-date-picker").addEventListener("change", (e) => {
-      if (e.target.value) setActiveDate(e.target.value);
-    });
-
-    // Tab navigation
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const panels = document.querySelectorAll(".view-panel");
-
-    function setActiveTab(tabName) {
-      state.activeTab = tabName;
-      tabBtns.forEach((btn) => {
-        const active = btn.dataset.tab === tabName;
-        btn.classList.toggle("active", active);
-        btn.setAttribute("aria-selected", String(active));
-      });
-      panels.forEach((p) => {
-        p.classList.toggle("active", p.id === `panel-${tabName}`);
-      });
-      if (tabName === "weekly") renderWeeklyDashboard();
-      saveState();
-    }
-
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
-    });
-
-    // ---------------- DAILY TIMED HABITS ----------------
-    const habitListEl = document.getElementById("habit-list");
-    const progressTextEl = document.getElementById("progress-text");
-    const progressPercentEl = document.getElementById("progress-percent");
-    const progressFillEl = document.getElementById("progress-fill");
-    const allDoneBannerEl = document.getElementById("all-done-banner");
-    const dayModeBadgeEl = document.getElementById("day-mode-badge");
-
-    document.getElementById("daily-view-toggle").querySelectorAll(".filter-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        document.getElementById("daily-view-toggle").querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        dailyViewMode = pill.dataset.view;
-        renderDailyHabits();
-      });
-    });
-
-    function renderDailyHabits() {
-      const weekend = isWeekendDate(activeDate);
-      dayModeBadgeEl.className = `mode-badge ${weekend ? "weekend" : "weekday"}`;
-      dayModeBadgeEl.textContent = weekend ? "Weekend · Family Mode (Sat–Sun)" : "Weekday Routine (Mon–Fri)";
-
-      state.dailyHabits.sort((a, b) => (a.time || "23:59").localeCompare(b.time || "23:59"));
-      const scheduledHabits = state.dailyHabits.filter((h) => isHabitScheduledOn(h, activeDate));
-      const listToShow = dailyViewMode === "all" ? state.dailyHabits : scheduledHabits;
-
-      habitListEl.innerHTML = "";
-      if (listToShow.length === 0) {
-        habitListEl.innerHTML = `<li class="empty-msg">No tasks scheduled for this day yet.</li>`;
+      function parseISO(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        return new Date(y, m - 1, d);
       }
 
-      listToShow.forEach((habit) => {
-        const isDone = (habit.completedDates || []).includes(activeDate);
-        const streak = computeScheduledStreak(habit);
-        const daysType = habit.days || "daily";
-
-        const li = document.createElement("li");
-        li.className = "habit-row";
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = isDone ? "habit-item done" : "habit-item";
-        btn.setAttribute("aria-pressed", String(isDone));
-        btn.addEventListener("click", () => toggleDailyHabit(habit.id));
-
-        btn.innerHTML = `
-          <span class="checkbox-circle" aria-hidden="true">
-            <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          </span>
-          <span class="time-chip"></span>
-          <span class="habit-name"></span>
-          <span class="day-type-tag ${daysType}">${dayTypeLabel(daysType)}</span>
-          <span class="streak-pill">${streak}d streak</span>
-        `;
-        btn.querySelector(".time-chip").textContent = formatTimeRange(habit.time, habit.endTime);
-        btn.querySelector(".habit-name").textContent = habit.name;
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "icon-btn";
-        delBtn.textContent = "✕";
-        delBtn.setAttribute("aria-label", `Delete ${habit.name}`);
-        delBtn.addEventListener("click", () => {
-          state.dailyHabits = state.dailyHabits.filter((h) => h.id !== habit.id);
-          saveState();
-          renderDailyHabits();
-          renderWeeklyDashboard();
-        });
-
-        li.appendChild(btn);
-        li.appendChild(delBtn);
-        habitListEl.appendChild(li);
-      });
-
-      const total = scheduledHabits.length;
-      const completed = scheduledHabits.filter((h) => (h.completedDates || []).includes(activeDate)).length;
-      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
-
-      progressTextEl.textContent = `${completed} of ${total} scheduled tasks completed`;
-      progressPercentEl.textContent = `${percent}%`;
-      progressFillEl.style.width = `${percent}%`;
-      allDoneBannerEl.classList.toggle("visible", total > 0 && completed === total);
-    }
-
-    function toggleDailyHabit(id) {
-      const habit = state.dailyHabits.find((h) => h.id === id);
-      if (!habit) return;
-      habit.completedDates = habit.completedDates || [];
-      if (habit.completedDates.includes(activeDate)) {
-        habit.completedDates = habit.completedDates.filter((d) => d !== activeDate);
-      } else {
-        habit.completedDates.push(activeDate);
-      }
-      saveState();
-      renderDailyHabits();
-      renderWeeklyDashboard();
-    }
-
-    document.getElementById("add-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const timeVal = document.getElementById("habit-time").value || "";
-      const endTimeEl = document.getElementById("habit-end-time");
-      const endTimeVal = endTimeEl.value || "";
-      const daysVal = document.getElementById("habit-days").value || "daily";
-      const inputEl = document.getElementById("habit-input");
-      const name = inputEl.value.trim();
-      if (!name) return;
-
-      state.dailyHabits.push({
-        id: Date.now(),
-        time: timeVal,
-        endTime: endTimeVal,
-        days: daysVal,
-        name,
-        completedDates: []
-      });
-      inputEl.value = "";
-      endTimeEl.value = "";
-      saveState();
-      renderDailyHabits();
-      renderWeeklyDashboard();
-    });
-
-    // ---------------- NUTRITION & HEALTHY MEALS ----------------
-    const mealListEl = document.getElementById("meal-list");
-
-    function renderMeals() {
-      state.meals = state.meals || [];
-      state.meals.sort((a, b) => (a.time || "23:59").localeCompare(b.time || "23:59"));
-      mealListEl.innerHTML = "";
-
-      if (state.meals.length === 0) {
-        mealListEl.innerHTML = `<li class="empty-msg">Add your timed weight-gain meals and supplements above!</li>`;
+      function formatISO(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
       }
 
-      state.meals.forEach((meal) => {
-        meal.completedDates = meal.completedDates || [];
-        const isDone = meal.completedDates.includes(activeDate);
+      function formatTime12(t) {
+        if (!t) return 'All Day';
+        const [hStr, mStr] = t.split(':');
+        let h = Number(hStr);
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${h}:${mStr} ${ampm}`;
+      }
 
-        const li = document.createElement("li");
-        li.className = "habit-row";
+      function isTaskScheduledForDate(task, iso) {
+        const dow = parseISO(iso).getDay();
+        const isWknd = dow === 0 || dow === 6;
+        if (task.days === 'everyday') return true;
+        if (task.days === 'weekday') return !isWknd;
+        if (task.days === 'weekend') return isWknd;
+        if (task.days === 'mon') return dow === 1;
+        if (task.days === 'thu') return dow === 4;
+        if (task.days === 'sat') return dow === 6;
+        return true;
+      }
 
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = isDone ? "habit-item done" : "habit-item";
-        btn.setAttribute("aria-pressed", String(isDone));
-        btn.addEventListener("click", () => {
-          if (isDone) {
-            meal.completedDates = meal.completedDates.filter((d) => d !== activeDate);
-          } else {
-            meal.completedDates.push(activeDate);
+      function createDefaultState() {
+        return {
+          theme: 'light',
+          activeTab: 'dashboard',
+          selectedDate: todayISO(),
+          showAllTasks: false,
+          ckaFilter: 'all',
+          tasks: DEFAULT_TASKS,
+          taskLogs: {},
+          ckaTopics: DEFAULT_CKA,
+          studyLogs: {},
+          meals: DEFAULT_MEALS,
+          mealLogs: {},
+          weights: {},
+          gratitudeLogs: {},
+          budgetLogs: {},
+          numerologyLogs: {},
+          affirmations: DEFAULT_AFFIRMATIONS,
+          affLogs: {},
+          quitHabits: DEFAULT_QUIT
+        };
+      }
+
+      let storageWorks = true;
+      function loadState() {
+        const base = createDefaultState();
+        try {
+          let raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            for (const k of LEGACY_KEYS) {
+              const old = localStorage.getItem(k);
+              if (old) { raw = old; break; }
+            }
           }
-          saveState();
-          renderMeals();
-          renderWeeklyDashboard();
-        });
-
-        btn.innerHTML = `
-          <span class="checkbox-circle" aria-hidden="true">
-            <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          </span>
-          <span class="time-chip"></span>
-          <span class="habit-name"><span class="meal-title-txt"></span><span class="habit-sub"></span></span>
-          <span class="meal-tag"></span>
-        `;
-        btn.querySelector(".time-chip").textContent = formatTime12h(meal.time);
-        btn.querySelector(".meal-title-txt").textContent = meal.name;
-        btn.querySelector(".habit-sub").textContent = meal.benefit || "";
-        btn.querySelector(".meal-tag").textContent = meal.tag || "Meal";
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "icon-btn";
-        delBtn.textContent = "✕";
-        delBtn.setAttribute("aria-label", `Delete ${meal.name}`);
-        delBtn.addEventListener("click", () => {
-          state.meals = state.meals.filter((m) => m.id !== meal.id);
-          saveState();
-          renderMeals();
-          renderWeeklyDashboard();
-        });
-
-        li.appendChild(btn);
-        li.appendChild(delBtn);
-        mealListEl.appendChild(li);
-      });
-
-      const total = state.meals.length;
-      const done = state.meals.filter((m) => (m.completedDates || []).includes(activeDate)).length;
-      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-      document.getElementById("meals-progress-text").textContent = `${done} of ${total} healthy meals & fuel logged`;
-      document.getElementById("meals-progress-percent").textContent = `${pct}%`;
-      document.getElementById("meals-progress-fill").style.width = `${pct}%`;
-
-      state.weightByDate = state.weightByDate || {};
-      const wVal = state.weightByDate[activeDate];
-      const wInput = document.getElementById("weight-input");
-      const wStatus = document.getElementById("weight-status-text");
-      if (wVal) {
-        wInput.value = wVal;
-        wStatus.textContent = `Logged on ${activeDate}: ${wVal} kg`;
-      } else {
-        wInput.value = "";
-        wStatus.textContent = `Log your morning body weight on ${activeDate} to track lean weight gain.`;
-      }
-    }
-
-    document.getElementById("meal-add-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const timeVal = document.getElementById("meal-time").value || "12:00";
-      const tagVal = document.getElementById("meal-tag-select").value || "Meal";
-      const nameEl = document.getElementById("meal-name-input");
-      const benEl = document.getElementById("meal-benefit-input");
-      const name = nameEl.value.trim();
-      if (!name) return;
-
-      state.meals.push({
-        id: `m-${Date.now()}`,
-        time: timeVal,
-        tag: tagVal,
-        name,
-        benefit: benEl.value.trim() || "Healthy weight gain & strength",
-        completedDates: []
-      });
-      nameEl.value = "";
-      benEl.value = "";
-      saveState();
-      renderMeals();
-      renderWeeklyDashboard();
-    });
-
-    document.getElementById("weight-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const val = parseFloat(document.getElementById("weight-input").value);
-      if (isNaN(val) || val <= 0) return;
-      state.weightByDate = state.weightByDate || {};
-      state.weightByDate[activeDate] = val.toFixed(1);
-      saveState();
-      renderMeals();
-      renderWeeklyDashboard();
-    });
-
-    // ---------------- SYLLABUS TRACKERS ----------------
-    function renderSyllabus(kind) {
-      const modules = kind === "vcf" ? state.vcfModules : state.k8sModules;
-      const filter = kind === "vcf" ? vcfFilter : k8sFilter;
-      const container = document.getElementById(`${kind}-modules-container`);
-      const selectEl = document.getElementById(`${kind}-module-select`);
-
-      const prevVal = selectEl.value;
-      selectEl.innerHTML = "";
-      modules.forEach((m) => {
-        const opt = document.createElement("option");
-        opt.value = m.id;
-        opt.textContent = m.title;
-        selectEl.appendChild(opt);
-      });
-      if (prevVal && modules.some((m) => m.id === prevVal)) {
-        selectEl.value = prevVal;
+          if (!raw) return base;
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign({}, base, parsed);
+          if (!Array.isArray(merged.tasks) || !merged.tasks.length) merged.tasks = DEFAULT_TASKS;
+          if (!Array.isArray(merged.ckaTopics) || !merged.ckaTopics.length) merged.ckaTopics = DEFAULT_CKA;
+          if (!Array.isArray(merged.meals) || !merged.meals.length) merged.meals = DEFAULT_MEALS;
+          if (!Array.isArray(merged.affirmations) || !merged.affirmations.length) merged.affirmations = DEFAULT_AFFIRMATIONS;
+          if (!Array.isArray(merged.quitHabits)) merged.quitHabits = DEFAULT_QUIT;
+          // Ensure VCF references are never shown if migrating from an older backup
+          merged.tasks = merged.tasks.filter(t => !/vcf/i.test(t.title || ''));
+          if (merged.activeTab === 'vcf') merged.activeTab = 'cka';
+          merged.selectedDate = todayISO();
+          return merged;
+        } catch (e) {
+          storageWorks = false;
+          return base;
+        }
       }
 
-      let totalTopics = 0;
-      let doneTopics = 0;
-      let studiedOnDate = 0;
+      let state = loadState();
 
-      container.innerHTML = "";
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          storageWorks = true;
+        } catch (e) {
+          storageWorks = false;
+        }
+        const badge = document.getElementById('storage-badge');
+        if (badge) {
+          badge.innerHTML = storageWorks
+            ? '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Auto-saved'
+            : '<span class="w-2 h-2 rounded-full bg-amber-500"></span> Session only';
+        }
+      }
 
-      modules.forEach((mod) => {
-        totalTopics += mod.topics.length;
-        mod.topics.forEach((t) => {
-          if (t.completedDate) doneTopics++;
-          if (t.completedDate === activeDate) studiedOnDate++;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function applyTheme() {
+        const isDark = state.theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.getElementById('theme-toggle').textContent = isDark ? '☀️ Light' : '🌙 Dark';
+        document.getElementById('theme-color-meta').setAttribute('content', isDark ? '#020617' : '#ffffff');
+      }
+
+      // Focus Timer State
+      let timerTotalSec = 25 * 60;
+      let timerRemainingSec = 25 * 60;
+      let timerInterval = null;
+
+      function updateTimerUI() {
+        const m = String(Math.floor(timerRemainingSec / 60)).padStart(2, '0');
+        const s = String(timerRemainingSec % 60).padStart(2, '0');
+        document.getElementById('timer-display').textContent = `${m}:${s}`;
+        document.getElementById('timer-start-btn').textContent = timerInterval ? 'Pause' : 'Start';
+      }
+
+      function addStudyMinutes(mins) {
+        const d = state.selectedDate;
+        state.studyLogs[d] = (state.studyLogs[d] || 0) + mins;
+        saveState();
+        renderAll();
+        showToast(`Logged +${mins} min of Kubernetes CKA study!`);
+      }
+
+      // Charts
+      let radarChart = null;
+      let weeklyChart = null;
+
+      function getMondayOfWeek(iso) {
+        const dt = parseISO(iso);
+        const dow = dt.getDay();
+        const diff = dow === 0 ? -6 : 1 - dow;
+        dt.setDate(dt.getDate() + diff);
+        return dt;
+      }
+
+      function computeDayMetrics(iso) {
+        const sched = state.tasks.filter(t => isTaskScheduledForDate(t, iso));
+        const tLog = state.taskLogs[iso] || {};
+        const tDone = sched.filter(t => tLog[t.id]).length;
+        const routinePct = sched.length ? Math.round((tDone / sched.length) * 100) : 0;
+
+        const mLog = state.mealLogs[iso] || {};
+        const mDone = state.meals.filter(m => mLog[m.id]).length;
+        const nutritionPct = state.meals.length ? Math.round((mDone / state.meals.length) * 100) : 0;
+
+        const studyMins = state.studyLogs[iso] || 0;
+        const studyPct = Math.min(100, Math.round((studyMins / 45) * 100));
+
+        const affLog = state.affLogs[iso] || {};
+        const affDone = state.affirmations.filter(a => affLog[a.id]).length;
+        const hasGrat = Boolean((state.gratitudeLogs[iso] || '').trim());
+        const hasNum = Boolean(state.numerologyLogs[iso]);
+        const mindsetPct = Math.round(((hasGrat ? 35 : 0) + (hasNum ? 25 : 0) + (state.affirmations.length ? (affDone / state.affirmations.length) * 40 : 0)));
+
+        const cleanTotal = state.quitHabits.length;
+        const cleanDone = state.quitHabits.filter(q => q.logs && q.logs[iso] === 'clean').length;
+        const hasBudget = Boolean(state.budgetLogs[iso]);
+        const disciplinePct = cleanTotal
+          ? Math.round(((cleanDone / cleanTotal) * 75) + (hasBudget ? 25 : 0))
+          : (hasBudget ? 100 : 0);
+
+        const overall = Math.round((routinePct + nutritionPct + studyPct + mindsetPct + disciplinePct) / 5);
+        return {
+          tDone, tTotal: sched.length, routinePct,
+          mDone, mTotal: state.meals.length, nutritionPct,
+          studyMins, studyPct,
+          mindsetPct, disciplinePct, overall,
+          hasGrat, hasNum
+        };
+      }
+
+      function computeCleanStreak() {
+        if (!state.quitHabits.length) return 0;
+        let streak = 0;
+        const cur = parseISO(state.selectedDate);
+        for (let i = 0; i < 365; i++) {
+          const iso = formatISO(cur);
+          const allClean = state.quitHabits.every(q => q.logs && q.logs[iso] === 'clean');
+          if (allClean) {
+            streak++;
+            cur.setDate(cur.getDate() - 1);
+          } else {
+            break;
+          }
+        }
+        return streak;
+      }
+
+      function renderHeader() {
+        const d = state.selectedDate;
+        document.getElementById('date-picker').value = d;
+        const dt = parseISO(d);
+        const start = parseISO(START_DATE);
+        const diffDays = Math.floor((dt - start) / 86400000) + 1;
+        document.getElementById('day-counter-label').textContent =
+          diffDays >= 1 ? `Day ${diffDays} · Started Dec 7, 2026` : `Prep Day · Starts Dec 7, 2026`;
+
+        const isWknd = dt.getDay() === 0 || dt.getDay() === 6;
+        const pill = document.getElementById('mode-pill');
+        pill.textContent = isWknd ? 'Weekend · Family Mode (Sat–Sun)' : 'Weekday Routine (Mon–Fri)';
+        pill.className = isWknd
+          ? 'px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+          : 'px-2.5 py-1 rounded-full font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300';
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === state.activeTab;
+          btn.className = active
+            ? 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white dark:bg-emerald-600 dark:text-white transition'
+            : 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
         });
 
-        const visibleTopics = mod.topics.filter((t) => {
-          if (filter === "pending") return !t.completedDate;
-          if (filter === "done") return Boolean(t.completedDate);
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('hidden', p.id !== `tab-${state.activeTab}`);
+        });
+      }
+
+      function renderDashboard() {
+        const d = state.selectedDate;
+        const dow = parseISO(d).getDay();
+        const numInfo = NUMEROLOGY_BY_DAY[dow];
+        const doneNum = Boolean(state.numerologyLogs[d]);
+
+        document.getElementById('dash-dress-swatch').style.backgroundColor = numInfo.swatch;
+        document.getElementById('dash-dress-title').textContent = `${numInfo.day} Dress Code: ${numInfo.dress}`;
+        document.getElementById('dash-dress-sub').textContent = numInfo.sub;
+        document.getElementById('dash-num-cue').textContent = numInfo.cue;
+
+        const year = parseISO(d).getFullYear();
+        document.getElementById('dash-year-note').textContent = year >= 2027
+          ? '2027 Year 5: Growth & Travel · Mindful speech'
+          : '2026 Year 4: Discipline, Hard Work & Savings';
+
+        const numBtn = document.getElementById('dash-num-toggle');
+        numBtn.textContent = doneNum ? '✓ Numerology Done' : 'Mark Numerology Done';
+        numBtn.className = doneNum
+          ? 'px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition'
+          : 'px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition';
+
+        const m = computeDayMetrics(d);
+        document.getElementById('dash-date-short').textContent = d;
+        document.getElementById('dash-score').textContent = m.overall;
+        document.getElementById('kpi-routine').textContent = `${m.routinePct}%`;
+        document.getElementById('kpi-routine-sub').textContent = `${m.tDone}/${m.tTotal} done`;
+        document.getElementById('kpi-nutrition').textContent = `${m.nutritionPct}%`;
+        document.getElementById('kpi-nutrition-sub').textContent = `${m.mDone}/${m.mTotal} meals`;
+        document.getElementById('kpi-cka').textContent = `${m.studyMins}m`;
+
+        const ckaDone = state.ckaTopics.filter(c => c.doneDate).length;
+        const ckaPct = state.ckaTopics.length ? Math.round((ckaDone / state.ckaTopics.length) * 100) : 0;
+        document.getElementById('kpi-cka-sub').textContent = `${ckaPct}% syllabus`;
+
+        const streak = computeCleanStreak();
+        document.getElementById('kpi-clean').textContent = `${streak}d`;
+        document.getElementById('kpi-clean-sub').textContent = `${state.quitHabits.length} tracked`;
+
+        let nextMsg = 'Great balance today—keep your night gratitude and sleep on time.';
+        if (m.routinePct < 60) nextMsg = 'Next focus: check off your core Daily Tasks to build weekday momentum.';
+        else if (m.studyMins < 25 && dow !== 0 && dow !== 6) nextMsg = 'Next focus: start a 25-min single-topic Kubernetes CKA timer.';
+        else if (m.nutritionPct < 60) nextMsg = 'Next focus: log your protein-rich meals and Kapiva Shilajit in Nutrition.';
+        else if (!doneNum) nextMsg = `Quick win: wear ${numInfo.dress} and complete today's 2-min numerology cue.`;
+        document.getElementById('dash-next-step').textContent = nextMsg;
+
+        // Charts
+        if (typeof Chart !== 'undefined') {
+          const isDark = state.theme === 'dark';
+          const gridColor = isDark ? 'rgba(148,163,184,0.18)' : 'rgba(15,23,42,0.08)';
+          const textColor = isDark ? '#cbd5e1' : '#475569';
+
+          if (radarChart) radarChart.destroy();
+          radarChart = new Chart(document.getElementById('radar-chart'), {
+            type: 'radar',
+            data: {
+              labels: ['Routine', 'Nutrition', 'CKA Focus', 'Mindset', 'Discipline'],
+              datasets: [{
+                label: 'Today (%)',
+                data: [m.routinePct, m.nutritionPct, m.studyPct, m.mindsetPct, m.disciplinePct],
+                backgroundColor: 'rgba(16, 185, 129, 0.22)',
+                borderColor: '#10b981',
+                borderWidth: 2,
+                pointBackgroundColor: '#10b981'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                r: {
+                  min: 0, max: 100,
+                  ticks: { stepSize: 25, color: textColor, backdropColor: 'transparent' },
+                  grid: { color: gridColor },
+                  angleLines: { color: gridColor },
+                  pointLabels: { color: textColor, font: { size: 11, weight: '600' } }
+                }
+              },
+              plugins: { legend: { display: false } }
+            }
+          });
+
+          const mon = getMondayOfWeek(d);
+          const labels = [];
+          const routineArr = [];
+          const nutArr = [];
+          const tbody = document.getElementById('weekly-table-body');
+          tbody.innerHTML = '';
+
+          for (let i = 0; i < 7; i++) {
+            const cur = new Date(mon);
+            cur.setDate(mon.getDate() + i);
+            const iso = formatISO(cur);
+            const dayShort = cur.toLocaleDateString('en-US', { weekday: 'short' });
+            const dm = computeDayMetrics(iso);
+            const nInfo = NUMEROLOGY_BY_DAY[cur.getDay()];
+            labels.push(dayShort);
+            routineArr.push(dm.routinePct);
+            nutArr.push(dm.nutritionPct);
+
+            const isSel = iso === d;
+            const tr = document.createElement('tr');
+            tr.className = isSel ? 'bg-emerald-50/70 dark:bg-emerald-950/30 font-semibold' : '';
+            tr.innerHTML = `
+              <td class="py-2 pr-3 whitespace-nowrap">${dayShort} <span class="text-slate-400 font-normal">${iso.slice(5)}</span></td>
+              <td class="py-2 pr-3 whitespace-nowrap"><span class="inline-block w-2.5 h-2.5 rounded-full mr-1.5 border border-slate-300 align-middle" style="background:${nInfo.swatch}"></span>${nInfo.dress}</td>
+              <td class="py-2 pr-3">${dm.tDone}/${dm.tTotal} (${dm.routinePct}%)</td>
+              <td class="py-2 pr-3">${dm.mDone}/${dm.mTotal}</td>
+              <td class="py-2 pr-3">${dm.studyMins}m</td>
+              <td class="py-2 pr-3">${dm.hasNum ? '✅' : '—'}</td>
+              <td class="py-2">${dm.hasGrat ? '✅' : '—'}</td>
+            `;
+            tbody.appendChild(tr);
+          }
+
+          const sun = new Date(mon);
+          sun.setDate(mon.getDate() + 6);
+          document.getElementById('week-range-label').textContent = `${formatISO(mon).slice(5)} to ${formatISO(sun).slice(5)}`;
+
+          if (weeklyChart) weeklyChart.destroy();
+          weeklyChart = new Chart(document.getElementById('weekly-chart'), {
+            type: 'bar',
+            data: {
+              labels,
+              datasets: [
+                { label: 'Routine %', data: routineArr, backgroundColor: '#10b981', borderRadius: 6 },
+                { label: 'Nutrition %', data: nutArr, backgroundColor: '#3b82f6', borderRadius: 6 }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { color: textColor } },
+                x: { grid: { display: false }, ticks: { color: textColor } }
+              },
+              plugins: { legend: { labels: { color: textColor, boxWidth: 12 } } }
+            }
+          });
+        }
+      }
+
+      function renderDailyTasks() {
+        const d = state.selectedDate;
+        const dow = parseISO(d).getDay();
+        const numInfo = NUMEROLOGY_BY_DAY[dow];
+        document.getElementById('daily-dress-swatch').style.backgroundColor = numInfo.swatch;
+        document.getElementById('daily-dress-line').textContent = `${numInfo.day} Dress Code: ${numInfo.dress} (Avoid Indigo)`;
+        document.getElementById('daily-num-line').textContent = numInfo.cue;
+
+        const toggleBtn = document.getElementById('toggle-all-tasks');
+        toggleBtn.textContent = state.showAllTasks ? 'Showing All (Mon–Sun)' : 'Show All (Mon–Sun)';
+
+        const tLog = state.taskLogs[d] || {};
+        const visible = state.tasks
+          .filter(t => state.showAllTasks || isTaskScheduledForDate(t, d))
+          .slice()
+          .sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+
+        const container = document.getElementById('task-list');
+        container.innerHTML = '';
+        if (!visible.length) {
+          container.innerHTML = '<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 text-center text-sm text-slate-500">No tasks scheduled for this day. Add one above!</div>';
+          return;
+        }
+
+        const dayBadges = { weekday: 'Mon–Fri', weekend: 'Sat–Sun', everyday: 'Every Day', mon: 'Mon', thu: 'Thu', sat: 'Sat' };
+        visible.forEach(task => {
+          const checked = Boolean(tLog[task.id]);
+          const timeText = task.time
+            ? (task.endTime ? `${formatTime12(task.time)} – ${formatTime12(task.endTime)}` : formatTime12(task.time))
+            : 'All Day';
+
+          const row = document.createElement('div');
+          row.className = `rounded-2xl border p-3.5 flex items-center justify-between gap-3 transition ${
+            checked
+              ? 'bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
+          }`;
+          row.innerHTML = `
+            <label class="flex items-center gap-3 flex-1 cursor-pointer">
+              <input type="checkbox" data-task-id="${task.id}" ${checked ? 'checked' : ''} class="task-cb w-5 h-5 rounded accent-emerald-600 cursor-pointer shrink-0" />
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${timeText}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${dayBadges[task.days] || task.days}</span>
+                </div>
+                <p class="text-sm font-semibold mt-1 ${checked ? 'line-through text-slate-400' : ''}">${task.title}</p>
+              </div>
+            </label>
+            <button data-del-task="${task.id}" type="button" class="del-task-btn text-xs text-slate-400 hover:text-rose-500 px-2 py-1" title="Delete task">✕</button>
+          `;
+          container.appendChild(row);
+        });
+      }
+
+      function renderCKA() {
+        const d = state.selectedDate;
+        document.getElementById('cka-today-mins').textContent = `${state.studyLogs[d] || 0} min`;
+        const doneCount = state.ckaTopics.filter(c => c.doneDate).length;
+        const pct = state.ckaTopics.length ? Math.round((doneCount / state.ckaTopics.length) * 100) : 0;
+        document.getElementById('cka-mastery-pct').textContent = `${pct}% (${doneCount}/${state.ckaTopics.length})`;
+
+        document.querySelectorAll('.cka-filter').forEach(btn => {
+          const active = btn.dataset.ckafilter === state.ckaFilter;
+          btn.className = active
+            ? 'cka-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-emerald-600'
+            : 'cka-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+        });
+
+        const filtered = state.ckaTopics.filter(t => {
+          if (state.ckaFilter === 'pending') return !t.doneDate;
+          if (state.ckaFilter === 'done') return Boolean(t.doneDate);
           return true;
         });
 
-        if (visibleTopics.length === 0) return;
+        const grouped = {};
+        filtered.forEach(t => {
+          if (!grouped[t.domain]) grouped[t.domain] = [];
+          grouped[t.domain].push(t);
+        });
 
-        const card = document.createElement("div");
-        card.className = "module-card";
+        const container = document.getElementById('cka-list');
+        container.innerHTML = '';
+        const domains = Object.keys(grouped);
+        if (!domains.length) {
+          container.innerHTML = '<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 text-center text-sm text-slate-500">No CKA topics match this filter.</div>';
+          return;
+        }
 
-        const modDone = mod.topics.filter((t) => t.completedDate).length;
-        const head = document.createElement("div");
-        head.className = "module-head";
-        head.innerHTML = `
-          <span class="module-title"></span>
-          <span class="module-meta">${mod.meta} · ${modDone}/${mod.topics.length}</span>
-        `;
-        head.querySelector(".module-title").textContent = mod.title;
-        card.appendChild(head);
+        domains.forEach(domain => {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-2.5';
+          const header = `<h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">${domain}</h3>`;
+          const rows = grouped[domain].map(t => `
+            <div class="flex items-center justify-between gap-2 py-1.5 border-t border-slate-100 dark:border-slate-800/70">
+              <label class="flex items-center gap-3 flex-1 cursor-pointer">
+                <input type="checkbox" data-cka-id="${t.id}" ${t.doneDate ? 'checked' : ''} class="cka-cb w-4 h-4 accent-emerald-600 cursor-pointer shrink-0" />
+                <span class="text-sm font-medium ${t.doneDate ? 'line-through text-slate-400' : ''}">${t.title}</span>
+              </label>
+              <div class="flex items-center gap-2">
+                ${t.doneDate ? `<span class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">${t.doneDate}</span>` : ''}
+                <button data-del-cka="${t.id}" type="button" class="del-cka-btn text-xs text-slate-400 hover:text-rose-500 px-1.5">✕</button>
+              </div>
+            </div>
+          `).join('');
+          card.innerHTML = header + rows;
+          container.appendChild(card);
+        });
+      }
 
-        const ul = document.createElement("ul");
-        ul.className = "topic-list";
+      function renderNutrition() {
+        const d = state.selectedDate;
+        document.getElementById('weight-input').value = state.weights[d] || '';
+        const mLog = state.mealLogs[d] || {};
+        const sorted = state.meals.slice().sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+        const container = document.getElementById('meal-list');
+        container.innerHTML = '';
 
-        visibleTopics.forEach((topic) => {
-          const li = document.createElement("li");
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = topic.completedDate ? "topic-btn done" : "topic-btn";
-          btn.addEventListener("click", () => {
-            topic.completedDate = topic.completedDate ? null : activeDate;
-            saveState();
-            renderSyllabus(kind);
-            renderWeeklyDashboard();
-          });
-
-          const dateLabel = topic.completedDate === activeDate ? "Selected day" : topic.completedDate;
-          btn.innerHTML = `
-            <span class="checkbox-circle" aria-hidden="true">
-              <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            </span>
-            <span class="habit-name"></span>
-            ${dateLabel ? `<span class="topic-date">${dateLabel}</span>` : ""}
+        sorted.forEach(meal => {
+          const checked = Boolean(mLog[meal.id]);
+          const row = document.createElement('div');
+          row.className = `rounded-2xl border p-3.5 flex items-center justify-between gap-3 transition ${
+            checked
+              ? 'bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
+          }`;
+          row.innerHTML = `
+            <label class="flex items-center gap-3 flex-1 cursor-pointer">
+              <input type="checkbox" data-meal-id="${meal.id}" ${checked ? 'checked' : ''} class="meal-cb w-5 h-5 accent-emerald-600 cursor-pointer shrink-0" />
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${formatTime12(meal.time)}</span>
+                  <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">${meal.label || 'Meal'}</span>
+                </div>
+                <p class="text-sm mt-1 ${checked ? 'line-through text-slate-400' : ''}">${meal.desc}</p>
+              </div>
+            </label>
+            <button data-del-meal="${meal.id}" type="button" class="del-meal-btn text-xs text-slate-400 hover:text-rose-500 px-2 py-1">✕</button>
           `;
-          btn.querySelector(".habit-name").textContent = topic.name;
-          li.appendChild(btn);
-          ul.appendChild(li);
+          container.appendChild(row);
         });
-
-        card.appendChild(ul);
-        container.appendChild(card);
-      });
-
-      if (!container.innerHTML) {
-        container.innerHTML = `<p class="empty-msg">No topics match this filter.</p>`;
       }
 
-      const percent = totalTopics === 0 ? 0 : Math.round((doneTopics / totalTopics) * 100);
-      const label = kind === "vcf" ? "VCF 9.0 Syllabus" : "Kubernetes (CKA) Syllabus";
-      document.getElementById(`${kind}-progress-text`).textContent = `${label}: ${doneTopics} of ${totalTopics} topics completed`;
-      document.getElementById(`${kind}-progress-percent`).textContent = `${percent}%`;
-      document.getElementById(`${kind}-progress-fill`).style.width = `${percent}%`;
-      document.getElementById(`${kind}-today-count`).textContent = `${studiedOnDate} studied on ${activeDate}`;
-    }
+      function renderNightRitual() {
+        const d = state.selectedDate;
+        const gText = state.gratitudeLogs[d] || '';
+        document.getElementById('gratitude-input').value = gText;
+        document.getElementById('gratitude-status').textContent = gText.trim() ? 'Saved ✓' : 'Not saved yet';
 
-    function setupSyllabusControls(kind) {
-      const filtersWrap = document.getElementById(`${kind}-filters`);
-      filtersWrap.querySelectorAll(".filter-pill").forEach((pill) => {
-        pill.addEventListener("click", () => {
-          filtersWrap.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
-          pill.classList.add("active");
-          if (kind === "vcf") vcfFilter = pill.dataset.filter;
-          else k8sFilter = pill.dataset.filter;
-          renderSyllabus(kind);
+        const bDone = Boolean(state.budgetLogs[d]);
+        const bBtn = document.getElementById('budget-check-btn');
+        bBtn.textContent = bDone ? '✓ Expenses Tracked & On Budget' : 'Mark Budget Checked Today';
+        bBtn.className = bDone
+          ? 'w-full py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white transition'
+          : 'w-full py-2.5 rounded-xl text-xs font-bold bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white transition';
+
+        const affLog = state.affLogs[d] || {};
+        const doneCnt = state.affirmations.filter(a => affLog[a.id]).length;
+        document.getElementById('aff-count-label').textContent = `${doneCnt} / ${state.affirmations.length}`;
+
+        const container = document.getElementById('affirmations-list');
+        container.innerHTML = '';
+        state.affirmations.forEach((a, idx) => {
+          const checked = Boolean(affLog[a.id]);
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40';
+          row.innerHTML = `
+            <label class="flex items-center gap-3 flex-1 cursor-pointer">
+              <input type="checkbox" data-aff-id="${a.id}" ${checked ? 'checked' : ''} class="aff-cb w-4 h-4 accent-emerald-600 shrink-0" />
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 shrink-0">${a.cat}</span>
+              <span class="text-xs sm:text-sm ${checked ? 'line-through text-slate-400' : ''}">${idx + 1}. ${a.text}</span>
+            </label>
+            <button data-edit-aff="${a.id}" type="button" class="edit-aff-btn text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline px-2">Edit</button>
+          `;
+          container.appendChild(row);
         });
-      });
-
-      document.getElementById(`${kind}-add-form`).addEventListener("submit", (e) => {
-        e.preventDefault();
-        const modId = document.getElementById(`${kind}-module-select`).value;
-        const inputEl = document.getElementById(`${kind}-topic-input`);
-        const name = inputEl.value.trim();
-        if (!name) return;
-
-        const modules = kind === "vcf" ? state.vcfModules : state.k8sModules;
-        const mod = modules.find((m) => m.id === modId);
-        if (!mod) return;
-
-        mod.topics.push({ id: `${kind}-${Date.now()}`, name, completedDate: null });
-        inputEl.value = "";
-        saveState();
-        renderSyllabus(kind);
-        renderWeeklyDashboard();
-      });
-    }
-
-    setupSyllabusControls("vcf");
-    setupSyllabusControls("k8s");
-
-    // ---------------- NIGHT RITUAL ----------------
-    const gratitudeInputEl = document.getElementById("gratitude-input");
-    const gratitudeStatusEl = document.getElementById("gratitude-status");
-    const gratitudeHistoryEl = document.getElementById("gratitude-history");
-
-    function renderGratitude() {
-      const entry = state.gratitudeEntries.find((e) => e.date === activeDate);
-      if (entry) {
-        gratitudeInputEl.value = entry.text;
-        gratitudeStatusEl.textContent = `Logged for ${activeDate} ✓`;
-      } else {
-        gratitudeInputEl.value = "";
-        gratitudeStatusEl.textContent = `Not logged yet for ${activeDate}`;
       }
 
-      gratitudeHistoryEl.innerHTML = "";
-      const recent = [...state.gratitudeEntries].slice(0, 3);
-      recent.forEach((item) => {
-        const div = document.createElement("div");
-        div.className = "gratitude-entry";
-        const strong = document.createElement("strong");
-        strong.textContent = item.date;
-        const span = document.createElement("span");
-        span.textContent = item.text;
-        div.appendChild(strong);
-        div.appendChild(span);
-        gratitudeHistoryEl.appendChild(div);
-      });
-    }
+      function renderQuitHabits() {
+        const d = state.selectedDate;
+        const container = document.getElementById('quit-list');
+        container.innerHTML = '';
 
-    document.getElementById("save-gratitude-btn").addEventListener("click", () => {
-      const text = gratitudeInputEl.value.trim();
-      if (!text) return;
-      const existing = state.gratitudeEntries.find((e) => e.date === activeDate);
-      if (existing) {
-        existing.text = text;
-      } else {
-        state.gratitudeEntries.unshift({ date: activeDate, text });
-      }
-      saveState();
-      renderGratitude();
-      renderWeeklyDashboard();
-    });
-
-    function renderAffirmations() {
-      const container = document.getElementById("affirmations-container");
-      container.innerHTML = "";
-
-      const categories = ["Health", "Money", "Life"];
-      categories.forEach((cat) => {
-        const items = state.affirmations.filter((a) => a.category === cat);
-        const doneCount = items.filter((a) => (a.checkedDates || []).includes(activeDate)).length;
-
-        const group = document.createElement("div");
-        group.className = "affirmation-group";
-
-        const title = document.createElement("div");
-        title.className = "affirmation-group-title";
-        title.innerHTML = `<span>${cat} Affirmations</span><span class="module-meta">${doneCount}/${items.length}</span>`;
-        group.appendChild(title);
-
-        items.forEach((aff) => {
-          aff.checkedDates = aff.checkedDates || [];
-          const row = document.createElement("div");
-          row.className = "aff-row";
-
-          if (editingAffId === aff.id) {
-            const wrap = document.createElement("div");
-            wrap.className = "aff-edit-wrap";
-
-            const input = document.createElement("input");
-            input.type = "text";
-            input.className = "add-input";
-            input.value = aff.text;
-
-            const saveBtn = document.createElement("button");
-            saveBtn.type = "button";
-            saveBtn.className = "add-btn";
-            saveBtn.textContent = "Save";
-            saveBtn.addEventListener("click", () => {
-              const updated = input.value.trim();
-              if (updated) aff.text = updated;
-              editingAffId = null;
-              saveState();
-              renderAffirmations();
-            });
-
-            const cancelBtn = document.createElement("button");
-            cancelBtn.type = "button";
-            cancelBtn.className = "icon-btn";
-            cancelBtn.textContent = "Cancel";
-            cancelBtn.addEventListener("click", () => {
-              editingAffId = null;
-              renderAffirmations();
-            });
-
-            wrap.appendChild(input);
-            wrap.appendChild(saveBtn);
-            wrap.appendChild(cancelBtn);
-            row.appendChild(wrap);
-          } else {
-            const isChecked = aff.checkedDates.includes(activeDate);
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = isChecked ? "habit-item done" : "habit-item";
-            btn.addEventListener("click", () => {
-              if (isChecked) {
-                aff.checkedDates = aff.checkedDates.filter((d) => d !== activeDate);
-              } else {
-                aff.checkedDates.push(activeDate);
-              }
-              saveState();
-              renderAffirmations();
-              renderWeeklyDashboard();
-            });
-            btn.innerHTML = `
-              <span class="checkbox-circle" aria-hidden="true">
-                <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              </span>
-              <span class="habit-name"></span>
-            `;
-            btn.querySelector(".habit-name").textContent = aff.text;
-
-            const editBtn = document.createElement("button");
-            editBtn.type = "button";
-            editBtn.className = "icon-btn edit";
-            editBtn.textContent = "Edit";
-            editBtn.addEventListener("click", () => {
-              editingAffId = aff.id;
-              renderAffirmations();
-            });
-
-            const delBtn = document.createElement("button");
-            delBtn.type = "button";
-            delBtn.className = "icon-btn";
-            delBtn.textContent = "✕";
-            delBtn.setAttribute("aria-label", "Delete affirmation");
-            delBtn.addEventListener("click", () => {
-              state.affirmations = state.affirmations.filter((a) => a.id !== aff.id);
-              saveState();
-              renderAffirmations();
-              renderWeeklyDashboard();
-            });
-
-            row.appendChild(btn);
-            row.appendChild(editBtn);
-            row.appendChild(delBtn);
+        state.quitHabits.forEach(q => {
+          const logs = q.logs || {};
+          const todayStatus = logs[d] || '';
+          let streak = 0;
+          const cur = parseISO(d);
+          for (let i = 0; i < 365; i++) {
+            const iso = formatISO(cur);
+            if (logs[iso] === 'clean') { streak++; cur.setDate(cur.getDate() - 1); }
+            else break;
           }
 
-          group.appendChild(row);
+          let dotsHtml = '';
+          for (let i = 6; i >= 0; i--) {
+            const dt = parseISO(d);
+            dt.setDate(dt.getDate() - i);
+            const iso = formatISO(dt);
+            const st = logs[iso];
+            const col = st === 'clean' ? 'bg-emerald-500' : st === 'slip' ? 'bg-rose-500' : 'bg-slate-200 dark:bg-slate-700';
+            dotsHtml += `<span title="${iso}" class="w-3.5 h-3.5 rounded-full ${col}"></span>`;
+          }
+
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold">${q.name}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Replace with: ${q.replace || 'Healthy routine'}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">${streak}d clean</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-slate-400">Last 7d:</span>
+              <div class="flex gap-1.5">${dotsHtml}</div>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button data-quit-id="${q.id}" data-quit-val="clean" type="button" class="quit-log-btn flex-1 py-2 rounded-xl text-xs font-bold transition ${todayStatus === 'clean' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'}">✓ Stayed Clean</button>
+              <button data-quit-id="${q.id}" data-quit-val="slip" type="button" class="quit-log-btn flex-1 py-2 rounded-xl text-xs font-bold transition ${todayStatus === 'slip' ? 'bg-rose-600 text-white' : 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800'}">Slipped</button>
+              <button data-del-quit="${q.id}" type="button" class="del-quit-btn px-2.5 py-2 text-xs text-slate-400 hover:text-rose-500">✕</button>
+            </div>
+          `;
+          container.appendChild(card);
         });
-
-        container.appendChild(group);
-      });
-
-      const total = state.affirmations.length;
-      const done = state.affirmations.filter((a) => (a.checkedDates || []).includes(activeDate)).length;
-      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-      document.getElementById("aff-progress-text").textContent = `Affirmations (${activeDate}): ${done} of ${total} read`;
-      document.getElementById("aff-progress-percent").textContent = `${pct}%`;
-      document.getElementById("aff-progress-fill").style.width = `${pct}%`;
-    }
-
-    document.getElementById("aff-add-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const category = document.getElementById("aff-cat-select").value;
-      const inputEl = document.getElementById("aff-input");
-      const text = inputEl.value.trim();
-      if (!text) return;
-
-      state.affirmations.push({
-        id: `a-${Date.now()}`,
-        category,
-        text,
-        checkedDates: []
-      });
-      inputEl.value = "";
-      saveState();
-      renderAffirmations();
-      renderWeeklyDashboard();
-    });
-
-    // ---------------- QUIT BAD HABITS ----------------
-    function computeCleanStreak(logs) {
-      let streak = 0;
-      let cursor = logs[activeDate] === "clean" ? activeDate : addDays(activeDate, -1);
-      let safety = 0;
-      while (cursor >= START_DATE && logs[cursor] === "clean" && safety < 400) {
-        streak++;
-        cursor = addDays(cursor, -1);
-        safety++;
-      }
-      return streak;
-    }
-
-    function renderBadHabits() {
-      const container = document.getElementById("quit-list-container");
-      container.innerHTML = "";
-
-      let cleanOnDayCount = 0;
-      let maxActiveStreak = 0;
-      let totalLogged = 0;
-      let totalClean = 0;
-
-      if (state.badHabits.length === 0) {
-        container.innerHTML = `<p class="empty-msg">Add any bad habit you want to leave and monitor it daily.</p>`;
       }
 
-      state.badHabits.forEach((habit) => {
-        habit.logs = habit.logs || {};
-        const dayStatus = habit.logs[activeDate] || null;
-        if (dayStatus === "clean") cleanOnDayCount++;
+      function renderAll() {
+        applyTheme();
+        renderHeader();
+        if (state.activeTab === 'dashboard') renderDashboard();
+        if (state.activeTab === 'daily') renderDailyTasks();
+        if (state.activeTab === 'cka') renderCKA();
+        if (state.activeTab === 'nutrition') renderNutrition();
+        if (state.activeTab === 'night') renderNightRitual();
+        if (state.activeTab === 'quit') renderQuitHabits();
+        updateTimerUI();
+      }
 
-        const activeStreak = computeCleanStreak(habit.logs);
-        if (activeStreak > maxActiveStreak) maxActiveStreak = activeStreak;
+      // Event Listeners
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        renderAll();
+      });
 
-        const entries = Object.values(habit.logs);
-        const habitCleanDays = entries.filter((v) => v === "clean").length;
-        totalLogged += entries.length;
-        totalClean += habitCleanDays;
+      document.getElementById('nav-tabs').addEventListener('click', e => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        state.activeTab = btn.dataset.tab;
+        saveState();
+        renderAll();
+      });
 
-        const card = document.createElement("div");
-        card.className = "quit-card";
-        if (dayStatus === "clean") card.classList.add("clean-today");
-        if (dayStatus === "slip") card.classList.add("slipped-today");
+      document.getElementById('date-picker').addEventListener('change', e => {
+        if (!e.target.value) return;
+        state.selectedDate = e.target.value;
+        saveState();
+        renderAll();
+      });
 
-        const top = document.createElement("div");
-        top.className = "quit-top";
-        top.innerHTML = `
-          <div>
-            <div class="quit-name"></div>
-            ${habit.note ? `<div class="quit-note"></div>` : ""}
-          </div>
-        `;
-        top.querySelector(".quit-name").textContent = habit.name;
-        if (habit.note) top.querySelector(".quit-note").textContent = `Instead: ${habit.note}`;
+      document.getElementById('prev-day-btn').addEventListener('click', () => {
+        const dt = parseISO(state.selectedDate);
+        dt.setDate(dt.getDate() - 1);
+        state.selectedDate = formatISO(dt);
+        saveState();
+        renderAll();
+      });
 
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "icon-btn";
-        delBtn.textContent = "✕";
-        delBtn.setAttribute("aria-label", `Remove ${habit.name}`);
-        delBtn.addEventListener("click", () => {
-          state.badHabits = state.badHabits.filter((h) => h.id !== habit.id);
+      document.getElementById('next-day-btn').addEventListener('click', () => {
+        const dt = parseISO(state.selectedDate);
+        dt.setDate(dt.getDate() + 1);
+        state.selectedDate = formatISO(dt);
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('today-btn').addEventListener('click', () => {
+        state.selectedDate = todayISO();
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('dash-num-toggle').addEventListener('click', () => {
+        const d = state.selectedDate;
+        state.numerologyLogs[d] = !state.numerologyLogs[d];
+        saveState();
+        renderAll();
+        showToast(state.numerologyLogs[d] ? 'Numerology habit completed!' : 'Unmarked');
+      });
+
+      document.getElementById('toggle-all-tasks').addEventListener('click', () => {
+        state.showAllTasks = !state.showAllTasks;
+        saveState();
+        renderDailyTasks();
+      });
+
+      document.getElementById('add-task-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('task-title').value.trim();
+        if (!title) return;
+        state.tasks.push({
+          id: 't_' + Date.now(),
+          time: document.getElementById('task-time').value,
+          endTime: document.getElementById('task-end-time').value,
+          title,
+          days: document.getElementById('task-days').value
+        });
+        document.getElementById('task-title').value = '';
+        saveState();
+        renderDailyTasks();
+        showToast('Task added!');
+      });
+
+      document.getElementById('task-list').addEventListener('click', e => {
+        const cb = e.target.closest('.task-cb');
+        if (cb) {
+          const d = state.selectedDate;
+          if (!state.taskLogs[d]) state.taskLogs[d] = {};
+          state.taskLogs[d][cb.dataset.taskId] = cb.checked;
           saveState();
-          renderBadHabits();
-          renderWeeklyDashboard();
-        });
-        top.appendChild(delBtn);
-        card.appendChild(top);
-
-        const metrics = document.createElement("div");
-        metrics.className = "quit-metrics";
-        metrics.innerHTML = `
-          <span class="metric-tag green">Clean streak: ${activeStreak} day${activeStreak === 1 ? "" : "s"}</span>
-          <span class="metric-tag">Total clean days: ${habitCleanDays}</span>
-          <span class="metric-tag">${activeDate}: ${dayStatus === "clean" ? "Stayed Clean" : dayStatus === "slip" ? "Slipped" : "Not logged"}</span>
-        `;
-        card.appendChild(metrics);
-
-        const sevenRow = document.createElement("div");
-        sevenRow.className = "seven-day-row";
-        sevenRow.innerHTML = `<span class="seven-day-label">7-day window:</span>`;
-        for (let i = -6; i <= 0; i++) {
-          const dk = addDays(activeDate, i);
-          const status = habit.logs[dk];
-          const dot = document.createElement("span");
-          dot.className = "day-dot" + (status === "clean" ? " clean" : status === "slip" ? " slip" : "");
-          dot.title = `${dk}: ${status || "not logged"}`;
-          dot.textContent = String(parseDateKey(dk).getDate());
-          sevenRow.appendChild(dot);
+          renderDailyTasks();
+          return;
         }
-        card.appendChild(sevenRow);
-
-        const actions = document.createElement("div");
-        actions.className = "quit-actions";
-
-        const cleanBtn = document.createElement("button");
-        cleanBtn.type = "button";
-        cleanBtn.className = "btn-clean";
-        cleanBtn.textContent = dayStatus === "clean" ? "✓ Clean (Logged)" : "✓ Stayed Clean";
-        cleanBtn.addEventListener("click", () => {
-          habit.logs[activeDate] = "clean";
+        const del = e.target.closest('.del-task-btn');
+        if (del) {
+          state.tasks = state.tasks.filter(t => t.id !== del.dataset.delTask);
           saveState();
-          renderBadHabits();
-          renderWeeklyDashboard();
-        });
-
-        const slipBtn = document.createElement("button");
-        slipBtn.type = "button";
-        slipBtn.className = "btn-slip";
-        slipBtn.textContent = dayStatus === "slip" ? "↺ Slipped (Reset)" : "↺ Slipped";
-        slipBtn.addEventListener("click", () => {
-          habit.logs[activeDate] = "slip";
-          saveState();
-          renderBadHabits();
-          renderWeeklyDashboard();
-        });
-
-        actions.appendChild(cleanBtn);
-        actions.appendChild(slipBtn);
-        card.appendChild(actions);
-        container.appendChild(card);
+          renderDailyTasks();
+        }
       });
 
-      document.getElementById("quit-clean-today").textContent = `${cleanOnDayCount} / ${state.badHabits.length}`;
-      document.getElementById("quit-best-streak").textContent = `${maxActiveStreak} day${maxActiveStreak === 1 ? "" : "s"}`;
-      const rate = totalLogged === 0 ? 0 : Math.round((totalClean / totalLogged) * 100);
-      document.getElementById("quit-clean-rate").textContent = `${rate}%`;
-    }
-
-    document.getElementById("quit-add-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nameEl = document.getElementById("quit-name-input");
-      const noteEl = document.getElementById("quit-note-input");
-      const name = nameEl.value.trim();
-      if (!name) return;
-
-      state.badHabits.push({
-        id: `q-${Date.now()}`,
-        name,
-        note: noteEl.value.trim(),
-        logs: {}
+      // CKA Timer & List
+      document.querySelectorAll('.timer-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerTotalSec = Number(btn.dataset.preset) * 60;
+          timerRemainingSec = timerTotalSec;
+          updateTimerUI();
+        });
       });
-      nameEl.value = "";
-      noteEl.value = "";
-      saveState();
-      renderBadHabits();
-      renderWeeklyDashboard();
-    });
 
-    // ---------------- FOCUS STUDY TIMER & BACKUP ----------------
-    let timerPresetMins = 25;
-    let timerSecondsLeft = 25 * 60;
-    let timerInterval = null;
-    let timerElapsedSec = 0;
+      document.getElementById('timer-start-btn').addEventListener('click', () => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          updateTimerUI();
+          return;
+        }
+        timerInterval = setInterval(() => {
+          if (timerRemainingSec > 0) {
+            timerRemainingSec--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            const mins = Math.round(timerTotalSec / 60);
+            timerRemainingSec = timerTotalSec;
+            addStudyMinutes(mins);
+          }
+        }, 1000);
+        updateTimerUI();
+      });
 
-    const timerDisplayEl = document.getElementById("timer-display");
-    const timerToggleBtn = document.getElementById("timer-toggle-btn");
-    const studyMinsTodayEl = document.getElementById("study-minutes-today");
-
-    function renderTimer() {
-      const m = Math.floor(timerSecondsLeft / 60);
-      const s = timerSecondsLeft % 60;
-      timerDisplayEl.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-      timerToggleBtn.textContent = timerInterval ? "Pause" : "Start";
-
-      state.studyMinutesByDate = state.studyMinutesByDate || {};
-      const mins = state.studyMinutesByDate[activeDate] || 0;
-      studyMinsTodayEl.textContent = `${mins} min logged on ${activeDate}`;
-    }
-
-    function logStudyMinutes(minsToAdd) {
-      if (minsToAdd <= 0) return;
-      state.studyMinutesByDate = state.studyMinutesByDate || {};
-      state.studyMinutesByDate[activeDate] = (state.studyMinutesByDate[activeDate] || 0) + minsToAdd;
-      saveState();
-      renderTimer();
-      renderWeeklyDashboard();
-    }
-
-    function stopTimerInterval() {
-      if (timerInterval) {
+      document.getElementById('timer-reset-btn').addEventListener('click', () => {
         clearInterval(timerInterval);
         timerInterval = null;
-      }
-    }
-
-    document.querySelectorAll(".timer-btn[data-mins]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        stopTimerInterval();
-        timerPresetMins = parseInt(btn.dataset.mins, 10) || 25;
-        timerSecondsLeft = timerPresetMins * 60;
-        timerElapsedSec = 0;
-        document.querySelectorAll(".timer-btn[data-mins]").forEach((b) => b.classList.remove("active-preset"));
-        btn.classList.add("active-preset");
-        renderTimer();
+        timerRemainingSec = timerTotalSec;
+        updateTimerUI();
       });
-    });
 
-    timerToggleBtn.addEventListener("click", () => {
-      if (timerInterval) {
-        stopTimerInterval();
-        renderTimer();
-        return;
-      }
-      if (timerSecondsLeft <= 0) {
-        timerSecondsLeft = timerPresetMins * 60;
-        timerElapsedSec = 0;
-      }
-      stopTimerInterval();
-      timerInterval = setInterval(() => {
-        if (timerSecondsLeft > 0) {
-          timerSecondsLeft--;
-          timerElapsedSec++;
-          if (timerSecondsLeft === 0) {
-            stopTimerInterval();
-            logStudyMinutes(Math.max(1, Math.round(timerElapsedSec / 60)));
-            timerElapsedSec = 0;
+      document.getElementById('log-min-btn').addEventListener('click', () => addStudyMinutes(15));
+
+      document.querySelectorAll('.cka-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.ckaFilter = btn.dataset.ckafilter;
+          saveState();
+          renderCKA();
+        });
+      });
+
+      document.getElementById('add-cka-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('cka-topic-input').value.trim();
+        if (!title) return;
+        state.ckaTopics.push({
+          id: 'c_' + Date.now(),
+          domain: document.getElementById('cka-domain-select').value,
+          title,
+          doneDate: ''
+        });
+        document.getElementById('cka-topic-input').value = '';
+        saveState();
+        renderCKA();
+        showToast('CKA topic added!');
+      });
+
+      document.getElementById('cka-list').addEventListener('click', e => {
+        const cb = e.target.closest('.cka-cb');
+        if (cb) {
+          const item = state.ckaTopics.find(c => c.id === cb.dataset.ckaId);
+          if (item) {
+            item.doneDate = cb.checked ? state.selectedDate : '';
+            saveState();
+            renderCKA();
           }
-          renderTimer();
+          return;
         }
-      }, 1000);
-      renderTimer();
-    });
+        const del = e.target.closest('.del-cka-btn');
+        if (del) {
+          state.ckaTopics = state.ckaTopics.filter(c => c.id !== del.dataset.delCka);
+          saveState();
+          renderCKA();
+        }
+      });
 
-    document.getElementById("timer-reset-btn").addEventListener("click", () => {
-      stopTimerInterval();
-      timerSecondsLeft = timerPresetMins * 60;
-      timerElapsedSec = 0;
-      renderTimer();
-    });
+      // Nutrition
+      document.getElementById('weight-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const val = document.getElementById('weight-input').value.trim();
+        state.weights[state.selectedDate] = val;
+        saveState();
+        showToast(val ? `Saved weight: ${val} kg` : 'Weight cleared');
+      });
 
-    document.getElementById("timer-log-btn").addEventListener("click", () => {
-      const minsToLog = timerElapsedSec >= 60 ? Math.round(timerElapsedSec / 60) : 15;
-      timerElapsedSec = 0;
-      logStudyMinutes(minsToLog);
-    });
+      document.getElementById('add-meal-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const desc = document.getElementById('meal-desc').value.trim();
+        if (!desc) return;
+        state.meals.push({
+          id: 'm_' + Date.now(),
+          time: document.getElementById('meal-time').value,
+          label: document.getElementById('meal-label').value.trim() || 'Meal',
+          desc
+        });
+        document.getElementById('meal-desc').value = '';
+        document.getElementById('meal-label').value = '';
+        saveState();
+        renderNutrition();
+        showToast('Meal added!');
+      });
 
-    const backupStatusEl = document.getElementById("backup-status");
+      document.getElementById('meal-list').addEventListener('click', e => {
+        const cb = e.target.closest('.meal-cb');
+        if (cb) {
+          const d = state.selectedDate;
+          if (!state.mealLogs[d]) state.mealLogs[d] = {};
+          state.mealLogs[d][cb.dataset.mealId] = cb.checked;
+          saveState();
+          renderNutrition();
+          return;
+        }
+        const del = e.target.closest('.del-meal-btn');
+        if (del) {
+          state.meals = state.meals.filter(m => m.id !== del.dataset.delMeal);
+          saveState();
+          renderNutrition();
+        }
+      });
 
-    function showBackupMessage(msg, isError = false) {
-      backupStatusEl.textContent = msg;
-      backupStatusEl.classList.toggle("error", isError);
-      clearTimeout(window._backupMsgTimer);
-      window._backupMsgTimer = setTimeout(() => {
-        backupStatusEl.textContent = "";
-      }, 3500);
-    }
+      // Night Ritual
+      document.getElementById('save-gratitude-btn').addEventListener('click', () => {
+        state.gratitudeLogs[state.selectedDate] = document.getElementById('gratitude-input').value.trim();
+        saveState();
+        renderNightRitual();
+        showToast('Gratitude saved!');
+      });
 
-    document.getElementById("export-backup-btn").addEventListener("click", () => {
-      try {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      document.getElementById('budget-check-btn').addEventListener('click', () => {
+        const d = state.selectedDate;
+        state.budgetLogs[d] = !state.budgetLogs[d];
+        saveState();
+        renderNightRitual();
+      });
+
+      document.getElementById('affirmations-list').addEventListener('click', e => {
+        const cb = e.target.closest('.aff-cb');
+        if (cb) {
+          const d = state.selectedDate;
+          if (!state.affLogs[d]) state.affLogs[d] = {};
+          state.affLogs[d][cb.dataset.affId] = cb.checked;
+          saveState();
+          renderNightRitual();
+          return;
+        }
+        const editBtn = e.target.closest('.edit-aff-btn');
+        if (editBtn) {
+          const item = state.affirmations.find(a => a.id === editBtn.dataset.editAff);
+          if (!item) return;
+          const row = editBtn.closest('div');
+          row.innerHTML = `
+            <input type="text" value="${item.text.replace(/"/g, '&quot;')}" class="aff-edit-input flex-1 px-2.5 py-1.5 rounded-lg border border-blue-400 bg-white dark:bg-slate-900 text-xs sm:text-sm" />
+            <button data-save-aff="${item.id}" type="button" class="save-aff-btn px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Save</button>
+          `;
+          return;
+        }
+        const saveBtn = e.target.closest('.save-aff-btn');
+        if (saveBtn) {
+          const row = saveBtn.closest('div');
+          const val = row.querySelector('.aff-edit-input').value.trim();
+          const item = state.affirmations.find(a => a.id === saveBtn.dataset.saveAff);
+          if (item && val) {
+            item.text = val;
+            saveState();
+          }
+          renderNightRitual();
+          showToast('Affirmation updated!');
+        }
+      });
+
+      // Quit Habits
+      document.getElementById('add-quit-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('quit-name').value.trim();
+        if (!name) return;
+        state.quitHabits.push({
+          id: 'q_' + Date.now(),
+          name,
+          replace: document.getElementById('quit-replace').value.trim(),
+          logs: {}
+        });
+        document.getElementById('quit-name').value = '';
+        document.getElementById('quit-replace').value = '';
+        saveState();
+        renderQuitHabits();
+        showToast('Quit habit added!');
+      });
+
+      document.getElementById('quit-list').addEventListener('click', e => {
+        const logBtn = e.target.closest('.quit-log-btn');
+        if (logBtn) {
+          const q = state.quitHabits.find(x => x.id === logBtn.dataset.quitId);
+          if (q) {
+            if (!q.logs) q.logs = {};
+            q.logs[state.selectedDate] = logBtn.dataset.quitVal;
+            saveState();
+            renderQuitHabits();
+          }
+          return;
+        }
+        const del = e.target.closest('.del-quit-btn');
+        if (del) {
+          state.quitHabits = state.quitHabits.filter(x => x.id !== del.dataset.delQuit);
+          saveState();
+          renderQuitHabits();
+        }
+      });
+
+      // Export / Import Backup
+      document.getElementById('export-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
+        const a = document.createElement('a');
         a.href = url;
-        a.download = `habit-hub-backup-${activeDate}.json`;
+        a.download = `habit-hub-backup-${todayISO()}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showBackupMessage("Backup downloaded ✓");
-      } catch (e) {
-        showBackupMessage("Could not export backup.", true);
-      }
-    });
-
-    const importFileInput = document.getElementById("import-file-input");
-    document.getElementById("import-backup-btn").addEventListener("click", () => {
-      importFileInput.click();
-    });
-
-    importFileInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result || ""));
-          if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.dailyHabits)) {
-            showBackupMessage("Invalid backup file.", true);
-            return;
-          }
-          state = { ...createDefaultState(), ...parsed };
-          saveState();
-          applyTheme();
-          setActiveTab(state.activeTab || "weekly");
-          renderAll();
-          showBackupMessage("Backup restored ✓");
-        } catch (err) {
-          showBackupMessage("Could not read JSON file.", true);
-        }
-      };
-      reader.readAsText(file);
-      importFileInput.value = "";
-    });
-
-    // ---------------- UNIQUE 5-PILLAR DASHBOARD ----------------
-    let weeklyChartInstance = null;
-    let radarChartInstance = null;
-
-    function getMondayOfWeek(dateStr) {
-      const d = parseDateKey(dateStr);
-      const day = d.getDay();
-      const diffToMon = day === 0 ? -6 : 1 - day;
-      d.setDate(d.getDate() + diffToMon);
-      return toDateKey(d);
-    }
-
-    function renderWeeklyDashboard() {
-      // 1. Live 5-pillar scores for activeDate
-      const scheduledToday = state.dailyHabits.filter((h) => isHabitScheduledOn(h, activeDate));
-      const doneToday = scheduledToday.filter((h) => (h.completedDates || []).includes(activeDate)).length;
-      const routineScore = scheduledToday.length === 0 ? 0 : Math.round((doneToday / scheduledToday.length) * 100);
-
-      const mealsList = state.meals || [];
-      const mealsDoneToday = mealsList.filter((m) => (m.completedDates || []).includes(activeDate)).length;
-      const nutritionScore = mealsList.length === 0 ? 0 : Math.round((mealsDoneToday / mealsList.length) * 100);
-
-      const studyMinsToday = (state.studyMinutesByDate && state.studyMinutesByDate[activeDate]) || 0;
-      const allTopics = [
-        ...state.vcfModules.flatMap((m) => m.topics),
-        ...state.k8sModules.flatMap((m) => m.topics)
-      ];
-      const topicsDoneToday = allTopics.filter((t) => t.completedDate === activeDate).length;
-      const studyScore = Math.min(100, Math.round((studyMinsToday / 45) * 60 + Math.min(topicsDoneToday, 2) * 20));
-
-      const hasGratitudeToday = state.gratitudeEntries.some((g) => g.date === activeDate);
-      const affDoneToday = state.affirmations.filter((a) => (a.checkedDates || []).includes(activeDate)).length;
-      const affRatio = state.affirmations.length === 0 ? 0 : affDoneToday / state.affirmations.length;
-      const mindsetScore = Math.round((hasGratitudeToday ? 40 : 0) + affRatio * 60);
-
-      const quitTotal = state.badHabits.length;
-      const quitCleanToday = state.badHabits.filter((b) => b.logs && b.logs[activeDate] === "clean").length;
-      const disciplineScore = quitTotal === 0 ? 0 : Math.round((quitCleanToday / quitTotal) * 100);
-
-      const overallScore = Math.round(
-        routineScore * 0.25 +
-        nutritionScore * 0.25 +
-        studyScore * 0.2 +
-        mindsetScore * 0.15 +
-        disciplineScore * 0.15
-      );
-
-      document.getElementById("dash-live-score").textContent = String(overallScore);
-      const weekend = isWeekendDate(activeDate);
-      document.getElementById("dash-hero-kicker").textContent =
-        `Daily Life-Pillar Score · ${weekend ? "Weekend Family Mode" : "Weekday Focus Mode"} (${activeDate})`;
-
-      const heroTitle = document.getElementById("dash-hero-title");
-      const heroInsight = document.getElementById("dash-hero-insight");
-
-      if (overallScore >= 85) {
-        heroTitle.textContent = "Outstanding day — all 5 pillars firing!";
-        heroInsight.textContent = "You crushed your routine, weight-gain nutrition, study, and discipline today. Finish with your bedtime gratitude to God.";
-      } else if (overallScore >= 50) {
-        heroTitle.textContent = "Strong momentum — keep stacking wins!";
-        const pendingParts = [];
-        if (nutritionScore < 70) pendingParts.push("log your remaining meals (oats, dal + dahi, fruits, Kapiva Shilajit)");
-        if (studyScore < 50) pendingParts.push("complete a VCF or Kubernetes focus block");
-        if (disciplineScore < 100) pendingParts.push("check in on Quit Habits");
-        if (mindsetScore < 60) pendingParts.push("save tonight's gratitude & affirmations");
-        heroInsight.textContent = pendingParts.length
-          ? `Next boost: ${pendingParts.slice(0, 2).join(" and ")}.`
-          : "You're right on track—wrap up your remaining check-ins before bed.";
-      } else {
-        heroTitle.textContent = "Fresh day — start with one small win!";
-        heroInsight.textContent = weekend
-          ? "Enjoy your family weekend while keeping your weight-gain meals, 5L water, and clean habits steady."
-          : "Start by checking off 4:45 AM Wake Up, GYM, your Oats + Kapiva Shilajit, and one VCF/Kubernetes topic.";
-      }
-
-      // 2. Weekly Mon-Sun aggregation
-      const mondayKey = getMondayOfWeek(activeDate);
-      const weekDates = [];
-      for (let i = 0; i < 7; i++) weekDates.push(addDays(mondayKey, i));
-
-      const startFmt = parseDateKey(weekDates[0]).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-      const endFmt = parseDateKey(weekDates[6]).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-      document.getElementById("dash-week-range").textContent = `${startFmt} – ${endFmt}`;
-
-      const labels = [];
-      const taskPcts = [];
-      const mealPcts = [];
-
-      let weekScheduledTotal = 0;
-      let weekCompletedTotal = 0;
-      let weekStudyTotal = 0;
-      let weekCleanTotal = 0;
-
-      const tbody = document.getElementById("week-table-body");
-      tbody.innerHTML = "";
-
-      weekDates.forEach((dk) => {
-        const dObj = parseDateKey(dk);
-        const shortDay = dObj.toLocaleDateString(undefined, { weekday: "short", day: "numeric" });
-        labels.push(shortDay);
-
-        const sched = state.dailyHabits.filter((h) => isHabitScheduledOn(h, dk));
-        const done = sched.filter((h) => (h.completedDates || []).includes(dk)).length;
-        const pct = sched.length === 0 ? 0 : Math.round((done / sched.length) * 100);
-        weekScheduledTotal += sched.length;
-        weekCompletedTotal += done;
-        taskPcts.push(pct);
-
-        const mDone = mealsList.filter((m) => (m.completedDates || []).includes(dk)).length;
-        const mPct = mealsList.length === 0 ? 0 : Math.round((mDone / mealsList.length) * 100);
-        mealPcts.push(mPct);
-
-        const mins = (state.studyMinutesByDate && state.studyMinutesByDate[dk]) || 0;
-        weekStudyTotal += mins;
-
-        const hasGrat = state.gratitudeEntries.some((g) => g.date === dk);
-        const cleanC = state.badHabits.filter((b) => b.logs && b.logs[dk] === "clean").length;
-        const slipC = state.badHabits.filter((b) => b.logs && b.logs[dk] === "slip").length;
-        weekCleanTotal += cleanC;
-
-        const isWknd = isWeekendDate(dk);
-        const tr = document.createElement("tr");
-        if (dk === activeDate) tr.className = "is-active-row";
-        tr.innerHTML = `
-          <td><strong>${shortDay}</strong></td>
-          <td><span class="mini-status ${isWknd ? "warn" : ""}">${isWknd ? "Weekend" : "Weekday"}</span></td>
-          <td><span class="mini-status ${pct === 100 && sched.length > 0 ? "good" : ""}">${done}/${sched.length} (${pct}%)</span></td>
-          <td><span class="mini-status ${mPct >= 85 ? "good" : ""}">${mDone}/${mealsList.length}</span></td>
-          <td>${mins} min</td>
-          <td><span class="mini-status ${hasGrat ? "good" : ""}">${hasGrat ? "Done ✓" : "—"}</span></td>
-          <td><span class="mini-status ${cleanC > 0 && slipC === 0 ? "good" : ""}">${cleanC} clean${slipC > 0 ? `, ${slipC} slip` : ""}</span></td>
-        `;
-        tbody.appendChild(tr);
+        showToast('Backup exported!');
       });
 
-      const weekAvg = weekScheduledTotal === 0 ? 0 : Math.round((weekCompletedTotal / weekScheduledTotal) * 100);
-      document.getElementById("dash-task-avg").textContent = `${weekAvg}%`;
-      document.getElementById("dash-task-sub").textContent = `${weekCompletedTotal} of ${weekScheduledTotal} scheduled`;
-      document.getElementById("dash-meals-today").textContent = `${mealsDoneToday} / ${mealsList.length}`;
-
-      const weights = Object.entries(state.weightByDate || {}).sort((a, b) => b[0].localeCompare(a[0]));
-      document.getElementById("dash-weight-latest").textContent = weights.length
-        ? `Latest: ${weights[0][1]} kg`
-        : "Weight: Not logged";
-
-      const doneTopicsAll = allTopics.filter((t) => t.completedDate).length;
-      document.getElementById("dash-study-total").textContent = `${weekStudyTotal} min`;
-      document.getElementById("dash-syllabus-sub").textContent = `${doneTopicsAll} of ${allTopics.length} syllabus topics`;
-      document.getElementById("dash-clean-total").textContent = String(weekCleanTotal);
-
-      // 3. Charts
-      if (typeof Chart !== "undefined") {
-        const barCanvas = document.getElementById("weekly-chart");
-        if (weeklyChartInstance) weeklyChartInstance.destroy();
-        weeklyChartInstance = new Chart(barCanvas, {
-          type: "bar",
-          data: {
-            labels,
-            datasets: [
-              {
-                label: "Tasks (%)",
-                data: taskPcts,
-                backgroundColor: "rgba(79, 70, 229, 0.82)",
-                borderRadius: 5
-              },
-              {
-                label: "Nutrition (%)",
-                data: mealPcts,
-                backgroundColor: "rgba(13, 148, 136, 0.82)",
-                borderRadius: 5
-              }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { position: "bottom", labels: { boxWidth: 11, font: { size: 11 }, color: state.darkMode ? "#cbd5e1" : "#334155" } }
-            },
-            scales: {
-              x: {
-                ticks: { color: state.darkMode ? "#94a3b8" : "#475569" },
-                grid: { display: false }
-              },
-              y: {
-                beginAtZero: true,
-                max: 100,
-                ticks: { callback: (v) => v + "%", color: state.darkMode ? "#94a3b8" : "#475569" },
-                grid: { color: state.darkMode ? "#1f2937" : "#f1f5f9" }
-              }
-            }
+      document.getElementById('import-input').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            state = Object.assign(createDefaultState(), parsed);
+            state.tasks = state.tasks.filter(t => !/vcf/i.test(t.title || ''));
+            if (state.activeTab === 'vcf') state.activeTab = 'cka';
+            saveState();
+            renderAll();
+            showToast('Backup restored successfully!');
+          } catch (err) {
+            showToast('Invalid backup JSON file.');
           }
-        });
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
 
-        const radarCanvas = document.getElementById("pillar-radar-chart");
-        if (radarChartInstance) radarChartInstance.destroy();
-        radarChartInstance = new Chart(radarCanvas, {
-          type: "radar",
-          data: {
-            labels: ["Routine", "Nutrition", "Tech Study", "Mindset", "Discipline"],
-            datasets: [
-              {
-                label: "Today's Pillars",
-                data: [routineScore, nutritionScore, studyScore, mindsetScore, disciplineScore],
-                backgroundColor: "rgba(16, 185, 129, 0.22)",
-                borderColor: "#10b981",
-                pointBackgroundColor: "#059669",
-                borderWidth: 2
-              }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-              r: {
-                beginAtZero: true,
-                max: 100,
-                ticks: { stepSize: 25, display: false },
-                grid: { color: state.darkMode ? "#334155" : "#e2e8f0" },
-                angleLines: { color: state.darkMode ? "#334155" : "#e2e8f0" },
-                pointLabels: { font: { size: 11, weight: "600" }, color: state.darkMode ? "#e2e8f0" : "#334155" }
-              }
-            }
-          }
-        });
-      }
-    }
-
-    // ---------------- DARK MODE TOGGLE ----------------
-    const themeToggleBtn = document.getElementById("theme-toggle-btn");
-
-    function applyTheme() {
-      const isDark = Boolean(state.darkMode);
-      document.body.classList.toggle("dark", isDark);
-      themeToggleBtn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute("content", isDark ? "#0f172a" : "#4f46e5");
-    }
-
-    themeToggleBtn.addEventListener("click", () => {
-      state.darkMode = !state.darkMode;
-      applyTheme();
       saveState();
-      renderWeeklyDashboard();
-    });
+      renderAll();
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
 
-    // Initial render
-    applyTheme();
-    updateStorageBadge(false);
-    setActiveTab(state.activeTab || "weekly");
-    renderAll();
-
-    if ("serviceWorker" in navigator && location.protocol === "https:") {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
+    })();
   </script>
 </body>
 </html>
