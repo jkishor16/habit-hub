@@ -1,12 +1,10 @@
 {
-  "name": "Personal Growth & Habit Hub",
+  "name": "Habit Hub — 2027 Blueprint",
   "short_name": "Habit Hub",
-  "description": "Daily timed routine, nutrition, VCF 9.0 & Kubernetes study, night gratitude, and quit-habit tracker.",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#4f46e5",
+  "background_color": "#0f766e",
+  "theme_color": "#0f766e",
   "orientation": "portrait-primary",
   "icons": [
     {

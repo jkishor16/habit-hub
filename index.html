@@ -3,520 +3,602 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" id="theme-color-meta" />
+  <meta name="theme-color" content="#0f766e" id="themeColorMeta" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
-  <title>Habit Hub — Personal Growth & Numerology Planner</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M18 34l9 9 19-21' stroke='%2310b981' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <title>Habit Hub — 2027 Transformation Blueprint</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
-        }
-      }
-    };
-  </script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; }
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-muted: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+    }
+    html.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-muted: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #273449;
+      --accent: #14b8a6;
+      --accent-soft: #134e4a;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+    }
+    .card-muted {
+      background-color: var(--card-muted);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+    }
+    .text-muted { color: var(--text-muted); }
+    .input-field {
+      background-color: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.625rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      width: 100%;
+    }
+    .input-field:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .tab-btn {
+      white-space: nowrap;
+      padding: 0.5rem 0.85rem;
+      border-radius: 0.65rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      color: var(--text-muted);
+    }
+    .tab-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.28);
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+<body class="min-h-screen pb-16">
+  <!-- Top Devotional Header -->
+  <div class="bg-gradient-to-r from-amber-600 via-orange-600 to-amber-600 text-white text-center py-2 px-3 text-sm sm:text-base font-bold tracking-wide shadow-sm">
+    🙏 श्री गुरुदेव दत्त 🙏
+  </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-xs rounded-xl bg-slate-900 dark:bg-emerald-600 text-white px-4 py-3 text-sm font-medium shadow-xl transition-all"></div>
+  <!-- Main App Shell -->
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--card) 92%, transparent); border-color: var(--border);">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+            27
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold leading-tight">Habit Hub · 2027 Blueprint</h1>
+            <p class="text-xs text-muted" id="dayCounterText">Day 1 · Dec 7, 2026 Start</p>
+          </div>
+        </div>
 
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur">
-    <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-white text-center py-1 px-3 text-xs sm:text-sm font-bold tracking-wide shadow-sm">
-      🙏 श्री गुरुदेव दत्त 🙏
-    </div>
-    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">H</div>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Habit Hub</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400" id="day-counter-label">Day 1 · Since Dec 7, 2026</p>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="saveStatusBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Auto-saved
+          </span>
+          <input type="date" id="datePicker" class="input-field !w-auto !py-1 !px-2.5 text-xs font-semibold" aria-label="Select date" />
+          <button id="themeToggleBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition hover:opacity-85" style="border-color: var(--border); background-color: var(--card-muted);">
+            🌙 Dark
+          </button>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 flex-wrap">
-        <span id="storage-badge" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          Auto-saved
-        </span>
-        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-          🌙 Dark
-        </button>
+      <!-- Mode Banner + Navigation Tabs -->
+      <div class="mt-2.5 flex items-center justify-between gap-2 flex-wrap">
+        <div id="modeBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-100 text-teal-800">
+          Weekday Routine (Mon–Fri)
+        </div>
+        <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 max-w-full" aria-label="App sections">
+          <button type="button" class="tab-btn active" data-tab="dashboard">Dashboard</button>
+          <button type="button" class="tab-btn" data-tab="blueprint">2027 Blueprint</button>
+          <button type="button" class="tab-btn" data-tab="tasks">Daily Tasks</button>
+          <button type="button" class="tab-btn" data-tab="cka">Kubernetes CKA</button>
+          <button type="button" class="tab-btn" data-tab="nutrition">Nutrition</button>
+          <button type="button" class="tab-btn" data-tab="night">Night Ritual</button>
+          <button type="button" class="tab-btn" data-tab="quit">Quit &amp; Pratyahara</button>
+        </nav>
       </div>
     </div>
-
-    <!-- Date & Mode Bar -->
-    <div class="max-w-5xl mx-auto px-4 pb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2 flex-wrap">
-        <button id="prev-day-btn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold">←</button>
-        <input id="date-picker" type="date" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-medium text-xs" />
-        <button id="next-day-btn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold">→</button>
-        <button id="today-btn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-semibold">Today</button>
-      </div>
-      <div class="flex items-center gap-2">
-        <span id="mode-pill" class="px-2.5 py-1 rounded-full font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Weekday Routine (Mon–Fri)</span>
-      </div>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <nav class="max-w-5xl mx-auto px-4 flex gap-1.5 overflow-x-auto no-scrollbar pb-2.5" id="nav-tabs" aria-label="Main sections">
-      <button data-tab="dashboard" type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">Dashboard</button>
-      <button data-tab="daily" type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">Daily Tasks</button>
-      <button data-tab="cka" type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">Kubernetes CKA</button>
-      <button data-tab="nutrition" type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">Nutrition</button>
-      <button data-tab="night" type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">Night Ritual</button>
-      <button data-tab="quit" type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">Quit Habits</button>
-    </nav>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-5 space-y-6">
-
-    <!-- ==================== TAB 1: DASHBOARD ==================== -->
-    <section id="tab-dashboard" class="tab-panel space-y-5">
-
-      <!-- Today's Numerology & Dress Code Card -->
-      <div class="rounded-2xl border border-amber-200/80 dark:border-amber-900/60 bg-gradient-to-br from-amber-50/90 via-white to-emerald-50/60 dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/30 p-4 sm:p-5 shadow-sm">
-        <div class="flex flex-wrap items-start justify-between gap-4">
-          <div class="space-y-2 flex-1 min-w-[240px]">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Today's Dress Code &amp; Numerology</span>
-              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Moolank 3 · Bhagyank 5 · Kua 9</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <div class="rounded-xl bg-white/85 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 p-3 flex items-center gap-3">
-                <span id="dash-dress-swatch" class="w-9 h-9 rounded-full border-2 border-slate-300 dark:border-slate-500 shadow-inner shrink-0"></span>
-                <div>
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">👕 आजचा Shirt Color</p>
-                  <p class="text-sm sm:text-base font-bold leading-snug" id="dash-dress-title">White</p>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400" id="dash-dress-sub">Avoid Indigo</p>
-                </div>
-              </div>
-              <div id="dash-decision-box" class="rounded-xl border p-3 flex flex-col justify-center">
-                <p class="text-[11px] font-bold uppercase tracking-wider opacity-80">📅 Lucky Date Decision Check</p>
-                <p class="text-sm font-bold leading-snug mt-0.5" id="dash-decision-title">Checking date...</p>
-                <p class="text-[11px] opacity-85 mt-0.5" id="dash-decision-sub"></p>
-              </div>
-            </div>
-            <p class="text-sm text-slate-700 dark:text-slate-300 pt-1" id="dash-num-cue"></p>
-            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">⌚ Silver + Gold Watch</span>
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">🪙 Metal Coins in Wallet</span>
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">🔢 Lucky: 1, 3, 5 (Avoid 6)</span>
-            </div>
-          </div>
-          <div class="flex flex-col items-end gap-2">
-            <button id="dash-num-toggle" type="button" class="px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm"></button>
-            <span class="text-[11px] text-slate-500 dark:text-slate-400" id="dash-year-note">2026 Year 4: Discipline &amp; Savings</span>
+  <main class="max-w-5xl mx-auto px-3 sm:px-5 pt-4 space-y-4">
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel space-y-4">
+      <!-- Shirt Color & Lucky Date Decision Check -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="card p-4 flex items-start gap-3">
+          <div id="shirtColorSwatch" class="w-11 h-11 rounded-xl border shrink-0 shadow-inner flex items-center justify-center text-lg">👕</div>
+          <div class="min-w-0">
+            <p class="text-xs font-semibold uppercase tracking-wider text-muted">आजचा Shirt Color</p>
+            <p id="shirtColorTitle" class="text-base font-bold mt-0.5">White</p>
+            <p id="dailyNumerologyCue" class="text-xs text-muted mt-1 leading-relaxed"></p>
           </div>
         </div>
-
-        <!-- 90-Day Name & Signature Practice Strip -->
-        <div class="mt-4 pt-3.5 border-t border-amber-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-          <div class="space-y-1 flex-1 min-w-[230px]">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">✍️ 5-Min Name &amp; Signature Practice</span>
-              <span id="name-90-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">0 / 90 days</span>
-            </div>
-            <p class="text-xs text-slate-600 dark:text-slate-400">Write <strong class="text-slate-800 dark:text-slate-200">Kiishor Baalasaheb Jaaddhav</strong> 21× in Green/Red ink · Signature: legible, 45° upward slant, single extended underline.</p>
-            <div class="w-full max-w-sm h-1.5 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
-              <div id="name-90-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
-            </div>
+        <div class="card p-4 flex items-start gap-3">
+          <div id="luckyBadgeIcon" class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center text-base font-extrabold">5</div>
+          <div class="min-w-0">
+            <p class="text-xs font-semibold uppercase tracking-wider text-muted">Lucky Date Decision Check</p>
+            <p id="luckyDecisionTitle" class="text-base font-bold mt-0.5">Lucky Day (1, 3, 5)</p>
+            <p id="luckyDecisionNote" class="text-xs text-muted mt-1 leading-relaxed"></p>
           </div>
-          <button id="dash-name-toggle" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm shrink-0"></button>
         </div>
       </div>
 
-      <!-- Score Hero + 4 Quick KPIs -->
+      <!-- 2027 Blueprint Quick Status Strip -->
+      <div class="card p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-bold">2027 Transformation System · Today</h2>
+            <p class="text-xs text-muted">Yogi Varunanand’s 21 → 60 → 90 Day Automation Tracker</p>
+          </div>
+          <span id="automationBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Day 1 / 90</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full overflow-hidden mb-3" style="background-color: var(--card-muted);">
+          <div id="automationBar" class="h-full bg-gradient-to-r from-teal-600 to-amber-500 transition-all duration-300" style="width: 10%;"></div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+          <div class="card-muted p-2.5">
+            <p class="text-[11px] text-muted font-medium">Morning Reset</p>
+            <p id="dashMorningStatus" class="text-sm font-bold mt-0.5">Pending</p>
+          </div>
+          <div class="card-muted p-2.5">
+            <p class="text-[11px] text-muted font-medium">Flow Focus</p>
+            <p id="dashFlowStatus" class="text-sm font-bold mt-0.5">0 min</p>
+          </div>
+          <div class="card-muted p-2.5">
+            <p class="text-[11px] text-muted font-medium">5 Sankalpas</p>
+            <p id="dashSankalpaStatus" class="text-sm font-bold mt-0.5">0 / 5</p>
+          </div>
+          <div class="card-muted p-2.5">
+            <p class="text-[11px] text-muted font-medium">Open-Loop Journal</p>
+            <p id="dashJournalStatus" class="text-sm font-bold mt-0.5">Open</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Pillar Live Score + Name & Signature Practice -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="rounded-2xl bg-slate-900 dark:bg-slate-900 border border-slate-800 text-white p-5 flex flex-col justify-between shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Daily Life-Pillar Score</span>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold" id="dash-date-short">Today</span>
+        <div class="card p-4 md:col-span-2 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-muted">Daily Life-Pillar Score</p>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="overallScoreNum" class="text-4xl font-extrabold text-teal-600">0</span>
+                <span class="text-sm text-muted font-semibold">/ 100</span>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="text-xs text-muted">CKA Study Today</p>
+              <p id="dashStudyMins" class="text-lg font-bold">0 min</p>
+            </div>
           </div>
-          <div class="my-3 flex items-baseline gap-2">
-            <span class="text-5xl font-extrabold tracking-tight" id="dash-score">0</span>
-            <span class="text-slate-400 text-sm font-medium">/ 100</span>
+          <p id="dynamicNextStep" class="text-xs sm:text-sm text-muted mt-3 p-2.5 rounded-lg" style="background-color: var(--card-muted);">
+            Start with copper-vessel water in Malasana and 5 minutes of phone-free balcony silence.
+          </p>
+          <div class="grid grid-cols-5 gap-2 mt-3 text-center">
+            <div class="card-muted p-2"><p class="text-[10px] text-muted">Routine</p><p id="pRoutine" class="text-xs font-bold">0%</p></div>
+            <div class="card-muted p-2"><p class="text-[10px] text-muted">Nutrition</p><p id="pNutrition" class="text-xs font-bold">0%</p></div>
+            <div class="card-muted p-2"><p class="text-[10px] text-muted">K8s CKA</p><p id="pStudy" class="text-xs font-bold">0%</p></div>
+            <div class="card-muted p-2"><p class="text-[10px] text-muted">Mindset</p><p id="pMindset" class="text-xs font-bold">0%</p></div>
+            <div class="card-muted p-2"><p class="text-[10px] text-muted">Discipline</p><p id="pDiscipline" class="text-xs font-bold">0%</p></div>
           </div>
-          <p class="text-xs text-slate-300 leading-relaxed" id="dash-next-step">Complete your morning routine and CKA focus block to build momentum.</p>
         </div>
 
-        <div class="md:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Routine</p>
-            <p class="text-2xl font-bold mt-1" id="kpi-routine">0%</p>
-            <p class="text-[11px] text-slate-400 mt-1" id="kpi-routine-sub">0/0 done</p>
+        <!-- 90-Day Name & Signature Practice -->
+        <div class="card p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wider text-muted">90-Day Name Practice</p>
+              <span id="sigCountBadge" class="text-xs font-bold text-teal-600">0 / 90</span>
+            </div>
+            <p class="text-sm font-bold mt-1.5">Kiishor Baalasaheb Jaaddhav</p>
+            <p class="text-xs text-muted mt-1">Write 21× (5 min) in green/red ink · 45° upward slant + single upward underline.</p>
+            <div class="w-full h-2 rounded-full overflow-hidden mt-3" style="background-color: var(--card-muted);">
+              <div id="sigProgressBar" class="h-full bg-teal-600 transition-all" style="width: 0%;"></div>
+            </div>
           </div>
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Nutrition</p>
-            <p class="text-2xl font-bold mt-1" id="kpi-nutrition">0%</p>
-            <p class="text-[11px] text-slate-400 mt-1" id="kpi-nutrition-sub">0/7 meals</p>
-          </div>
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">CKA Focus</p>
-            <p class="text-2xl font-bold mt-1" id="kpi-cka">0m</p>
-            <p class="text-[11px] text-slate-400 mt-1" id="kpi-cka-sub">0% syllabus</p>
-          </div>
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Clean Streak</p>
-            <p class="text-2xl font-bold mt-1" id="kpi-clean">0d</p>
-            <p class="text-[11px] text-slate-400 mt-1" id="kpi-clean-sub">Quit habits</p>
-          </div>
+          <button id="toggleSigBtn" type="button" class="mt-3 w-full py-2 px-3 rounded-lg text-xs font-bold bg-teal-700 text-white hover:bg-teal-800 transition">
+            Mark 5m Practice Done
+          </button>
         </div>
       </div>
 
       <!-- Charts -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-          <h2 class="text-sm font-bold mb-3">Today's 5-Pillar Balance</h2>
-          <div class="relative h-72">
-            <canvas id="radar-chart"></canvas>
+        <div class="card p-4">
+          <h3 class="text-sm font-bold mb-2">Today's 5-Pillar Balance</h3>
+          <div class="relative h-64">
+            <canvas id="radarChart"></canvas>
           </div>
         </div>
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-sm font-bold">Weekly Routine vs. Nutrition</h2>
-            <span class="text-xs text-slate-500 dark:text-slate-400" id="week-range-label"></span>
-          </div>
-          <div class="relative h-72">
-            <canvas id="weekly-chart"></canvas>
+        <div class="card p-4">
+          <h3 class="text-sm font-bold mb-2">Mon–Sun Routine vs. Nutrition (%)</h3>
+          <div class="relative h-64">
+            <canvas id="weeklyChart"></canvas>
           </div>
         </div>
       </div>
 
-      <!-- 7-Day Weekly Breakdown Table -->
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm overflow-x-auto">
-        <h2 class="text-sm font-bold mb-3">Mon–Sun Weekly Snapshot</h2>
-        <table class="w-full text-left text-xs border-collapse">
+      <!-- Weekly Table -->
+      <div class="card p-4 overflow-x-auto">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-bold">Weekly Review (Mon–Sun)</h3>
+          <span id="weekRangeLabel" class="text-xs text-muted font-medium"></span>
+        </div>
+        <table class="w-full text-left text-xs border-collapse min-w-[540px]">
           <thead>
-            <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
-              <th class="py-2 pr-3 font-semibold">Day</th>
-              <th class="py-2 pr-3 font-semibold">Dress Code</th>
-              <th class="py-2 pr-3 font-semibold">Routine</th>
-              <th class="py-2 pr-3 font-semibold">Nutrition</th>
-              <th class="py-2 pr-3 font-semibold">CKA Study</th>
-              <th class="py-2 pr-3 font-semibold">Numerology</th>
-              <th class="py-2 font-semibold">Gratitude</th>
+            <tr class="border-b text-muted" style="border-color: var(--border);">
+              <th class="py-2 pr-2">Day</th>
+              <th class="py-2 pr-2">Mode</th>
+              <th class="py-2 pr-2">Tasks</th>
+              <th class="py-2 pr-2">Meals</th>
+              <th class="py-2 pr-2">Flow/CKA</th>
+              <th class="py-2 pr-2">Open-Loop</th>
+              <th class="py-2">Clean</th>
             </tr>
           </thead>
-          <tbody id="weekly-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/70"></tbody>
+          <tbody id="weeklyTableBody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: DAILY TASKS ==================== -->
-    <section id="tab-daily" class="tab-panel hidden space-y-4">
-      <!-- Compact Day Dress & Numerology Banner -->
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-        <div class="flex items-center gap-3">
-          <span id="daily-dress-swatch" class="w-7 h-7 rounded-full border-2 border-slate-300 dark:border-slate-600 shrink-0"></span>
+    <!-- TAB 2: 2027 BLUEPRINT (NEW!) -->
+    <section id="tab-blueprint" class="tab-panel hidden space-y-4">
+      <!-- Flow Timer (5-Min Micro-Start + 60-Min Flow Block) -->
+      <div class="card p-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p class="text-sm font-bold" id="daily-dress-line">Dress Code: White</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400" id="daily-num-line"></p>
+            <h2 class="text-base font-bold">Protect Your Focus · Flow &amp; Micro-Start Timer</h2>
+            <p class="text-xs text-muted">Use 5m Micro-Start to beat inertia (aMCC willpower) or lock a 60m single-task Flow Block.</p>
           </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="toggle-all-tasks" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700">Show All (Mon–Sun)</button>
-        </div>
-      </div>
-
-      <!-- Add Task Form -->
-      <form id="add-task-form" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-        <input id="task-time" type="time" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" title="Start time (optional)" />
-        <input id="task-end-time" type="time" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" title="End time (optional)" />
-        <input id="task-title" type="text" placeholder="Add a daily habit or task..." required class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
-        <select id="task-days" class="sm:col-span-2 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-medium">
-          <option value="weekday">Mon–Fri</option>
-          <option value="everyday">Every Day</option>
-          <option value="weekend">Sat–Sun</option>
-          <option value="mon">Mondays Only</option>
-          <option value="thu">Thursdays Only</option>
-          <option value="sat">Saturdays Only</option>
-        </select>
-        <button type="submit" class="sm:col-span-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Add Task</button>
-      </form>
-
-      <!-- Task List -->
-      <div id="task-list" class="space-y-2.5"></div>
-    </section>
-
-    <!-- ==================== TAB 3: KUBERNETES CKA (SINGLE FOCUS) ==================== -->
-    <section id="tab-cka" class="tab-panel hidden space-y-4">
-      <!-- Single-Focus Banner & Timer -->
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
-        <div class="space-y-1">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Single-Focus Mode</span>
-            <span class="text-xs text-slate-500 dark:text-slate-400">One goal at a time · CKA Exam</span>
-          </div>
-          <h2 class="text-lg font-bold">Kubernetes CKA Study Focus</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Finish one topic completely before moving to the next. Today logged: <strong id="cka-today-mins" class="text-slate-800 dark:text-slate-200">0 min</strong> · Mastery: <strong id="cka-mastery-pct" class="text-emerald-600 dark:text-emerald-400">0%</strong></p>
-        </div>
-
-        <div class="flex flex-col items-end gap-2">
-          <div class="text-3xl font-extrabold tabular-nums tracking-tight" id="timer-display">25:00</div>
           <div class="flex items-center gap-1.5 flex-wrap">
-            <button data-preset="25" type="button" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">25m</button>
-            <button data-preset="45" type="button" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">45m</button>
-            <button data-preset="60" type="button" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">60m</button>
-            <button id="timer-start-btn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">Start</button>
-            <button id="timer-reset-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-700">Reset</button>
-            <button id="log-min-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">+15m Log</button>
+            <button type="button" class="flow-preset px-2.5 py-1 rounded-lg text-xs font-bold border" data-mins="5" style="border-color: var(--border);">5m Start</button>
+            <button type="button" class="flow-preset px-2.5 py-1 rounded-lg text-xs font-bold border" data-mins="25" style="border-color: var(--border);">25m</button>
+            <button type="button" class="flow-preset px-2.5 py-1 rounded-lg text-xs font-bold border" data-mins="45" style="border-color: var(--border);">45m</button>
+            <button type="button" class="flow-preset px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-700 text-white" data-mins="60">60m Flow</button>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-4 card-muted p-4">
+          <div class="flex items-center gap-4">
+            <span id="flowTimerDisplay" class="text-3xl sm:text-4xl font-mono font-extrabold tracking-tight">60:00</span>
+            <div>
+              <p id="flowTimerLabel" class="text-xs font-bold">60-Min Uninterrupted Flow Block</p>
+              <p class="text-xs text-muted">Logged today: <strong id="flowTodayMins">0</strong> min</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="flowStartBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-teal-700 text-white hover:bg-teal-800">Start</button>
+            <button id="flowPauseBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-bold border" style="border-color: var(--border);">Pause</button>
+            <button id="flowResetBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-bold border" style="border-color: var(--border);">Reset</button>
+            <button id="flowLogQuickBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white hover:bg-amber-700">+ Log 15m</button>
           </div>
         </div>
       </div>
 
-      <!-- Filter + Add CKA Topic -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex gap-1.5">
-          <button data-ckafilter="all" type="button" class="cka-filter px-3 py-1.5 rounded-lg text-xs font-semibold">All</button>
-          <button data-ckafilter="pending" type="button" class="cka-filter px-3 py-1.5 rounded-lg text-xs font-semibold">Pending</button>
-          <button data-ckafilter="done" type="button" class="cka-filter px-3 py-1.5 rounded-lg text-xs font-semibold">Completed</button>
-        </div>
-        <form id="add-cka-form" class="flex gap-2 flex-1 max-w-md">
-          <input id="cka-topic-input" type="text" placeholder="Add custom CKA topic..." required class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
-          <select id="cka-domain-select" class="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
-            <option value="Cluster Architecture (25%)">Architecture</option>
-            <option value="Workloads & Scheduling (15%)">Workloads</option>
-            <option value="Services & Networking (20%)">Networking</option>
-            <option value="Storage (10%)">Storage</option>
-            <option value="Troubleshooting (30%)">Troubleshooting</option>
-          </select>
-          <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Add</button>
-        </form>
-      </div>
-
-      <div id="cka-list" class="space-y-3"></div>
-    </section>
-
-    <!-- ==================== TAB 4: NUTRITION & MEALS ==================== -->
-    <section id="tab-nutrition" class="tab-panel hidden space-y-4">
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-base font-bold">Weight Gain, Muscle Strength &amp; Clean Diet</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Timed around your 6:45 AM gym · Low oil/spice · Includes numerology-friendly fruits &amp; foods (apple, pomegranate, almonds, dal, green veggies).</p>
-        </div>
-        <form id="weight-form" class="flex items-center gap-2">
-          <label for="weight-input" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Morning Weight (kg):</label>
-          <input id="weight-input" type="number" step="0.1" min="30" max="150" placeholder="e.g. 68.5" class="w-24 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold" />
-          <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Save</button>
-        </form>
-      </div>
-
-      <form id="add-meal-form" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-        <input id="meal-time" type="time" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
-        <input id="meal-label" type="text" placeholder="Tag (e.g. Lunch)" class="sm:col-span-3 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
-        <input id="meal-desc" type="text" placeholder="Meal details..." required class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
-        <button type="submit" class="sm:col-span-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Add Meal</button>
-      </form>
-
-      <div id="meal-list" class="space-y-2.5"></div>
-    </section>
-
-    <!-- ==================== TAB 5: NIGHT RITUAL ==================== -->
-    <section id="tab-night" class="tab-panel hidden space-y-4">
-      <!-- Before-Sleep Gratitude & Budget Check -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="md:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold">Before-Sleep Gratitude to God</h2>
-            <span class="text-xs text-slate-400" id="gratitude-status">Not saved yet</span>
-          </div>
-          <textarea id="gratitude-input" rows="3" placeholder="Thank You God for today's health, family, strength, and clarity..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"></textarea>
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs text-slate-500 dark:text-slate-400">Saved automatically per date.</span>
-            <button id="save-gratitude-btn" type="button" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Save Tonight's Gratitude</button>
-          </div>
-        </div>
-
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col justify-between gap-3">
+      <!-- 5 Core Sankalpas for 2027 -->
+      <div class="card p-4">
+        <div class="flex items-center justify-between gap-2 mb-3">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Moolank 3 Money Habit</span>
-            <h3 class="text-sm font-bold mt-1">Daily Expense &amp; Savings Check</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Did you track today's expenses and avoid impulsive spending?</p>
+            <h2 class="text-base font-bold">My 5 Core Sankalpas for 2027</h2>
+            <p class="text-xs text-muted">Check off each Sankalpa you honored today. Edit wording anytime.</p>
           </div>
-          <button id="budget-check-btn" type="button" class="w-full py-2.5 rounded-xl text-xs font-bold transition"></button>
+          <span id="sankalpaScorePill" class="text-xs font-bold px-2.5 py-1 rounded-full bg-teal-100 text-teal-800">0 / 5 Today</span>
         </div>
+        <div id="sankalpaList" class="space-y-2.5"></div>
       </div>
 
-      <!-- 15 Positive Affirmations (Marathi) -->
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+      <!-- Sangha Shuddhi + Quarterly Roadmap -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-4">
+          <h3 class="text-sm font-bold">Sangha Shuddhi · Environment &amp; Phone Audit</h3>
+          <p class="text-xs text-muted mb-3">Purify your digital feed, circle, and speech before Jan 1, 2027.</p>
+          <div id="sanghaList" class="space-y-2"></div>
+        </div>
+        <div class="card p-4">
+          <h3 class="text-sm font-bold">2027 Quarterly Direction Roadmap</h3>
+          <p class="text-xs text-muted mb-3">Verify direction over speed — make sure you're climbing the right building.</p>
+          <div id="roadmapList" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DAILY TASKS -->
+    <section id="tab-tasks" class="tab-panel hidden space-y-4">
+      <div class="card p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-bold">Daily Routine &amp; 2027 Upgrades</h2>
+            <p class="text-xs text-muted">Weekday streaks skip Sat–Sun automatically so Weekend Family Mode stays protected.</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="filterTodayTasksBtn" class="px-3 py-1 rounded-lg text-xs font-bold bg-teal-700 text-white">Today's Mode</button>
+            <button type="button" id="filterAllTasksBtn" class="px-3 py-1 rounded-lg text-xs font-bold border" style="border-color: var(--border);">All (Mon–Sun)</button>
+          </div>
+        </div>
+        <div id="tasksList" class="space-y-2"></div>
+
+        <!-- Add Task Form -->
+        <form id="addTaskForm" class="mt-4 pt-4 border-t grid grid-cols-1 sm:grid-cols-12 gap-2" style="border-color: var(--border);">
+          <input type="text" id="newTaskTime" placeholder="Time (e.g. 5:10 AM)" class="input-field sm:col-span-3" />
+          <input type="text" id="newTaskTitle" placeholder="Add a new daily habit..." class="input-field sm:col-span-5" required />
+          <select id="newTaskDays" class="input-field sm:col-span-2">
+            <option value="weekday">Mon–Fri</option>
+            <option value="weekend">Sat–Sun</option>
+            <option value="everyday">Every Day</option>
+          </select>
+          <button type="submit" class="sm:col-span-2 py-2 px-3 rounded-lg text-xs font-bold bg-teal-700 text-white hover:bg-teal-800">+ Add</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 4: KUBERNETES CKA (SINGLE-TOPIC FOCUS) -->
+    <section id="tab-cka" class="tab-panel hidden space-y-4">
+      <div class="card p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-bold">Kubernetes CKA · Single-Topic Focus</h2>
+            <p class="text-xs text-muted">Stay on one topic until completed — zero context switching.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="ckaProgressBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-teal-100 text-teal-800">0% Mastered</span>
+            <select id="ckaFilter" class="input-field !w-auto !py-1 text-xs">
+              <option value="all">All Topics</option>
+              <option value="pending">Pending</option>
+              <option value="done">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="w-full h-2.5 rounded-full overflow-hidden mb-4" style="background-color: var(--card-muted);">
+          <div id="ckaProgressBar" class="h-full bg-teal-600 transition-all" style="width: 0%;"></div>
+        </div>
+        <div id="ckaList" class="space-y-2"></div>
+
+        <form id="addCkaForm" class="mt-4 pt-4 border-t grid grid-cols-1 sm:grid-cols-12 gap-2" style="border-color: var(--border);">
+          <select id="newCkaDomain" class="input-field sm:col-span-4">
+            <option value="Cluster Architecture (25%)">Cluster Architecture (25%)</option>
+            <option value="Workloads &amp; Scheduling (15%)">Workloads &amp; Scheduling (15%)</option>
+            <option value="Services &amp; Networking (20%)">Services &amp; Networking (20%)</option>
+            <option value="Storage (10%)">Storage (10%)</option>
+            <option value="Troubleshooting (30%)">Troubleshooting (30%)</option>
+          </select>
+          <input type="text" id="newCkaTopic" placeholder="Add CKA topic or lab (e.g. etcd backup &amp; restore)..." class="input-field sm:col-span-6" required />
+          <button type="submit" class="sm:col-span-2 py-2 px-3 rounded-lg text-xs font-bold bg-teal-700 text-white hover:bg-teal-800">+ Add</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 5: NUTRITION & MEALS -->
+    <section id="tab-nutrition" class="tab-panel hidden space-y-4">
+      <div class="card p-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold">Nutrition &amp; Muscle-Strength Plan</h2>
+            <p class="text-xs text-muted">Timed around your 6:45 AM gym + early dinner for deep 10 PM–2 AM sleep recovery.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="weightInput" class="text-xs font-semibold text-muted">Morning Weight (kg):</label>
+            <input type="number" step="0.1" id="weightInput" placeholder="e.g. 68.5" class="input-field !w-24 !py-1 text-xs font-bold" />
+            <button id="saveWeightBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white">Save</button>
+          </div>
+        </div>
+        <div id="mealsList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: NIGHT RITUAL & OPEN-LOOP JOURNAL -->
+    <section id="tab-night" class="tab-panel hidden space-y-4">
+      <!-- NEW: 2027 Open-Loop Notebook Closure -->
+      <div class="card p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold">15 Positive Affirmations (Career, Money, Peace &amp; Family)</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Check each one off before sleep or click Edit to customize wording.</p>
+            <h2 class="text-base font-bold">2027 Nightly Open-Loop Closure</h2>
+            <p class="text-xs text-muted">Write wins, gratitude, and unfinished tasks so your brain closes open files before 10 PM sleep.</p>
           </div>
-          <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400" id="aff-count-label">0 / 15</span>
+          <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer px-3 py-1.5 rounded-full bg-amber-100 text-amber-900">
+            <input type="checkbox" id="surrenderDayCheck" class="accent-amber-600 w-4 h-4" />
+            <span>ईश्वर अर्पण (Day Surrendered)</span>
+          </label>
         </div>
-        <div id="affirmations-list" class="space-y-3"></div>
-        <div class="rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 p-3.5 text-sm leading-relaxed text-slate-800 dark:text-amber-100 font-medium">
-          🙏 देवाचे आणि या सुंदर आयुष्याचे मी मनापासून आभार मानतो. माझ्या आयुष्यात जे काही चांगले आहे त्याबद्दल मी कृतज्ञ आहे. मी सुरक्षित आहे, मी आनंदी आहे आणि माझे भविष्य उज्ज्वल आहे. ❤️
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label for="journalWins" class="block text-xs font-bold mb-1">1. Small Wins / Progress (4–5 points)</label>
+            <textarea id="journalWins" rows="4" class="input-field text-xs" placeholder="e.g. Woke at 4:45 AM, 3m Malasana, 60m CKA flow block, no sugar..."></textarea>
+          </div>
+          <div>
+            <label for="journalGratitude" class="block text-xs font-bold mb-1">2. Gratitude to God (3–5 points)</label>
+            <textarea id="journalGratitude" rows="4" class="input-field text-xs" placeholder="Thankful for Pooja &amp; Tasmay's health, peaceful morning, steady progress..."></textarea>
+          </div>
+          <div>
+            <label for="journalOpenLoops" class="block text-xs font-bold mb-1">3. Open Loops + Tomorrow's Fix</label>
+            <textarea id="journalOpenLoops" rows="4" class="input-field text-xs" placeholder="Unfinished task → why it waited → exact time I will do it tomorrow..."></textarea>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <p id="journalSavedHint" class="text-xs text-muted">Unsaved changes for selected date.</p>
+          <button id="saveJournalBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-teal-700 text-white hover:bg-teal-800">Save Nightly Entry</button>
+        </div>
+      </div>
+
+      <!-- 15 Marathi Positive Affirmations -->
+      <div class="card p-4">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-bold">15 Marathi Positive Affirmations</h2>
+            <p class="text-xs text-muted">Read slowly in a calm Alpha state before sleep.</p>
+          </div>
+          <span id="affCountBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-teal-100 text-teal-800">0 / 15</span>
+        </div>
+        <div id="affirmationsList" class="space-y-2"></div>
+        <div class="mt-4 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-sm font-medium leading-relaxed">
+          देवाचे आणि या सुंदर आयुष्याचे मी मनापासून आभार मानतो. माझ्या आयुष्यात जे काही चांगले आहे त्याबद्दल मी कृतज्ञ आहे. मी सुरक्षित आहे, मी आनंदी आहे आणि माझे भविष्य उज्ज्वल आहे. ❤️
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 6: QUIT HABITS ==================== -->
+    <!-- TAB 7: QUIT HABITS & PRATYAHARA -->
     <section id="tab-quit" class="tab-panel hidden space-y-4">
-      <form id="add-quit-form" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-        <input id="quit-name" type="text" placeholder="Habit to quit (e.g. Late-night scrolling)" required class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
-        <input id="quit-replace" type="text" placeholder="Healthy replacement (optional)" class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
-        <button type="submit" class="sm:col-span-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Add</button>
-      </form>
-      <div id="quit-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div class="card p-4">
+        <div class="mb-3">
+          <h2 class="text-base font-bold">Quit Habits &amp; Pratyahara (Sense Control)</h2>
+          <p class="text-xs text-muted">Saying no to small urges conserves Prana Shakti and strengthens willpower (aMCC).</p>
+        </div>
+        <div id="quitList" class="space-y-3"></div>
+      </div>
     </section>
 
+    <!-- Footer Backup Bar -->
+    <footer class="card p-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p class="text-xs font-bold">Private Local Backup (JSON)</p>
+        <p class="text-[11px] text-muted">All streaks, journals &amp; CKA logs stay 100% private on your device.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="exportBackupBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white hover:bg-teal-800">Export Backup (.json)</button>
+        <label class="px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer hover:opacity-85" style="border-color: var(--border); background-color: var(--card-muted);">
+          Import Backup
+          <input type="file" id="importBackupInput" accept=".json" class="hidden" />
+        </label>
+      </div>
+    </footer>
   </main>
 
-  <!-- Footer: Backup & Restore -->
-  <footer class="max-w-5xl mx-auto px-4 py-6 mt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-    <div>Habit Hub v2 · Single-Focus CKA + Numerology Edition · Data stays 100% private on your device.</div>
-    <div class="flex items-center gap-2">
-      <button id="export-btn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-slate-700 dark:text-slate-200">Export Backup (.json)</button>
-      <label class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
-        Import Backup
-        <input id="import-input" type="file" accept=".json,application/json" class="hidden" />
-      </label>
-    </div>
-  </footer>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs font-bold bg-slate-900 text-white shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'habit_hub_state_v2';
-      const LEGACY_KEYS = ['habit_hub_state_v1', 'personal_growth_hub_v1', 'habitTrackerState'];
       const START_DATE = '2026-12-07';
-
-      const NUMEROLOGY_BY_DAY = {
-        1: {
-          day: 'Monday',
-          dress: 'White',
-          swatch: '#f8fafc',
-          sub: 'Lucky color for Monday · Avoid Indigo',
-          cue: 'Offer water to Shivling + chant Om Namah Shivaya + express gratitude to your mother (Missing 2).'
-        },
-        2: {
-          day: 'Tuesday',
-          dress: 'Red or Orange',
-          swatch: '#ea580c',
-          sub: 'Lucky colors for Tuesday · Avoid Indigo',
-          cue: 'Feed birds or a stray dog during your walk + strong physical workout (Missing 4 & 7).'
-        },
-        3: {
-          day: 'Wednesday',
-          dress: 'Green',
-          swatch: '#16a34a',
-          sub: 'Lucky color for Wednesday · Avoid Indigo',
-          cue: '5-minute mid-week expense & savings check + deep single-topic Kubernetes CKA focus (Bhagyank 5).'
-        },
-        4: {
-          day: 'Thursday',
-          dress: 'Yellow',
-          swatch: '#eab308',
-          sub: 'Lucky color for Thursday · Avoid Indigo',
-          cue: 'Thursday Fast + pray to Lord Vishnu / Dattatreya + seek blessings from elders/mentors (Moolank 3).'
-        },
-        5: {
-          day: 'Friday',
-          dress: 'White or Light Green',
-          swatch: '#dcfce7',
-          sub: 'Lucky colors for Friday · Avoid Indigo',
-          cue: 'Quick Mahalakshmi prayer + extra respect & appreciation for women in your family (Missing 6).'
-        },
-        6: {
-          day: 'Saturday',
-          dress: 'White, Yellow, or Green',
-          swatch: '#22c55e',
-          sub: 'Weekend Lucky Colors · Avoid Indigo',
-          cue: 'Hanuman Chalisa + feed dogs + help elders & respect service/labor staff (Missing 8).'
-        },
-        0: {
-          day: 'Sunday',
-          dress: 'Red, Orange, or Yellow',
-          swatch: '#f97316',
-          sub: 'Weekend Lucky Colors · Avoid Indigo',
-          cue: 'Family recharge, sunlight walk, and plan one focused goal for the week ahead.'
-        }
-      };
+      const STORAGE_KEY = 'habitHubState_v3';
+      const LEGACY_KEYS = ['habitHubState_v2', 'habitHubState', 'personalGrowthHubState'];
 
       const DEFAULT_TASKS = [
-        { id: 't1', time: '04:45', endTime: '', title: 'Wake Up', days: 'weekday' },
-        { id: 't2', time: '05:30', endTime: '06:30', title: 'Daily Meditation + 5m Anulom Vilom', days: 'weekday' },
-        { id: 't3', time: '06:45', endTime: '07:30', title: 'GYM Workout', days: 'weekday' },
-        { id: 't4', time: '08:00', endTime: '', title: 'Shivling Pani & Om Namah Shivaya', days: 'mon' },
-        { id: 't5', time: '08:00', endTime: '', title: 'Thursday Fast & Vishnu / Dattatreya Prayer', days: 'thu' },
-        { id: 't6', time: '20:00', endTime: '21:00', title: 'Single-Focus Kubernetes CKA Study (1 Topic Only)', days: 'weekday' },
-        { id: 't7', time: '', endTime: '', title: 'Drink 5 Liter Water', days: 'everyday' },
-        { id: 't8', time: '', endTime: '', title: 'Daily 10,000 Steps', days: 'everyday' },
-        { id: 't9', time: '09:00', endTime: '', title: 'Hanuman Chalisa & Kindness to Elders/Staff', days: 'sat' },
-        { id: 't10', time: '10:00', endTime: '', title: 'Quality Family Time & Weekend Reset', days: 'weekend' },
-        { id: 't11', time: '22:00', endTime: '', title: 'Night Gratitude to God & 15 Affirmations', days: 'everyday' },
-        { id: 't12', time: '21:30', endTime: '', title: '5m Name & Signature Practice (Green/Red Pen · 21x)', days: 'everyday' }
+        { id: 't_wake', time: '04:45 AM', title: 'Wake Up (Brahma Muhurta)', days: 'weekday' },
+        { id: 't_malasana', time: '04:55 AM', title: 'Copper-Vessel Water in Malasana (3m) + Phone-Free Balcony Silence', days: 'everyday' },
+        { id: 't_meditation', time: '05:30 AM – 06:30 AM', title: 'Daily Meditation + 5m Anulom Vilom (Alpha-State Reset)', days: 'weekday' },
+        { id: 't_gym', time: '06:45 AM – 07:30 AM', title: 'GYM + 5m Chest & Shoulder Posture Mobility', days: 'weekday' },
+        { id: 't_flow', time: 'Workday', title: '1-Hour Uninterrupted Single-Task Flow Block', days: 'weekday' },
+        { id: 't_svadhyaya', time: 'Commute', title: '10–15m Svadhyaya (Audio Learning / Notes — Zero Scrolling)', days: 'weekday' },
+        { id: 't_early_dinner', time: '06:30 PM – 07:30 PM', title: 'Early Light Dinner (Pre-Sleep Healing Window)', days: 'everyday' },
+        { id: 't_cka_block', time: '07:30 PM – 09:00 PM', title: 'Kubernetes CKA / Job-Prep Block (5-Min Start Rule)', days: 'weekday' },
+        { id: 't_sig', time: '09:30 PM', title: '5-Min Name & Signature Practice (21× Green/Red Ink)', days: 'everyday' },
+        { id: 't_openloop', time: '09:45 PM – 10:00 PM', title: '2027 Open-Loop Notebook Closure & Lights Out by 10 PM', days: 'everyday' },
+        { id: 't_water', time: 'All Day', title: 'Drink 5 Liter Water', days: 'everyday' },
+        { id: 't_steps', time: 'All Day', title: 'Daily 10,000 Steps', days: 'everyday' },
+        { id: 't_wk_family', time: 'All Day', title: 'Weekend Family Mode · Undivided Presence with Pooja & Tasmay', days: 'weekend' },
+        { id: 't_wk_tasmay', time: 'Evening', title: 'Tasmay Routine, Stories & Shlokas (Sanskar Foundation)', days: 'weekend' },
+        { id: 't_wk_audit', time: 'Sunday', title: 'Weekly Habit Hub Backup + Sangha Shuddhi Check', days: 'weekend' }
+      ];
+
+      const DEFAULT_SANKALPAS = [
+        { id: 's1', title: 'Sleep & Morning Mastery', desc: 'Lights out by 10:00 PM on weekdays; wake at 4:45 AM for copper-water Malasana, silence, meditation, and gym.' },
+        { id: 's2', title: 'Direction Over Noise', desc: 'Protect 60–90 min of single-topic deep work every weekday (Kubernetes CKA & career sprint) with zero phone distractions.' },
+        { id: 's3', title: 'Clean Speech & Sense Control', desc: 'Catch limiting self-talk with logic, eliminate harsh/reactive speech, and stay clean on nutrition and daily urges.' },
+        { id: 's4', title: 'Undivided Family Presence', desc: 'Keep weekends genuinely phone-light for Pooja and Tasmay, appreciate small gestures daily, and model calm habits.' },
+        { id: 's5', title: 'Nightly Open-Loop Closure', desc: 'Log 4–5 wins, 3–5 gratitudes, and tomorrow’s fix for unfinished tasks before sleeping, then surrender the day.' }
+      ];
+
+      const DEFAULT_SANGHA = [
+        { id: 'sg1', text: '1-Hour Phone Audit: Delete time-sink apps & mute non-essential notifications' },
+        { id: 'sg2', text: 'Unfollow comparison-triggering or negative accounts on social media' },
+        { id: 'sg3', text: 'Buy a brand-new dedicated 2027 Notebook (no reused pages)' },
+        { id: 'sg4', text: 'Audit daily circle: invest time in uplifting, growth-focused people' },
+        { id: 'sg5', text: 'Vani Shuddhi: Commit to zero harsh, sarcastic, or low-value speech' }
+      ];
+
+      const DEFAULT_ROADMAP = [
+        { id: 'r1', phase: 'Dec 14–31, 2026', text: 'Complete Sangha Shuddhi audit, lock 5 Sankalpas, enjoy family trip recharged' },
+        { id: 'r2', phase: 'Q1 (Jan–Mar 2027)', text: '90-Day Habit Automation + Execute 16-Week Job Change Sprint (CKA & Senior SRE loops)' },
+        { id: 'r3', phase: 'Q2 (Apr–Jun 2027)', text: 'Settle into new role/milestone, Tasmay playgroup/Nursery prep, Family Financial HUB mid-year check' },
+        { id: 'r4', phase: 'Q3–Q4 (Jul–Dec 2027)', text: 'Quarterly "Right Building" direction checks (Jul & Oct) + complete 365-day notebook streak' }
       ];
 
       const DEFAULT_CKA = [
-        { id: 'c1', domain: 'Cluster Architecture (25%)', title: 'RBAC, ServiceAccounts & ClusterRoles', doneDate: '' },
-        { id: 'c2', domain: 'Cluster Architecture (25%)', title: 'kubeadm Cluster Setup & Version Upgrade', doneDate: '' },
-        { id: 'c3', domain: 'Cluster Architecture (25%)', title: 'etcd Backup and Restore (etcdctl)', doneDate: '' },
-        { id: 'c4', domain: 'Workloads & Scheduling (15%)', title: 'Deployments, Rolling Updates & Rollbacks', doneDate: '' },
-        { id: 'c5', domain: 'Workloads & Scheduling (15%)', title: 'ConfigMaps, Secrets & Resource Limits', doneDate: '' },
-        { id: 'c6', domain: 'Workloads & Scheduling (15%)', title: 'Node Affinity, Taints & Tolerations', doneDate: '' },
-        { id: 'c7', domain: 'Services & Networking (20%)', title: 'ClusterIP, NodePort & LoadBalancer Services', doneDate: '' },
-        { id: 'c8', domain: 'Services & Networking (20%)', title: 'Ingress Controllers & Gateway / NetworkPolicies', doneDate: '' },
-        { id: 'c9', domain: 'Services & Networking (20%)', title: 'CoreDNS & Pod-to-Pod Connectivity', doneDate: '' },
-        { id: 'c10', domain: 'Storage (10%)', title: 'PersistentVolumes, PVCs & StorageClasses', doneDate: '' },
-        { id: 'c11', domain: 'Troubleshooting (30%)', title: 'Debug CrashLoopBackOff, ImagePull & Pod Logs', doneDate: '' },
-        { id: 'c12', domain: 'Troubleshooting (30%)', title: 'Fix NotReady Nodes, kubelet & Control Plane', doneDate: '' }
+        { id: 'c1', domain: 'Cluster Architecture (25%)', topic: 'RBAC, ServiceAccounts, kubeadm cluster upgrade & etcd backup/restore' },
+        { id: 'c2', domain: 'Cluster Architecture (25%)', topic: 'HA control plane, kubeconfig contexts & certificate management' },
+        { id: 'c3', domain: 'Workloads & Scheduling (15%)', topic: 'Deployments, rolling updates, rollbacks, ConfigMaps & Secrets' },
+        { id: 'c4', domain: 'Workloads & Scheduling (15%)', topic: 'Resource requests/limits, taints/tolerations, node affinity & DaemonSets' },
+        { id: 'c5', domain: 'Services & Networking (20%)', topic: 'ClusterIP, NodePort, Ingress, CoreDNS & Gateway API basics' },
+        { id: 'c6', domain: 'Services & Networking (20%)', topic: 'NetworkPolicies (mapping NSX-T zero-trust micro-segmentation to K8s)' },
+        { id: 'c7', domain: 'Storage (10%)', topic: 'StorageClasses, PVs, PVCs, volumeModes & dynamic provisioning' },
+        { id: 'c8', domain: 'Troubleshooting (30%)', topic: 'Debug control plane, kubelet, CrashLoopBackOff, DNS & node NotReady' }
       ];
 
       const DEFAULT_MEALS = [
-        { id: 'm1', time: '06:30', label: 'Pre-Workout', desc: 'Soaked almonds, 2 dates & 1 banana' },
-        { id: 'm2', time: '07:45', label: 'Breakfast', desc: 'Power Oats Bowl (oats, milk, peanut butter, banana/seeds)' },
-        { id: 'm3', time: '08:15', label: 'Supplement', desc: 'Kapiva Shilajit in lukewarm milk or water' },
-        { id: 'm4', time: '11:00', label: 'Healthy Fruits', desc: 'Apple, pomegranate, or seasonal fruit + roasted chana' },
-        { id: 'm5', time: '13:30', label: 'Lunch', desc: '2 bowls Dal + Dahi + green veggies + roti/rice + paneer/sprouts (low oil & spice)' },
-        { id: 'm6', time: '17:00', label: 'Strength Snack', desc: 'Banana shake, coconut water, sprouts chaat, or makhana & nuts' },
-        { id: 'm7', time: '20:30', label: 'Dinner', desc: 'Dal/khichdi or roti + sabzi + paneer/tofu (light & on time)' }
+        { id: 'm1', time: '06:30 AM', title: 'Pre-Workout: Soaked almonds, 2 dates & 1 banana' },
+        { id: 'm2', time: '07:45 AM', title: 'Breakfast: Power Oats Bowl (oats, milk, peanut butter, banana/seeds)' },
+        { id: 'm3', time: '08:15 AM', title: 'Energy Supplement: Kapiva Shilajit after breakfast/oats in lukewarm milk/water' },
+        { id: 'm4', time: '11:00 AM', title: 'Healthy Fruits: Seasonal fruit (apple/papaya/pomegranate/guava) + roasted chana' },
+        { id: 'm5', time: '01:30 PM', title: 'Lunch: 2 bowls Dal + Dahi (curd) + roti/rice + paneer or sprouts' },
+        { id: 'm6', time: '05:00 PM', title: 'Strength Snack: Banana shake, sprouts chaat, or roasted makhana & nuts' },
+        { id: 'm7', time: '06:45 PM', title: 'Early Dinner (6–7 PM window): Dal/khichdi or roti + sabzi + paneer/tofu' }
       ];
 
       const DEFAULT_AFFIRMATIONS = [
-        { id: 'a1', cat: '💻 Career & IT Growth', text: 'मी माझ्या IT Career मध्ये दिवसेंदिवस प्रगती करत आहे आणि माझे ज्ञान व कौशल्य सतत वाढत आहे.' },
-        { id: 'a2', cat: '💻 Career & IT Growth', text: 'माझ्याकडे नवीन संधी, चांगले Projects आणि मोठ्या Career Growth च्या संधी आकर्षित होत आहेत.' },
-        { id: 'a3', cat: '💻 Career & IT Growth', text: 'मी माझ्या कामात हुशार, आत्मविश्वासू, Creative आणि यशस्वी आहे.' },
-        { id: 'a4', cat: '💰 Money & Financial Abundance', text: 'पैसा माझ्याकडे अनेक चांगल्या आणि प्रामाणिक मार्गांनी आकर्षित होत आहे.' },
-        { id: 'a5', cat: '💰 Money & Financial Abundance', text: 'मी आर्थिकदृष्ट्या दिवसेंदिवस अधिक मजबूत, स्वतंत्र आणि समृद्ध होत आहे.' },
-        { id: 'a6', cat: '💰 Money & Financial Abundance', text: 'माझ्या आयुष्यात पैसा, संपत्ती आणि आर्थिक स्थैर्य सातत्याने वाढत आहे.' },
-        { id: 'a7', cat: '💰 Money & Financial Abundance', text: 'मी पैशाचा योग्य वापर करतो, चांगली बचत करतो आणि माझे आर्थिक भविष्य सुरक्षित बनवत आहे.' },
-        { id: 'a8', cat: '🧘 Peaceful & Happy Life', text: 'मी नेहमी शांत, आनंदी, सकारात्मक आणि समाधानी राहतो.' },
-        { id: 'a9', cat: '🧘 Peaceful & Happy Life', text: 'माझ्या आयुष्यातील प्रत्येक परिस्थिती मी संयमाने आणि सकारात्मक विचारांनी हाताळतो.' },
-        { id: 'a10', cat: '🧘 Peaceful & Happy Life', text: 'माझे शरीर निरोगी, मन शांत आणि विचार सकारात्मक आहेत.' },
-        { id: 'a11', cat: '🧘 Peaceful & Happy Life', text: 'मी प्रत्येक दिवस आनंदाने जगतो आणि माझ्या आयुष्यातील छोट्या छोट्या गोष्टींसाठी कृतज्ञ आहे.' },
-        { id: 'a12', cat: '❤️ Family Happiness & Love', text: 'माझे संपूर्ण कुटुंब निरोगी, आनंदी, सुरक्षित आणि समाधानी आहे.' },
-        { id: 'a13', cat: '❤️ Family Happiness & Love', text: 'माझ्या कुटुंबात नेहमी प्रेम, आनंद, एकमेकांचा आदर आणि एकता नांदते.' },
-        { id: 'a14', cat: '❤️ Family Happiness & Love', text: 'मी माझ्या कुटुंबाला चांगले आयुष्य, आर्थिक सुरक्षितता आणि आनंद देण्यासाठी सक्षम होत आहे.' },
-        { id: 'a15', cat: '❤️ Family Happiness & Love', text: 'माझ्या आणि माझ्या कुटुंबाच्या आयुष्यात सुख, समृद्धी, उत्तम आरोग्य आणि सकारात्मकता नांदत आहे.' }
+        { cat: '💻 Career & IT Growth', text: '1. मी माझ्या IT Career मध्ये दिवसेंदिवस प्रगती करत आहे आणि माझे ज्ञान व कौशल्य सतत वाढत आहे.' },
+        { cat: '💻 Career & IT Growth', text: '2. माझ्याकडे नवीन संधी, चांगले Projects आणि मोठ्या Career Growth च्या संधी आकर्षित होत आहेत.' },
+        { cat: '💻 Career & IT Growth', text: '3. मी माझ्या कामात हुशार, आत्मविश्वासू, Creative आणि यशस्वी आहे.' },
+        { cat: '💰 Money & Financial Abundance', text: '4. पैसा माझ्याकडे अनेक चांगल्या आणि प्रामाणिक मार्गांनी आकर्षित होत आहे.' },
+        { cat: '💰 Money & Financial Abundance', text: '5. मी आर्थिकदृष्ट्या दिवसेंदिवस अधिक मजबूत, स्वतंत्र आणि समृद्ध होत आहे.' },
+        { cat: '💰 Money & Financial Abundance', text: '6. माझ्या आयुष्यात पैसा, संपत्ती आणि आर्थिक स्थैर्य सातत्याने वाढत आहे.' },
+        { cat: '💰 Money & Financial Abundance', text: '7. मी पैशाचा योग्य वापर करतो, चांगली बचत करतो आणि माझे आर्थिक भविष्य सुरक्षित बनवत आहे.' },
+        { cat: '🧘 Peaceful & Happy Life', text: '8. मी नेहमी शांत, आनंदी, सकारात्मक आणि समाधानी राहतो.' },
+        { cat: '🧘 Peaceful & Happy Life', text: '9. माझ्या आयुष्यातील प्रत्येक परिस्थिती मी संयमाने आणि सकारात्मक विचारांनी हाताळतो.' },
+        { cat: '🧘 Peaceful & Happy Life', text: '10. माझे शरीर निरोगी, मन शांत आणि विचार सकारात्मक आहेत.' },
+        { cat: '🧘 Peaceful & Happy Life', text: '11. मी प्रत्येक दिवस आनंदाने जगतो आणि माझ्या आयुष्यातील छोट्या छोट्या गोष्टींसाठी कृतज्ञ आहे.' },
+        { cat: '❤️ Family Happiness & Love', text: '12. माझे संपूर्ण कुटुंब निरोगी, आनंदी, सुरक्षित आणि समाधानी आहे.' },
+        { cat: '❤️ Family Happiness & Love', text: '13. माझ्या कुटुंबात नेहमी प्रेम, आनंद, एकमेकांचा आदर आणि एकता नांदते.' },
+        { cat: '❤️ Family Happiness & Love', text: '14. मी माझ्या कुटुंबाला चांगले आयुष्य, आर्थिक सुरक्षितता आणि आनंद देण्यासाठी सक्षम होत आहे.' },
+        { cat: '❤️ Family Happiness & Love', text: '15. माझ्या आणि माझ्या कुटुंबाच्या आयुष्यात सुख, समृद्धी, उत्तम आरोग्य आणि सकारात्मकता नांदत आहे.' }
       ];
 
-      const DEFAULT_QUIT = [
-        { id: 'q1', name: 'No Alcohol and Smoking', replace: 'Warm water, meditation, or evening walk', logs: {} },
-        { id: 'q2', name: 'No Sugar', replace: 'Fresh fruits (apple/pomegranate) or dates', logs: {} }
+      const DEFAULT_QUITS = [
+        { id: 'q1', title: 'No Alcohol and Smoking', replacement: 'Copper-vessel water, deep breathing & evening walk' },
+        { id: 'q2', title: 'No Sugar', replacement: 'Seasonal fruits, dates, or roasted makhana' },
+        { id: 'q3', title: 'Pratyahara · Clean Speech & Micro-Urge Control', replacement: 'Pause 5 seconds before reacting; conserve Prana Shakti' }
       ];
 
-      function todayISO() {
+      const DRESS_CODES = {
+        1: { name: 'White', bg: '#ffffff', border: '#cbd5e1', cue: 'Monday: Shivling Pani + Om Namah Shivaya + gratitude to mother. (Avoid Indigo)' },
+        2: { name: 'Red or Orange', bg: '#ea580c', border: '#c2410c', cue: 'Tuesday: Feed birds or a stray dog during your walk. (Avoid Indigo)' },
+        3: { name: 'Green', bg: '#16a34a', border: '#15803d', cue: 'Wednesday: 5-min mid-week expense & savings check in Family Financial HUB. (Avoid Indigo)' },
+        4: { name: 'Yellow', bg: '#eab308', border: '#ca8a04', cue: 'Thursday: Thursday Fast + Lord Vishnu / Dattatreya prayer + seek elders’ blessings.' },
+        5: { name: 'White or Light Green', bg: '#bbf7d0', border: '#4ade80', cue: 'Friday: Mahalakshmi prayer + appreciate women in family + weekly JSON backup.' },
+        6: { name: 'Family Casual (Avoid Indigo)', bg: '#e2e8f0', border: '#94a3b8', cue: 'Saturday: Weekend Family Mode + Hanuman Chalisa + kindness to elders/staff.' },
+        0: { name: 'Family Casual (Avoid Indigo)', bg: '#fef3c7', border: '#f59e0b', cue: 'Sunday: Undivided family presence with Pooja & Tasmay + recharge.' }
+      };
+
+      function getTodayStr() {
         const d = new Date();
         const y = d.getFullYear();
         const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -524,1013 +606,891 @@
         return `${y}-${m}-${day}`;
       }
 
-      function parseISO(iso) {
-        const [y, m, d] = iso.split('-').map(Number);
-        return new Date(y, m - 1, d);
-      }
-
-      function formatISO(dateObj) {
-        const y = dateObj.getFullYear();
-        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-        const d = String(dateObj.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
-      }
-
-      function formatTime12(t) {
-        if (!t) return 'All Day';
-        const [hStr, mStr] = t.split(':');
-        let h = Number(hStr);
-        const ampm = h >= 12 ? 'PM' : 'AM';
-        h = h % 12 || 12;
-        return `${h}:${mStr} ${ampm}`;
-      }
-
-      function isTaskScheduledForDate(task, iso) {
-        const dow = parseISO(iso).getDay();
-        const isWknd = dow === 0 || dow === 6;
-        if (task.days === 'everyday') return true;
-        if (task.days === 'weekday') return !isWknd;
-        if (task.days === 'weekend') return isWknd;
-        if (task.days === 'mon') return dow === 1;
-        if (task.days === 'thu') return dow === 4;
-        if (task.days === 'sat') return dow === 6;
-        return true;
-      }
-
-      function createDefaultState() {
+      function defaultState() {
         return {
           theme: 'light',
-          activeTab: 'dashboard',
-          selectedDate: todayISO(),
-          showAllTasks: false,
-          ckaFilter: 'all',
-          tasks: DEFAULT_TASKS,
+          tasks: DEFAULT_TASKS.slice(),
           taskLogs: {},
-          ckaTopics: DEFAULT_CKA,
-          studyLogs: {},
-          meals: DEFAULT_MEALS,
+          sankalpas: DEFAULT_SANKALPAS.slice(),
+          sankalpaLogs: {},
+          sanghaChecks: {},
+          roadmapChecks: {},
+          ckaTopics: DEFAULT_CKA.slice(),
+          ckaDone: {},
+          flowMins: {},
+          meals: DEFAULT_MEALS.slice(),
           mealLogs: {},
           weights: {},
-          gratitudeLogs: {},
-          budgetLogs: {},
-          numerologyLogs: {},
-          namePracticeLogs: {},
-          affVersion: 3,
-          affirmations: DEFAULT_AFFIRMATIONS,
-          affLogs: {},
-          quitHabits: DEFAULT_QUIT
+          journals: {},
+          affirmationLogs: {},
+          sigDates: {},
+          quits: DEFAULT_QUITS.slice(),
+          quitLogs: {}
         };
       }
 
-      let storageWorks = true;
       function loadState() {
-        const base = createDefaultState();
+        const base = defaultState();
         try {
           let raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) {
             for (const k of LEGACY_KEYS) {
-              const old = localStorage.getItem(k);
-              if (old) { raw = old; break; }
+              const legacy = localStorage.getItem(k);
+              if (legacy) { raw = legacy; break; }
             }
           }
           if (!raw) return base;
           const parsed = JSON.parse(raw);
           const merged = Object.assign({}, base, parsed);
-          if (!Array.isArray(merged.tasks) || !merged.tasks.length) merged.tasks = DEFAULT_TASKS;
-          if (!Array.isArray(merged.ckaTopics) || !merged.ckaTopics.length) merged.ckaTopics = DEFAULT_CKA;
-          if (!Array.isArray(merged.meals) || !merged.meals.length) merged.meals = DEFAULT_MEALS;
-          if (!Array.isArray(merged.affirmations) || !merged.affirmations.length || (merged.affVersion || 0) < 3) {
-            merged.affirmations = DEFAULT_AFFIRMATIONS;
-            merged.affVersion = 3;
-          }
-          if (!Array.isArray(merged.quitHabits)) merged.quitHabits = DEFAULT_QUIT;
-          // Ensure VCF references are never shown if migrating from an older backup
-          merged.tasks = merged.tasks.filter(t => !/vcf/i.test(t.title || ''));
-          if (merged.activeTab === 'vcf') merged.activeTab = 'cka';
-          merged.selectedDate = todayISO();
+          if (!Array.isArray(merged.tasks) || merged.tasks.length === 0) merged.tasks = DEFAULT_TASKS.slice();
+          if (!Array.isArray(merged.sankalpas) || merged.sankalpas.length === 0) merged.sankalpas = DEFAULT_SANKALPAS.slice();
+          if (!Array.isArray(merged.ckaTopics) || merged.ckaTopics.length === 0) merged.ckaTopics = DEFAULT_CKA.slice();
+          if (!Array.isArray(merged.meals) || merged.meals.length === 0) merged.meals = DEFAULT_MEALS.slice();
+          if (!Array.isArray(merged.quits) || merged.quits.length === 0) merged.quits = DEFAULT_QUITS.slice();
           return merged;
         } catch (e) {
-          storageWorks = false;
           return base;
         }
       }
 
       let state = loadState();
+      let selectedDate = getTodayStr();
+      let taskFilterMode = 'today';
+      let radarChartInst = null;
+      let weeklyChartInst = null;
+
+      // Flow Timer state
+      let timerTotalSec = 60 * 60;
+      let timerRemSec = 60 * 60;
+      let timerPresetMins = 60;
+      let timerInterval = null;
 
       function saveState() {
+        const badge = document.getElementById('saveStatusBadge');
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          storageWorks = true;
+          if (badge) {
+            badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Auto-saved';
+          }
         } catch (e) {
-          storageWorks = false;
-        }
-        const badge = document.getElementById('storage-badge');
-        if (badge) {
-          badge.innerHTML = storageWorks
-            ? '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Auto-saved'
-            : '<span class="w-2 h-2 rounded-full bg-amber-500"></span> Session only';
+          if (badge) {
+            badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span> Session only';
+          }
         }
       }
 
       function showToast(msg) {
         const el = document.getElementById('toast');
+        if (!el) return;
         el.textContent = msg;
-        el.classList.remove('hidden');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+        el.classList.remove('opacity-0');
+        el.classList.add('opacity-100');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => {
+          el.classList.remove('opacity-100');
+          el.classList.add('opacity-0');
+        }, 2400);
+      }
+
+      function parseDate(str) {
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function formatDateStr(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function isWeekend(dateStr) {
+        const day = parseDate(dateStr).getDay();
+        return day === 0 || day === 6;
+      }
+
+      function getReducedDigit(n) {
+        let num = n;
+        while (num > 9) {
+          num = String(num).split('').reduce((a, b) => a + Number(b), 0);
+        }
+        return num;
+      }
+
+      function getScheduledTasks(dateStr) {
+        const wknd = isWeekend(dateStr);
+        return state.tasks.filter(t => t.days === 'everyday' || (wknd ? t.days === 'weekend' : t.days === 'weekday'));
+      }
+
+      function getTaskStreak(task) {
+        let streak = 0;
+        const cur = parseDate(selectedDate);
+        for (let i = 0; i < 365; i++) {
+          const ds = formatDateStr(cur);
+          if (ds < START_DATE) break;
+          const wknd = isWeekend(ds);
+          const scheduled = task.days === 'everyday' || (wknd ? task.days === 'weekend' : task.days === 'weekday');
+          if (!scheduled) {
+            cur.setDate(cur.getDate() - 1);
+            continue;
+          }
+          if (state.taskLogs[ds] && state.taskLogs[ds][task.id]) {
+            streak++;
+          } else {
+            break;
+          }
+          cur.setDate(cur.getDate() - 1);
+        }
+        return streak;
+      }
+
+      function getMondayOfWeek(dateStr) {
+        const d = parseDate(dateStr);
+        const day = d.getDay();
+        const diff = day === 0 ? -6 : 1 - day;
+        d.setDate(d.getDate() + diff);
+        return d;
+      }
+
+      function calcDayScores(dateStr) {
+        const sched = getScheduledTasks(dateStr);
+        const tLog = state.taskLogs[dateStr] || {};
+        const tDone = sched.filter(t => tLog[t.id]).length;
+        const routinePct = sched.length ? Math.round((tDone / sched.length) * 100) : 0;
+
+        const mLog = state.mealLogs[dateStr] || {};
+        const mDone = state.meals.filter(m => mLog[m.id]).length;
+        const nutritionPct = state.meals.length ? Math.round((mDone / state.meals.length) * 100) : 0;
+
+        const mins = state.flowMins[dateStr] || 0;
+        const studyPct = Math.min(100, Math.round((mins / 60) * 100));
+
+        const affLog = state.affirmationLogs[dateStr] || {};
+        const affDone = Object.values(affLog).filter(Boolean).length;
+        const j = state.journals[dateStr] || {};
+        const jScore = (j.wins && j.wins.trim() ? 25 : 0) + (j.gratitude && j.gratitude.trim() ? 25 : 0) + (j.openLoops && j.openLoops.trim() ? 25 : 0) + (j.surrendered ? 25 : 0);
+        const mindsetPct = Math.round(((affDone / 15) * 50) + (jScore * 0.5));
+
+        const qLog = state.quitLogs[dateStr] || {};
+        const qClean = state.quits.filter(q => qLog[q.id] === 'clean').length;
+        const sLog = state.sankalpaLogs[dateStr] || {};
+        const sDone = state.sankalpas.filter(s => sLog[s.id]).length;
+        const qPct = state.quits.length ? (qClean / state.quits.length) * 50 : 0;
+        const sPct = state.sankalpas.length ? (sDone / state.sankalpas.length) * 50 : 0;
+        const disciplinePct = Math.round(qPct + sPct);
+
+        const overall = Math.round((routinePct + nutritionPct + studyPct + mindsetPct + disciplinePct) / 5);
+        return { routinePct, nutritionPct, studyPct, mindsetPct, disciplinePct, overall, tDone, schedLen: sched.length, mDone, mins, sDone, jHas: Boolean(j.wins || j.gratitude || j.openLoops), qClean };
       }
 
       function applyTheme() {
         const isDark = state.theme === 'dark';
         document.documentElement.classList.toggle('dark', isDark);
-        document.getElementById('theme-toggle').textContent = isDark ? '☀️ Light' : '🌙 Dark';
-        document.getElementById('theme-color-meta').setAttribute('content', isDark ? '#020617' : '#ffffff');
-      }
-
-      // Focus Timer State
-      let timerTotalSec = 25 * 60;
-      let timerRemainingSec = 25 * 60;
-      let timerInterval = null;
-
-      function updateTimerUI() {
-        const m = String(Math.floor(timerRemainingSec / 60)).padStart(2, '0');
-        const s = String(timerRemainingSec % 60).padStart(2, '0');
-        document.getElementById('timer-display').textContent = `${m}:${s}`;
-        document.getElementById('timer-start-btn').textContent = timerInterval ? 'Pause' : 'Start';
-      }
-
-      function addStudyMinutes(mins) {
-        const d = state.selectedDate;
-        state.studyLogs[d] = (state.studyLogs[d] || 0) + mins;
-        saveState();
-        renderAll();
-        showToast(`Logged +${mins} min of Kubernetes CKA study!`);
-      }
-
-      // Charts
-      let radarChart = null;
-      let weeklyChart = null;
-
-      function getMondayOfWeek(iso) {
-        const dt = parseISO(iso);
-        const dow = dt.getDay();
-        const diff = dow === 0 ? -6 : 1 - dow;
-        dt.setDate(dt.getDate() + diff);
-        return dt;
-      }
-
-      function computeDayMetrics(iso) {
-        const sched = state.tasks.filter(t => isTaskScheduledForDate(t, iso));
-        const tLog = state.taskLogs[iso] || {};
-        const tDone = sched.filter(t => tLog[t.id]).length;
-        const routinePct = sched.length ? Math.round((tDone / sched.length) * 100) : 0;
-
-        const mLog = state.mealLogs[iso] || {};
-        const mDone = state.meals.filter(m => mLog[m.id]).length;
-        const nutritionPct = state.meals.length ? Math.round((mDone / state.meals.length) * 100) : 0;
-
-        const studyMins = state.studyLogs[iso] || 0;
-        const studyPct = Math.min(100, Math.round((studyMins / 45) * 100));
-
-        const affLog = state.affLogs[iso] || {};
-        const affDone = state.affirmations.filter(a => affLog[a.id]).length;
-        const hasGrat = Boolean((state.gratitudeLogs[iso] || '').trim());
-        const hasNum = Boolean(state.numerologyLogs[iso]);
-        const mindsetPct = Math.round(((hasGrat ? 35 : 0) + (hasNum ? 25 : 0) + (state.affirmations.length ? (affDone / state.affirmations.length) * 40 : 0)));
-
-        const cleanTotal = state.quitHabits.length;
-        const cleanDone = state.quitHabits.filter(q => q.logs && q.logs[iso] === 'clean').length;
-        const hasBudget = Boolean(state.budgetLogs[iso]);
-        const disciplinePct = cleanTotal
-          ? Math.round(((cleanDone / cleanTotal) * 75) + (hasBudget ? 25 : 0))
-          : (hasBudget ? 100 : 0);
-
-        const overall = Math.round((routinePct + nutritionPct + studyPct + mindsetPct + disciplinePct) / 5);
-        return {
-          tDone, tTotal: sched.length, routinePct,
-          mDone, mTotal: state.meals.length, nutritionPct,
-          studyMins, studyPct,
-          mindsetPct, disciplinePct, overall,
-          hasGrat, hasNum
-        };
-      }
-
-      function computeCleanStreak() {
-        if (!state.quitHabits.length) return 0;
-        let streak = 0;
-        const cur = parseISO(state.selectedDate);
-        for (let i = 0; i < 365; i++) {
-          const iso = formatISO(cur);
-          const allClean = state.quitHabits.every(q => q.logs && q.logs[iso] === 'clean');
-          if (allClean) {
-            streak++;
-            cur.setDate(cur.getDate() - 1);
-          } else {
-            break;
-          }
-        }
-        return streak;
+        const btn = document.getElementById('themeToggleBtn');
+        const meta = document.getElementById('themeColorMeta');
+        if (btn) btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+        if (meta) meta.setAttribute('content', isDark ? '#0b1120' : '#0f766e');
       }
 
       function renderHeader() {
-        const d = state.selectedDate;
-        document.getElementById('date-picker').value = d;
-        const dt = parseISO(d);
-        const start = parseISO(START_DATE);
-        const diffDays = Math.floor((dt - start) / 86400000) + 1;
-        document.getElementById('day-counter-label').textContent =
-          diffDays >= 1 ? `Day ${diffDays} · Started Dec 7, 2026` : `Prep Day · Starts Dec 7, 2026`;
+        const picker = document.getElementById('datePicker');
+        if (picker && picker.value !== selectedDate) picker.value = selectedDate;
 
-        const isWknd = dt.getDay() === 0 || dt.getDay() === 6;
-        const pill = document.getElementById('mode-pill');
-        pill.textContent = isWknd ? 'Weekend · Family Mode (Sat–Sun)' : 'Weekday Routine (Mon–Fri)';
-        pill.className = isWknd
-          ? 'px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-          : 'px-2.5 py-1 rounded-full font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300';
+        const dStart = parseDate(START_DATE);
+        const dSel = parseDate(selectedDate);
+        const diffDays = Math.floor((dSel - dStart) / 86400000) + 1;
+        const counter = document.getElementById('dayCounterText');
+        if (counter) {
+          counter.textContent = diffDays >= 1 ? `Day ${diffDays} · Since Dec 7, 2026` : `Pre-Launch (${selectedDate})`;
+        }
 
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-          const active = btn.dataset.tab === state.activeTab;
-          btn.className = active
-            ? 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white dark:bg-emerald-600 dark:text-white transition'
-            : 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
-        });
-
-        document.querySelectorAll('.tab-panel').forEach(p => {
-          p.classList.toggle('hidden', p.id !== `tab-${state.activeTab}`);
-        });
+        const wknd = isWeekend(selectedDate);
+        const badge = document.getElementById('modeBadge');
+        if (badge) {
+          badge.textContent = wknd ? 'Weekend · Family Mode (Sat–Sun)' : 'Weekday Routine (Mon–Fri)';
+          badge.className = wknd
+            ? 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900'
+            : 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-100 text-teal-800';
+        }
       }
 
       function renderDashboard() {
-        const d = state.selectedDate;
-        const dow = parseISO(d).getDay();
-        const numInfo = NUMEROLOGY_BY_DAY[dow];
-        const doneNum = Boolean(state.numerologyLogs[d]);
+        const d = parseDate(selectedDate);
+        const dow = d.getDay();
+        const dress = DRESS_CODES[dow];
+        const swatch = document.getElementById('shirtColorSwatch');
+        swatch.style.backgroundColor = dress.bg;
+        swatch.style.borderColor = dress.border;
+        document.getElementById('shirtColorTitle').textContent = dress.name;
+        document.getElementById('dailyNumerologyCue').textContent = dress.cue;
 
-        const dayOfMonth = parseISO(d).getDate();
-        let dateRoot = dayOfMonth;
-        while (dateRoot > 9) {
-          dateRoot = String(dateRoot).split('').reduce((acc, ch) => acc + Number(ch), 0);
-        }
-        const isLuckyDate = [1, 3, 5].includes(dateRoot);
-        const isUnluckyDate = dateRoot === 6;
-
-        document.getElementById('dash-dress-swatch').style.backgroundColor = numInfo.swatch;
-        document.getElementById('dash-dress-title').textContent = `${numInfo.day}: ${numInfo.dress} Shirt घाला`;
-        document.getElementById('dash-dress-sub').textContent = numInfo.sub;
-        document.getElementById('dash-num-cue').textContent = numInfo.cue;
-
-        const decBox = document.getElementById('dash-decision-box');
-        const decTitle = document.getElementById('dash-decision-title');
-        const decSub = document.getElementById('dash-decision-sub');
-        if (isLuckyDate) {
-          decBox.className = 'rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 p-3 flex flex-col justify-center';
-          decTitle.textContent = `✅ हो, आज Decision घेणे खूप योग्य आहे! (Date ${dayOfMonth} → ${dateRoot})`;
-          decSub.textContent = 'Lucky Date (1, 3, 5): नवीन काम, मीटिंग, प्रवास किंवा महत्त्वाच्या निर्णयासाठी उत्तम दिवस.';
-        } else if (isUnluckyDate) {
-          decBox.className = 'rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50/90 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200 p-3 flex flex-col justify-center';
-          decTitle.textContent = `⚠️ आज मोठे Decision टाळा (Date ${dayOfMonth} → 6)`;
-          decSub.textContent = 'Unlucky Date (6): मोठे आर्थिक निर्णय, नवीन सुरुवात किंवा प्रवास आज टाळा; नियमित काम करा.';
+        const dayNum = d.getDate();
+        const reduced = getReducedDigit(dayNum);
+        const luckyIcon = document.getElementById('luckyBadgeIcon');
+        const luckyTitle = document.getElementById('luckyDecisionTitle');
+        const luckyNote = document.getElementById('luckyDecisionNote');
+        luckyIcon.textContent = String(reduced);
+        if ([1, 3, 5].includes(reduced)) {
+          luckyIcon.className = 'w-11 h-11 rounded-xl shrink-0 flex items-center justify-center text-base font-extrabold bg-emerald-100 text-emerald-800';
+          luckyTitle.textContent = `Lucky Date (${dayNum} → ${reduced}) · Go Ahead`;
+          luckyNote.textContent = 'Favorable for interviews, major career decisions, applications & key commitments (1, 3, 5).';
+        } else if (reduced === 6) {
+          luckyIcon.className = 'w-11 h-11 rounded-xl shrink-0 flex items-center justify-center text-base font-extrabold bg-rose-100 text-rose-800';
+          luckyTitle.textContent = `Avoid Date (${dayNum} → 6) · Routine Only`;
+          luckyNote.textContent = 'Avoid signing major deals or risky decisions today; focus on steady execution & meditation.';
         } else {
-          decBox.className = 'rounded-xl border border-sky-200 dark:border-sky-800 bg-sky-50/90 dark:bg-sky-950/40 text-sky-900 dark:text-sky-200 p-3 flex flex-col justify-center';
-          decTitle.textContent = `🟡 Neutral दिवस — सामान्य निर्णयासाठी ठीक (Date ${dayOfMonth} → ${dateRoot})`;
-          decSub.textContent = 'नियमित कामासाठी चांगला; खूप मोठ्या निर्णयासाठी 1, 3, किंवा 5 बेरीज येणारी तारीख निवडा.';
+          luckyIcon.className = 'w-11 h-11 rounded-xl shrink-0 flex items-center justify-center text-base font-extrabold bg-slate-200 text-slate-800';
+          luckyTitle.textContent = `Neutral Date (${dayNum} → ${reduced})`;
+          luckyNote.textContent = 'Good for daily study, labs & prep. Schedule critical career decisions on dates adding to 1, 3, or 5.';
         }
 
-        const year = parseISO(d).getFullYear();
-        document.getElementById('dash-year-note').textContent = year >= 2027
-          ? '2027 Year 5: Growth & Travel · Mindful speech'
-          : '2026 Year 4: Discipline, Hard Work & Savings';
+        // Automation progress
+        const activeDays = Object.keys(state.taskLogs).filter(k => Object.values(state.taskLogs[k] || {}).some(Boolean)).length;
+        const autoDay = Math.min(90, Math.max(activeDays, 0));
+        document.getElementById('automationBadge').textContent = `Day ${autoDay} / 90`;
+        document.getElementById('automationBar').style.width = `${Math.max(4, Math.round((autoDay / 90) * 100))}%`;
 
-        const numBtn = document.getElementById('dash-num-toggle');
-        numBtn.textContent = doneNum ? '✓ Numerology Done' : 'Mark Numerology Done';
-        numBtn.className = doneNum
-          ? 'px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition'
-          : 'px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition';
+        const sc = calcDayScores(selectedDate);
+        const tLog = state.taskLogs[selectedDate] || {};
+        document.getElementById('dashMorningStatus').textContent = tLog['t_malasana'] ? 'Done ✓' : 'Pending';
+        document.getElementById('dashFlowStatus').textContent = `${sc.mins} min`;
+        document.getElementById('dashSankalpaStatus').textContent = `${sc.sDone} / ${state.sankalpas.length}`;
+        document.getElementById('dashJournalStatus').textContent = sc.jHas ? 'Closed ✓' : 'Open';
 
-        const nameLogs = state.namePracticeLogs || {};
-        const doneNameToday = Boolean(nameLogs[d]);
-        const totalNameDays = Object.values(nameLogs).filter(Boolean).length;
-        const namePct = Math.min(100, Math.round((totalNameDays / 90) * 100));
-        document.getElementById('name-90-count').textContent = `${totalNameDays} / 90 days`;
-        document.getElementById('name-90-bar').style.width = `${namePct}%`;
-        const nameBtn = document.getElementById('dash-name-toggle');
-        nameBtn.textContent = doneNameToday ? '✓ Practiced Today' : 'Mark 5m Practice Done';
-        nameBtn.className = doneNameToday
-          ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition shrink-0'
-          : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white shadow-sm transition shrink-0';
+        document.getElementById('overallScoreNum').textContent = String(sc.overall);
+        document.getElementById('dashStudyMins').textContent = `${sc.mins} min`;
+        document.getElementById('pRoutine').textContent = `${sc.routinePct}%`;
+        document.getElementById('pNutrition').textContent = `${sc.nutritionPct}%`;
+        document.getElementById('pStudy').textContent = `${sc.studyPct}%`;
+        document.getElementById('pMindset').textContent = `${sc.mindsetPct}%`;
+        document.getElementById('pDiscipline').textContent = `${sc.disciplinePct}%`;
 
-        const m = computeDayMetrics(d);
-        document.getElementById('dash-date-short').textContent = d;
-        document.getElementById('dash-score').textContent = m.overall;
-        document.getElementById('kpi-routine').textContent = `${m.routinePct}%`;
-        document.getElementById('kpi-routine-sub').textContent = `${m.tDone}/${m.tTotal} done`;
-        document.getElementById('kpi-nutrition').textContent = `${m.nutritionPct}%`;
-        document.getElementById('kpi-nutrition-sub').textContent = `${m.mDone}/${m.mTotal} meals`;
-        document.getElementById('kpi-cka').textContent = `${m.studyMins}m`;
+        const nextStep = document.getElementById('dynamicNextStep');
+        if (!tLog['t_malasana']) {
+          nextStep.textContent = 'Next step: Complete your 3-min Malasana copper-water hydration & phone-free balcony silence.';
+        } else if (sc.mins < 60 && !isWeekend(selectedDate)) {
+          nextStep.textContent = 'Next step: Open 2027 Blueprint and run a 5m Micro-Start or 60m Flow Block on Kubernetes CKA.';
+        } else if (!sc.jHas) {
+          nextStep.textContent = 'Next step: Close your mental open loops in Night Ritual before 10:00 PM lights-out.';
+        } else {
+          nextStep.textContent = 'Strong execution today — your 90-day subconscious autopilot is compounding.';
+        }
 
-        const ckaDone = state.ckaTopics.filter(c => c.doneDate).length;
-        const ckaPct = state.ckaTopics.length ? Math.round((ckaDone / state.ckaTopics.length) * 100) : 0;
-        document.getElementById('kpi-cka-sub').textContent = `${ckaPct}% syllabus`;
+        // Signature Practice
+        const sigCount = Object.values(state.sigDates).filter(Boolean).length;
+        const sigDoneToday = Boolean(state.sigDates[selectedDate]);
+        document.getElementById('sigCountBadge').textContent = `${sigCount} / 90`;
+        document.getElementById('sigProgressBar').style.width = `${Math.min(100, Math.round((sigCount / 90) * 100))}%`;
+        const sigBtn = document.getElementById('toggleSigBtn');
+        sigBtn.textContent = sigDoneToday ? '✓ 5m Practice Done Today' : 'Mark 5m Practice Done';
+        sigBtn.className = sigDoneToday
+          ? 'mt-3 w-full py-2 px-3 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition'
+          : 'mt-3 w-full py-2 px-3 rounded-lg text-xs font-bold bg-teal-700 text-white hover:bg-teal-800 transition';
 
-        const streak = computeCleanStreak();
-        document.getElementById('kpi-clean').textContent = `${streak}d`;
-        document.getElementById('kpi-clean-sub').textContent = `${state.quitHabits.length} tracked`;
+        renderCharts(sc);
+        renderWeeklyTable();
+      }
 
-        let nextMsg = 'Great balance today—keep your night gratitude and sleep on time.';
-        if (m.routinePct < 60) nextMsg = 'Next focus: check off your core Daily Tasks to build weekday momentum.';
-        else if (m.studyMins < 25 && dow !== 0 && dow !== 6) nextMsg = 'Next focus: start a 25-min single-topic Kubernetes CKA timer.';
-        else if (m.nutritionPct < 60) nextMsg = 'Next focus: log your protein-rich meals and Kapiva Shilajit in Nutrition.';
-        else if (!doneNum) nextMsg = `Quick win: wear ${numInfo.dress} and complete today's 2-min numerology cue.`;
-        document.getElementById('dash-next-step').textContent = nextMsg;
+      function renderCharts(sc) {
+        const isDark = state.theme === 'dark';
+        const gridColor = isDark ? 'rgba(148,163,184,0.18)' : 'rgba(15,23,42,0.08)';
+        const textColor = isDark ? '#cbd5e1' : '#334155';
 
-        // Charts
-        if (typeof Chart !== 'undefined') {
-          const isDark = state.theme === 'dark';
-          const gridColor = isDark ? 'rgba(148,163,184,0.18)' : 'rgba(15,23,42,0.08)';
-          const textColor = isDark ? '#cbd5e1' : '#475569';
-
-          if (radarChart) radarChart.destroy();
-          radarChart = new Chart(document.getElementById('radar-chart'), {
-            type: 'radar',
-            data: {
-              labels: ['Routine', 'Nutrition', 'CKA Focus', 'Mindset', 'Discipline'],
-              datasets: [{
-                label: 'Today (%)',
-                data: [m.routinePct, m.nutritionPct, m.studyPct, m.mindsetPct, m.disciplinePct],
-                backgroundColor: 'rgba(16, 185, 129, 0.22)',
-                borderColor: '#10b981',
-                borderWidth: 2,
-                pointBackgroundColor: '#10b981'
-              }]
+        const rCtx = document.getElementById('radarChart').getContext('2d');
+        if (radarChartInst) radarChartInst.destroy();
+        radarChartInst = new Chart(rCtx, {
+          type: 'radar',
+          data: {
+            labels: ['Routine', 'Nutrition', 'K8s CKA', 'Mindset', 'Discipline'],
+            datasets: [{
+              label: 'Today (%)',
+              data: [sc.routinePct, sc.nutritionPct, sc.studyPct, sc.mindsetPct, sc.disciplinePct],
+              backgroundColor: 'rgba(15, 118, 110, 0.22)',
+              borderColor: '#0f766e',
+              pointBackgroundColor: '#0f766e',
+              borderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              r: {
+                min: 0,
+                max: 100,
+                ticks: { display: false, stepSize: 25 },
+                grid: { color: gridColor },
+                angleLines: { color: gridColor },
+                pointLabels: { color: textColor, font: { size: 11, weight: '600' } }
+              }
             },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              scales: {
-                r: {
-                  min: 0, max: 100,
-                  ticks: { stepSize: 25, color: textColor, backdropColor: 'transparent' },
-                  grid: { color: gridColor },
-                  angleLines: { color: gridColor },
-                  pointLabels: { color: textColor, font: { size: 11, weight: '600' } }
-                }
-              },
-              plugins: { legend: { display: false } }
-            }
-          });
-
-          const mon = getMondayOfWeek(d);
-          const labels = [];
-          const routineArr = [];
-          const nutArr = [];
-          const tbody = document.getElementById('weekly-table-body');
-          tbody.innerHTML = '';
-
-          for (let i = 0; i < 7; i++) {
-            const cur = new Date(mon);
-            cur.setDate(mon.getDate() + i);
-            const iso = formatISO(cur);
-            const dayShort = cur.toLocaleDateString('en-US', { weekday: 'short' });
-            const dm = computeDayMetrics(iso);
-            const nInfo = NUMEROLOGY_BY_DAY[cur.getDay()];
-            labels.push(dayShort);
-            routineArr.push(dm.routinePct);
-            nutArr.push(dm.nutritionPct);
-
-            const isSel = iso === d;
-            const tr = document.createElement('tr');
-            tr.className = isSel ? 'bg-emerald-50/70 dark:bg-emerald-950/30 font-semibold' : '';
-            tr.innerHTML = `
-              <td class="py-2 pr-3 whitespace-nowrap">${dayShort} <span class="text-slate-400 font-normal">${iso.slice(5)}</span></td>
-              <td class="py-2 pr-3 whitespace-nowrap"><span class="inline-block w-2.5 h-2.5 rounded-full mr-1.5 border border-slate-300 align-middle" style="background:${nInfo.swatch}"></span>${nInfo.dress}</td>
-              <td class="py-2 pr-3">${dm.tDone}/${dm.tTotal} (${dm.routinePct}%)</td>
-              <td class="py-2 pr-3">${dm.mDone}/${dm.mTotal}</td>
-              <td class="py-2 pr-3">${dm.studyMins}m</td>
-              <td class="py-2 pr-3">${dm.hasNum ? '✅' : '—'}</td>
-              <td class="py-2">${dm.hasGrat ? '✅' : '—'}</td>
-            `;
-            tbody.appendChild(tr);
+            plugins: { legend: { display: false } }
           }
+        });
 
-          const sun = new Date(mon);
-          sun.setDate(mon.getDate() + 6);
-          document.getElementById('week-range-label').textContent = `${formatISO(mon).slice(5)} to ${formatISO(sun).slice(5)}`;
+        const mon = getMondayOfWeek(selectedDate);
+        const labels = [];
+        const routineData = [];
+        const mealData = [];
+        for (let i = 0; i < 7; i++) {
+          const cur = new Date(mon);
+          cur.setDate(mon.getDate() + i);
+          const ds = formatDateStr(cur);
+          const s = calcDayScores(ds);
+          labels.push(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i]);
+          routineData.push(s.routinePct);
+          mealData.push(s.nutritionPct);
+        }
 
-          if (weeklyChart) weeklyChart.destroy();
-          weeklyChart = new Chart(document.getElementById('weekly-chart'), {
-            type: 'bar',
-            data: {
-              labels,
-              datasets: [
-                { label: 'Routine %', data: routineArr, backgroundColor: '#10b981', borderRadius: 6 },
-                { label: 'Nutrition %', data: nutArr, backgroundColor: '#3b82f6', borderRadius: 6 }
-              ]
+        const wCtx = document.getElementById('weeklyChart').getContext('2d');
+        if (weeklyChartInst) weeklyChartInst.destroy();
+        weeklyChartInst = new Chart(wCtx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Routine %', data: routineData, backgroundColor: '#0f766e', borderRadius: 5 },
+              { label: 'Nutrition %', data: mealData, backgroundColor: '#d97706', borderRadius: 5 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { color: textColor, font: { size: 10 } } },
+              x: { grid: { display: false }, ticks: { color: textColor, font: { size: 11 } } }
             },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              scales: {
-                y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { color: textColor } },
-                x: { grid: { display: false }, ticks: { color: textColor } }
-              },
-              plugins: { legend: { labels: { color: textColor, boxWidth: 12 } } }
-            }
-          });
+            plugins: { legend: { labels: { color: textColor, boxWidth: 12, font: { size: 11 } } } }
+          }
+        });
+      }
+
+      function renderWeeklyTable() {
+        const mon = getMondayOfWeek(selectedDate);
+        const sun = new Date(mon);
+        sun.setDate(mon.getDate() + 6);
+        document.getElementById('weekRangeLabel').textContent = `${formatDateStr(mon)} to ${formatDateStr(sun)}`;
+
+        const tbody = document.getElementById('weeklyTableBody');
+        tbody.innerHTML = '';
+        const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        for (let i = 0; i < 7; i++) {
+          const cur = new Date(mon);
+          cur.setDate(mon.getDate() + i);
+          const ds = formatDateStr(cur);
+          const s = calcDayScores(ds);
+          const tr = document.createElement('tr');
+          tr.className = 'border-b' + (ds === selectedDate ? ' bg-teal-50/70 dark:bg-teal-950/30 font-semibold' : '');
+          tr.style.borderColor = 'var(--border)';
+          tr.innerHTML = `
+            <td class="py-2 pr-2">${dayNames[i]} <span class="text-muted">(${ds.slice(5)})</span></td>
+            <td class="py-2 pr-2">${isWeekend(ds) ? 'Family' : 'Weekday'}</td>
+            <td class="py-2 pr-2">${s.tDone}/${s.schedLen} (${s.routinePct}%)</td>
+            <td class="py-2 pr-2">${s.mDone}/${state.meals.length}</td>
+            <td class="py-2 pr-2">${s.mins}m</td>
+            <td class="py-2 pr-2">${s.jHas ? '✓ Closed' : '—'}</td>
+            <td class="py-2">${s.qClean}/${state.quits.length}</td>
+          `;
+          tbody.appendChild(tr);
         }
       }
 
-      function renderDailyTasks() {
-        const d = state.selectedDate;
-        const dow = parseISO(d).getDay();
-        const numInfo = NUMEROLOGY_BY_DAY[dow];
-        document.getElementById('daily-dress-swatch').style.backgroundColor = numInfo.swatch;
-        document.getElementById('daily-dress-line').textContent = `${numInfo.day} Dress Code: ${numInfo.dress} (Avoid Indigo)`;
-        document.getElementById('daily-num-line').textContent = numInfo.cue;
+      function renderBlueprint() {
+        document.getElementById('flowTodayMins').textContent = String(state.flowMins[selectedDate] || 0);
+        const sLog = state.sankalpaLogs[selectedDate] || {};
+        const doneCount = state.sankalpas.filter(s => sLog[s.id]).length;
+        document.getElementById('sankalpaScorePill').textContent = `${doneCount} / ${state.sankalpas.length} Today`;
 
-        const toggleBtn = document.getElementById('toggle-all-tasks');
-        toggleBtn.textContent = state.showAllTasks ? 'Showing All (Mon–Sun)' : 'Show All (Mon–Sun)';
-
-        const tLog = state.taskLogs[d] || {};
-        const visible = state.tasks
-          .filter(t => state.showAllTasks || isTaskScheduledForDate(t, d))
-          .slice()
-          .sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
-
-        const container = document.getElementById('task-list');
-        container.innerHTML = '';
-        if (!visible.length) {
-          container.innerHTML = '<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 text-center text-sm text-slate-500">No tasks scheduled for this day. Add one above!</div>';
-          return;
-        }
-
-        const dayBadges = { weekday: 'Mon–Fri', weekend: 'Sat–Sun', everyday: 'Every Day', mon: 'Mon', thu: 'Thu', sat: 'Sat' };
-        visible.forEach(task => {
-          const checked = Boolean(tLog[task.id]);
-          const timeText = task.time
-            ? (task.endTime ? `${formatTime12(task.time)} – ${formatTime12(task.endTime)}` : formatTime12(task.time))
-            : 'All Day';
-
+        const sList = document.getElementById('sankalpaList');
+        sList.innerHTML = '';
+        state.sankalpas.forEach((s, idx) => {
+          const checked = Boolean(sLog[s.id]);
           const row = document.createElement('div');
-          row.className = `rounded-2xl border p-3.5 flex items-center justify-between gap-3 transition ${
-            checked
-              ? 'bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900'
-              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
-          }`;
+          row.className = 'card-muted p-3 flex items-start gap-3';
           row.innerHTML = `
-            <label class="flex items-center gap-3 flex-1 cursor-pointer">
-              <input type="checkbox" data-task-id="${task.id}" ${checked ? 'checked' : ''} class="task-cb w-5 h-5 rounded accent-emerald-600 cursor-pointer shrink-0" />
+            <input type="checkbox" ${checked ? 'checked' : ''} data-sankalpa="${s.id}" class="mt-1 w-4 h-4 accent-teal-600 cursor-pointer" />
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold ${checked ? 'line-through text-muted' : ''}">${idx + 1}. ${s.title}</p>
+              <p class="text-xs text-muted mt-0.5">${s.desc}</p>
+            </div>
+          `;
+          sList.appendChild(row);
+        });
+
+        const sgList = document.getElementById('sanghaList');
+        sgList.innerHTML = '';
+        DEFAULT_SANGHA.forEach(item => {
+          const checked = Boolean(state.sanghaChecks[item.id]);
+          const row = document.createElement('label');
+          row.className = 'card-muted p-2.5 flex items-start gap-2.5 cursor-pointer';
+          row.innerHTML = `
+            <input type="checkbox" ${checked ? 'checked' : ''} data-sangha="${item.id}" class="mt-0.5 w-4 h-4 accent-teal-600" />
+            <span class="text-xs ${checked ? 'line-through text-muted' : ''}">${item.text}</span>
+          `;
+          sgList.appendChild(row);
+        });
+
+        const rList = document.getElementById('roadmapList');
+        rList.innerHTML = '';
+        DEFAULT_ROADMAP.forEach(item => {
+          const checked = Boolean(state.roadmapChecks[item.id]);
+          const row = document.createElement('label');
+          row.className = 'card-muted p-2.5 flex items-start gap-2.5 cursor-pointer';
+          row.innerHTML = `
+            <input type="checkbox" ${checked ? 'checked' : ''} data-roadmap="${item.id}" class="mt-0.5 w-4 h-4 accent-amber-600" />
+            <div class="text-xs">
+              <span class="font-bold text-teal-700 dark:text-teal-400">${item.phase}:</span>
+              <span class="${checked ? 'line-through text-muted' : ''}"> ${item.text}</span>
+            </div>
+          `;
+          rList.appendChild(row);
+        });
+      }
+
+      function renderTasks() {
+        const list = document.getElementById('tasksList');
+        list.innerHTML = '';
+        const items = taskFilterMode === 'today' ? getScheduledTasks(selectedDate) : state.tasks;
+        const tLog = state.taskLogs[selectedDate] || {};
+        items.forEach(task => {
+          const done = Boolean(tLog[task.id]);
+          const streak = getTaskStreak(task);
+          const tagLabel = task.days === 'everyday' ? 'Every Day' : task.days === 'weekend' ? 'Sat–Sun' : 'Mon–Fri';
+          const row = document.createElement('div');
+          row.className = 'card-muted p-3 flex items-center justify-between gap-2';
+          row.innerHTML = `
+            <label class="flex items-start gap-3 flex-1 cursor-pointer min-w-0">
+              <input type="checkbox" ${done ? 'checked' : ''} data-task="${task.id}" class="mt-0.5 w-4 h-4 accent-teal-600 shrink-0" />
               <div class="min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${timeText}</span>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${dayBadges[task.days] || task.days}</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-200">${task.time || 'Anytime'}</span>
+                  <span class="text-[10px] font-semibold text-muted">${tagLabel}</span>
                 </div>
-                <p class="text-sm font-semibold mt-1 ${checked ? 'line-through text-slate-400' : ''}">${task.title}</p>
+                <p class="text-sm font-medium mt-1 ${done ? 'line-through text-muted' : ''}">${task.title}</p>
               </div>
             </label>
-            <button data-del-task="${task.id}" type="button" class="del-task-btn text-xs text-slate-400 hover:text-rose-500 px-2 py-1" title="Delete task">✕</button>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-bold text-amber-600">🔥 ${streak}d</span>
+              <button type="button" data-del-task="${task.id}" class="text-xs text-muted hover:text-rose-600 px-1" title="Remove">✕</button>
+            </div>
           `;
-          container.appendChild(row);
+          list.appendChild(row);
         });
       }
 
-      function renderCKA() {
-        const d = state.selectedDate;
-        document.getElementById('cka-today-mins').textContent = `${state.studyLogs[d] || 0} min`;
-        const doneCount = state.ckaTopics.filter(c => c.doneDate).length;
-        const pct = state.ckaTopics.length ? Math.round((doneCount / state.ckaTopics.length) * 100) : 0;
-        document.getElementById('cka-mastery-pct').textContent = `${pct}% (${doneCount}/${state.ckaTopics.length})`;
+      function renderCka() {
+        const filter = document.getElementById('ckaFilter').value;
+        const doneTotal = state.ckaTopics.filter(t => state.ckaDone[t.id]).length;
+        const pct = state.ckaTopics.length ? Math.round((doneTotal / state.ckaTopics.length) * 100) : 0;
+        document.getElementById('ckaProgressBadge').textContent = `${pct}% Mastered (${doneTotal}/${state.ckaTopics.length})`;
+        document.getElementById('ckaProgressBar').style.width = `${pct}%`;
 
-        document.querySelectorAll('.cka-filter').forEach(btn => {
-          const active = btn.dataset.ckafilter === state.ckaFilter;
-          btn.className = active
-            ? 'cka-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-emerald-600'
-            : 'cka-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
-        });
-
-        const filtered = state.ckaTopics.filter(t => {
-          if (state.ckaFilter === 'pending') return !t.doneDate;
-          if (state.ckaFilter === 'done') return Boolean(t.doneDate);
-          return true;
-        });
-
-        const grouped = {};
-        filtered.forEach(t => {
-          if (!grouped[t.domain]) grouped[t.domain] = [];
-          grouped[t.domain].push(t);
-        });
-
-        const container = document.getElementById('cka-list');
-        container.innerHTML = '';
-        const domains = Object.keys(grouped);
-        if (!domains.length) {
-          container.innerHTML = '<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 text-center text-sm text-slate-500">No CKA topics match this filter.</div>';
-          return;
-        }
-
-        domains.forEach(domain => {
-          const card = document.createElement('div');
-          card.className = 'rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-2.5';
-          const header = `<h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">${domain}</h3>`;
-          const rows = grouped[domain].map(t => `
-            <div class="flex items-center justify-between gap-2 py-1.5 border-t border-slate-100 dark:border-slate-800/70">
-              <label class="flex items-center gap-3 flex-1 cursor-pointer">
-                <input type="checkbox" data-cka-id="${t.id}" ${t.doneDate ? 'checked' : ''} class="cka-cb w-4 h-4 accent-emerald-600 cursor-pointer shrink-0" />
-                <span class="text-sm font-medium ${t.doneDate ? 'line-through text-slate-400' : ''}">${t.title}</span>
-              </label>
-              <div class="flex items-center gap-2">
-                ${t.doneDate ? `<span class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">${t.doneDate}</span>` : ''}
-                <button data-del-cka="${t.id}" type="button" class="del-cka-btn text-xs text-slate-400 hover:text-rose-500 px-1.5">✕</button>
+        const list = document.getElementById('ckaList');
+        list.innerHTML = '';
+        state.ckaTopics.forEach(item => {
+          const doneDate = state.ckaDone[item.id];
+          if (filter === 'pending' && doneDate) return;
+          if (filter === 'done' && !doneDate) return;
+          const row = document.createElement('label');
+          row.className = 'card-muted p-3 flex items-start justify-between gap-2 cursor-pointer';
+          row.innerHTML = `
+            <div class="flex items-start gap-2.5 min-w-0">
+              <input type="checkbox" ${doneDate ? 'checked' : ''} data-cka="${item.id}" class="mt-0.5 w-4 h-4 accent-teal-600 shrink-0" />
+              <div class="min-w-0">
+                <p class="text-[11px] font-bold text-teal-700 dark:text-teal-400">${item.domain}</p>
+                <p class="text-sm ${doneDate ? 'line-through text-muted' : ''}">${item.topic}</p>
               </div>
             </div>
-          `).join('');
-          card.innerHTML = header + rows;
-          container.appendChild(card);
+            <span class="text-[11px] text-muted shrink-0">${doneDate ? `✓ ${doneDate}` : 'Pending'}</span>
+          `;
+          list.appendChild(row);
         });
       }
 
       function renderNutrition() {
-        const d = state.selectedDate;
-        document.getElementById('weight-input').value = state.weights[d] || '';
-        const mLog = state.mealLogs[d] || {};
-        const sorted = state.meals.slice().sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
-        const container = document.getElementById('meal-list');
-        container.innerHTML = '';
-
-        sorted.forEach(meal => {
-          const checked = Boolean(mLog[meal.id]);
-          const row = document.createElement('div');
-          row.className = `rounded-2xl border p-3.5 flex items-center justify-between gap-3 transition ${
-            checked
-              ? 'bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900'
-              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
-          }`;
+        document.getElementById('weightInput').value = state.weights[selectedDate] || '';
+        const mLog = state.mealLogs[selectedDate] || {};
+        const list = document.getElementById('mealsList');
+        list.innerHTML = '';
+        state.meals.forEach(meal => {
+          const done = Boolean(mLog[meal.id]);
+          const row = document.createElement('label');
+          row.className = 'card-muted p-3 flex items-center gap-3 cursor-pointer';
           row.innerHTML = `
-            <label class="flex items-center gap-3 flex-1 cursor-pointer">
-              <input type="checkbox" data-meal-id="${meal.id}" ${checked ? 'checked' : ''} class="meal-cb w-5 h-5 accent-emerald-600 cursor-pointer shrink-0" />
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${formatTime12(meal.time)}</span>
-                  <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">${meal.label || 'Meal'}</span>
-                </div>
-                <p class="text-sm mt-1 ${checked ? 'line-through text-slate-400' : ''}">${meal.desc}</p>
-              </div>
-            </label>
-            <button data-del-meal="${meal.id}" type="button" class="del-meal-btn text-xs text-slate-400 hover:text-rose-500 px-2 py-1">✕</button>
+            <input type="checkbox" ${done ? 'checked' : ''} data-meal="${meal.id}" class="w-4 h-4 accent-teal-600 shrink-0" />
+            <div class="min-w-0">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">${meal.time}</span>
+              <p class="text-sm mt-1 ${done ? 'line-through text-muted' : ''}">${meal.title}</p>
+            </div>
           `;
-          container.appendChild(row);
+          list.appendChild(row);
         });
       }
 
-      function renderNightRitual() {
-        const d = state.selectedDate;
-        const gText = state.gratitudeLogs[d] || '';
-        document.getElementById('gratitude-input').value = gText;
-        document.getElementById('gratitude-status').textContent = gText.trim() ? 'Saved ✓' : 'Not saved yet';
+      function renderNight() {
+        const j = state.journals[selectedDate] || {};
+        document.getElementById('journalWins').value = j.wins || '';
+        document.getElementById('journalGratitude').value = j.gratitude || '';
+        document.getElementById('journalOpenLoops').value = j.openLoops || '';
+        document.getElementById('surrenderDayCheck').checked = Boolean(j.surrendered);
+        document.getElementById('journalSavedHint').textContent = (j.wins || j.gratitude || j.openLoops)
+          ? `Saved for ${selectedDate}.`
+          : `No entry saved yet for ${selectedDate}.`;
 
-        const bDone = Boolean(state.budgetLogs[d]);
-        const bBtn = document.getElementById('budget-check-btn');
-        bBtn.textContent = bDone ? '✓ Expenses Tracked & On Budget' : 'Mark Budget Checked Today';
-        bBtn.className = bDone
-          ? 'w-full py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white transition'
-          : 'w-full py-2.5 rounded-xl text-xs font-bold bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white transition';
+        const affLog = state.affirmationLogs[selectedDate] || {};
+        const doneCount = DEFAULT_AFFIRMATIONS.filter((_, i) => affLog[i]).length;
+        document.getElementById('affCountBadge').textContent = `${doneCount} / 15`;
 
-        const affLog = state.affLogs[d] || {};
-        const doneCnt = state.affirmations.filter(a => affLog[a.id]).length;
-        document.getElementById('aff-count-label').textContent = `${doneCnt} / ${state.affirmations.length}`;
-
-        const container = document.getElementById('affirmations-list');
-        container.innerHTML = '';
+        const list = document.getElementById('affirmationsList');
+        list.innerHTML = '';
         let lastCat = '';
-        state.affirmations.forEach((a, idx) => {
-          if (a.cat !== lastCat) {
-            lastCat = a.cat;
-            const heading = document.createElement('h3');
-            heading.className = 'text-xs font-bold text-slate-700 dark:text-slate-200 pt-2 first:pt-0';
-            heading.textContent = a.cat;
-            container.appendChild(heading);
+        DEFAULT_AFFIRMATIONS.forEach((item, idx) => {
+          if (item.cat !== lastCat) {
+            lastCat = item.cat;
+            const h = document.createElement('p');
+            h.className = 'text-xs font-bold text-teal-700 dark:text-teal-400 pt-2';
+            h.textContent = item.cat;
+            list.appendChild(h);
           }
-          const checked = Boolean(affLog[a.id]);
-          const row = document.createElement('div');
-          row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40';
+          const checked = Boolean(affLog[idx]);
+          const row = document.createElement('label');
+          row.className = 'card-muted p-2.5 flex items-start gap-2.5 cursor-pointer';
           row.innerHTML = `
-            <label class="flex items-start gap-3 flex-1 cursor-pointer">
-              <input type="checkbox" data-aff-id="${a.id}" ${checked ? 'checked' : ''} class="aff-cb w-4 h-4 mt-0.5 accent-emerald-600 shrink-0" />
-              <span class="text-xs sm:text-sm leading-relaxed ${checked ? 'line-through text-slate-400' : ''}">${idx + 1}. ${a.text}</span>
-            </label>
-            <button data-edit-aff="${a.id}" type="button" class="edit-aff-btn text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline px-2 shrink-0">Edit</button>
+            <input type="checkbox" ${checked ? 'checked' : ''} data-aff="${idx}" class="mt-0.5 w-4 h-4 accent-teal-600 shrink-0" />
+            <span class="text-xs sm:text-sm ${checked ? 'line-through text-muted' : ''}">${item.text}</span>
           `;
-          container.appendChild(row);
+          list.appendChild(row);
         });
       }
 
-      function renderQuitHabits() {
-        const d = state.selectedDate;
-        const container = document.getElementById('quit-list');
-        container.innerHTML = '';
-
-        state.quitHabits.forEach(q => {
-          const logs = q.logs || {};
-          const todayStatus = logs[d] || '';
-          let streak = 0;
-          const cur = parseISO(d);
-          for (let i = 0; i < 365; i++) {
-            const iso = formatISO(cur);
-            if (logs[iso] === 'clean') { streak++; cur.setDate(cur.getDate() - 1); }
-            else break;
-          }
-
+      function renderQuit() {
+        const qLogToday = state.quitLogs[selectedDate] || {};
+        const list = document.getElementById('quitList');
+        list.innerHTML = '';
+        state.quits.forEach(q => {
+          const status = qLogToday[q.id] || '';
+          let cleanDays = 0;
           let dotsHtml = '';
           for (let i = 6; i >= 0; i--) {
-            const dt = parseISO(d);
-            dt.setDate(dt.getDate() - i);
-            const iso = formatISO(dt);
-            const st = logs[iso];
-            const col = st === 'clean' ? 'bg-emerald-500' : st === 'slip' ? 'bg-rose-500' : 'bg-slate-200 dark:bg-slate-700';
-            dotsHtml += `<span title="${iso}" class="w-3.5 h-3.5 rounded-full ${col}"></span>`;
+            const d = parseDate(selectedDate);
+            d.setDate(d.getDate() - i);
+            const ds = formatDateStr(d);
+            const st = (state.quitLogs[ds] || {})[q.id];
+            const cls = st === 'clean' ? 'bg-emerald-500' : st === 'slip' ? 'bg-rose-500' : 'bg-slate-300 dark:bg-slate-600';
+            if (st === 'clean') cleanDays++;
+            dotsHtml += `<span class="w-3 h-3 rounded-full inline-block ${cls}" title="${ds}: ${st || 'unlogged'}"></span>`;
           }
-
           const card = document.createElement('div');
-          card.className = 'rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3';
+          card.className = 'card-muted p-3.5 flex flex-wrap items-center justify-between gap-3';
           card.innerHTML = `
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <h3 class="text-base font-bold">${q.name}</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Replace with: ${q.replace || 'Healthy routine'}</p>
+            <div class="min-w-0">
+              <p class="text-sm font-bold">${q.title}</p>
+              <p class="text-xs text-muted mt-0.5">Healthy swap: ${q.replacement}</p>
+              <div class="flex items-center gap-1.5 mt-2">
+                <span class="text-[11px] text-muted mr-1">Last 7d:</span>
+                ${dotsHtml}
+                <span class="text-[11px] font-bold text-emerald-600 ml-1">${cleanDays}/7 clean</span>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">${streak}d clean</span>
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-[11px] text-slate-400">Last 7d:</span>
-              <div class="flex gap-1.5">${dotsHtml}</div>
-            </div>
-            <div class="flex items-center gap-2 pt-1">
-              <button data-quit-id="${q.id}" data-quit-val="clean" type="button" class="quit-log-btn flex-1 py-2 rounded-xl text-xs font-bold transition ${todayStatus === 'clean' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'}">✓ Stayed Clean</button>
-              <button data-quit-id="${q.id}" data-quit-val="slip" type="button" class="quit-log-btn flex-1 py-2 rounded-xl text-xs font-bold transition ${todayStatus === 'slip' ? 'bg-rose-600 text-white' : 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800'}">Slipped</button>
-              <button data-del-quit="${q.id}" type="button" class="del-quit-btn px-2.5 py-2 text-xs text-slate-400 hover:text-rose-500">✕</button>
+              <button type="button" data-quit="${q.id}" data-val="clean" class="px-3 py-1.5 rounded-lg text-xs font-bold ${status === 'clean' ? 'bg-emerald-600 text-white' : 'border'}" style="${status === 'clean' ? '' : 'border-color: var(--border);'}">Stayed Clean</button>
+              <button type="button" data-quit="${q.id}" data-val="slip" class="px-3 py-1.5 rounded-lg text-xs font-bold ${status === 'slip' ? 'bg-rose-600 text-white' : 'border'}" style="${status === 'slip' ? '' : 'border-color: var(--border);'}">Slipped</button>
             </div>
           `;
-          container.appendChild(card);
+          list.appendChild(card);
         });
       }
 
       function renderAll() {
         applyTheme();
         renderHeader();
-        if (state.activeTab === 'dashboard') renderDashboard();
-        if (state.activeTab === 'daily') renderDailyTasks();
-        if (state.activeTab === 'cka') renderCKA();
-        if (state.activeTab === 'nutrition') renderNutrition();
-        if (state.activeTab === 'night') renderNightRitual();
-        if (state.activeTab === 'quit') renderQuitHabits();
-        updateTimerUI();
+        renderDashboard();
+        renderBlueprint();
+        renderTasks();
+        renderCka();
+        renderNutrition();
+        renderNight();
+        renderQuit();
+      }
+
+      // Timer helpers
+      function updateTimerDisplay() {
+        const m = String(Math.floor(timerRemSec / 60)).padStart(2, '0');
+        const s = String(timerRemSec % 60).padStart(2, '0');
+        document.getElementById('flowTimerDisplay').textContent = `${m}:${s}`;
+      }
+
+      function setTimerPreset(mins) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerPresetMins = mins;
+        timerTotalSec = mins * 60;
+        timerRemSec = timerTotalSec;
+        document.getElementById('flowTimerLabel').textContent = mins === 5
+          ? '5-Min Micro-Start (Beat Inertia · aMCC)'
+          : `${mins}-Min Uninterrupted Flow Block`;
+        document.querySelectorAll('.flow-preset').forEach(btn => {
+          const active = Number(btn.dataset.mins) === mins;
+          btn.className = active
+            ? 'flow-preset px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-700 text-white'
+            : 'flow-preset px-2.5 py-1 rounded-lg text-xs font-bold border';
+        });
+        updateTimerDisplay();
       }
 
       // Event Listeners
-      document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+          if (target === 'dashboard') renderDashboard();
+        });
+      });
+
+      document.getElementById('datePicker').addEventListener('change', e => {
+        if (e.target.value) {
+          selectedDate = e.target.value;
+          renderAll();
+        }
+      });
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
         saveState();
         renderAll();
       });
 
-      document.getElementById('nav-tabs').addEventListener('click', e => {
-        const btn = e.target.closest('.tab-btn');
-        if (!btn) return;
-        state.activeTab = btn.dataset.tab;
+      document.getElementById('toggleSigBtn').addEventListener('click', () => {
+        state.sigDates[selectedDate] = !state.sigDates[selectedDate];
         saveState();
-        renderAll();
+        renderDashboard();
+        showToast(state.sigDates[selectedDate] ? '5-Min Name Practice logged!' : 'Practice unmarked.');
       });
 
-      document.getElementById('date-picker').addEventListener('change', e => {
-        if (!e.target.value) return;
-        state.selectedDate = e.target.value;
-        saveState();
-        renderAll();
+      document.querySelectorAll('.flow-preset').forEach(btn => {
+        btn.addEventListener('click', () => setTimerPreset(Number(btn.dataset.mins)));
       });
 
-      document.getElementById('prev-day-btn').addEventListener('click', () => {
-        const dt = parseISO(state.selectedDate);
-        dt.setDate(dt.getDate() - 1);
-        state.selectedDate = formatISO(dt);
-        saveState();
-        renderAll();
-      });
-
-      document.getElementById('next-day-btn').addEventListener('click', () => {
-        const dt = parseISO(state.selectedDate);
-        dt.setDate(dt.getDate() + 1);
-        state.selectedDate = formatISO(dt);
-        saveState();
-        renderAll();
-      });
-
-      document.getElementById('today-btn').addEventListener('click', () => {
-        state.selectedDate = todayISO();
-        saveState();
-        renderAll();
-      });
-
-      document.getElementById('dash-num-toggle').addEventListener('click', () => {
-        const d = state.selectedDate;
-        state.numerologyLogs[d] = !state.numerologyLogs[d];
-        saveState();
-        renderAll();
-        showToast(state.numerologyLogs[d] ? 'Numerology habit completed!' : 'Unmarked');
-      });
-
-      document.getElementById('dash-name-toggle').addEventListener('click', () => {
-        const d = state.selectedDate;
-        if (!state.namePracticeLogs) state.namePracticeLogs = {};
-        state.namePracticeLogs[d] = !state.namePracticeLogs[d];
-        saveState();
-        renderAll();
-        showToast(state.namePracticeLogs[d] ? '5-min Name & Signature practice logged!' : 'Unmarked');
-      });
-
-      document.getElementById('toggle-all-tasks').addEventListener('click', () => {
-        state.showAllTasks = !state.showAllTasks;
-        saveState();
-        renderDailyTasks();
-      });
-
-      document.getElementById('add-task-form').addEventListener('submit', e => {
-        e.preventDefault();
-        const title = document.getElementById('task-title').value.trim();
-        if (!title) return;
-        state.tasks.push({
-          id: 't_' + Date.now(),
-          time: document.getElementById('task-time').value,
-          endTime: document.getElementById('task-end-time').value,
-          title,
-          days: document.getElementById('task-days').value
-        });
-        document.getElementById('task-title').value = '';
-        saveState();
-        renderDailyTasks();
-        showToast('Task added!');
-      });
-
-      document.getElementById('task-list').addEventListener('click', e => {
-        const cb = e.target.closest('.task-cb');
-        if (cb) {
-          const d = state.selectedDate;
-          if (!state.taskLogs[d]) state.taskLogs[d] = {};
-          state.taskLogs[d][cb.dataset.taskId] = cb.checked;
-          saveState();
-          renderDailyTasks();
-          return;
-        }
-        const del = e.target.closest('.del-task-btn');
-        if (del) {
-          state.tasks = state.tasks.filter(t => t.id !== del.dataset.delTask);
-          saveState();
-          renderDailyTasks();
-        }
-      });
-
-      // CKA Timer & List
-      document.querySelectorAll('.timer-preset').forEach(btn => {
-        btn.addEventListener('click', () => {
-          clearInterval(timerInterval);
-          timerInterval = null;
-          timerTotalSec = Number(btn.dataset.preset) * 60;
-          timerRemainingSec = timerTotalSec;
-          updateTimerUI();
-        });
-      });
-
-      document.getElementById('timer-start-btn').addEventListener('click', () => {
-        if (timerInterval) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-          updateTimerUI();
-          return;
-        }
+      document.getElementById('flowStartBtn').addEventListener('click', () => {
+        if (timerInterval) return;
         timerInterval = setInterval(() => {
-          if (timerRemainingSec > 0) {
-            timerRemainingSec--;
-            updateTimerUI();
+          if (timerRemSec > 0) {
+            timerRemSec--;
+            updateTimerDisplay();
           } else {
             clearInterval(timerInterval);
             timerInterval = null;
-            const mins = Math.round(timerTotalSec / 60);
-            timerRemainingSec = timerTotalSec;
-            addStudyMinutes(mins);
+            state.flowMins[selectedDate] = (state.flowMins[selectedDate] || 0) + timerPresetMins;
+            saveState();
+            renderBlueprint();
+            renderDashboard();
+            showToast(`Logged ${timerPresetMins}m Flow session!`);
           }
         }, 1000);
-        updateTimerUI();
       });
 
-      document.getElementById('timer-reset-btn').addEventListener('click', () => {
+      document.getElementById('flowPauseBtn').addEventListener('click', () => {
         clearInterval(timerInterval);
         timerInterval = null;
-        timerRemainingSec = timerTotalSec;
-        updateTimerUI();
       });
 
-      document.getElementById('log-min-btn').addEventListener('click', () => addStudyMinutes(15));
-
-      document.querySelectorAll('.cka-filter').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.ckaFilter = btn.dataset.ckafilter;
-          saveState();
-          renderCKA();
-        });
+      document.getElementById('flowResetBtn').addEventListener('click', () => {
+        setTimerPreset(timerPresetMins);
       });
 
-      document.getElementById('add-cka-form').addEventListener('submit', e => {
+      document.getElementById('flowLogQuickBtn').addEventListener('click', () => {
+        state.flowMins[selectedDate] = (state.flowMins[selectedDate] || 0) + 15;
+        saveState();
+        renderBlueprint();
+        renderDashboard();
+        showToast('+15 min Focus logged!');
+      });
+
+      document.getElementById('sankalpaList').addEventListener('change', e => {
+        const id = e.target.dataset.sankalpa;
+        if (!id) return;
+        if (!state.sankalpaLogs[selectedDate]) state.sankalpaLogs[selectedDate] = {};
+        state.sankalpaLogs[selectedDate][id] = e.target.checked;
+        saveState();
+        renderBlueprint();
+        renderDashboard();
+      });
+
+      document.getElementById('sanghaList').addEventListener('change', e => {
+        const id = e.target.dataset.sangha;
+        if (!id) return;
+        state.sanghaChecks[id] = e.target.checked;
+        saveState();
+        renderBlueprint();
+      });
+
+      document.getElementById('roadmapList').addEventListener('change', e => {
+        const id = e.target.dataset.roadmap;
+        if (!id) return;
+        state.roadmapChecks[id] = e.target.checked;
+        saveState();
+        renderBlueprint();
+      });
+
+      document.getElementById('filterTodayTasksBtn').addEventListener('click', () => {
+        taskFilterMode = 'today';
+        document.getElementById('filterTodayTasksBtn').className = 'px-3 py-1 rounded-lg text-xs font-bold bg-teal-700 text-white';
+        document.getElementById('filterAllTasksBtn').className = 'px-3 py-1 rounded-lg text-xs font-bold border';
+        renderTasks();
+      });
+
+      document.getElementById('filterAllTasksBtn').addEventListener('click', () => {
+        taskFilterMode = 'all';
+        document.getElementById('filterAllTasksBtn').className = 'px-3 py-1 rounded-lg text-xs font-bold bg-teal-700 text-white';
+        document.getElementById('filterTodayTasksBtn').className = 'px-3 py-1 rounded-lg text-xs font-bold border';
+        renderTasks();
+      });
+
+      document.getElementById('tasksList').addEventListener('change', e => {
+        const id = e.target.dataset.task;
+        if (!id) return;
+        if (!state.taskLogs[selectedDate]) state.taskLogs[selectedDate] = {};
+        state.taskLogs[selectedDate][id] = e.target.checked;
+        saveState();
+        renderTasks();
+        renderDashboard();
+      });
+
+      document.getElementById('tasksList').addEventListener('click', e => {
+        const id = e.target.dataset.delTask;
+        if (!id) return;
+        state.tasks = state.tasks.filter(t => t.id !== id);
+        saveState();
+        renderTasks();
+        renderDashboard();
+        showToast('Task removed.');
+      });
+
+      document.getElementById('addTaskForm').addEventListener('submit', e => {
         e.preventDefault();
-        const title = document.getElementById('cka-topic-input').value.trim();
+        const title = document.getElementById('newTaskTitle').value.trim();
         if (!title) return;
+        state.tasks.push({
+          id: 't_' + Date.now(),
+          time: document.getElementById('newTaskTime').value.trim() || 'Anytime',
+          title,
+          days: document.getElementById('newTaskDays').value
+        });
+        document.getElementById('newTaskTitle').value = '';
+        document.getElementById('newTaskTime').value = '';
+        saveState();
+        renderTasks();
+        renderDashboard();
+        showToast('Task added!');
+      });
+
+      document.getElementById('ckaFilter').addEventListener('change', renderCka);
+
+      document.getElementById('ckaList').addEventListener('change', e => {
+        const id = e.target.dataset.cka;
+        if (!id) return;
+        if (e.target.checked) state.ckaDone[id] = selectedDate;
+        else delete state.ckaDone[id];
+        saveState();
+        renderCka();
+      });
+
+      document.getElementById('addCkaForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const topic = document.getElementById('newCkaTopic').value.trim();
+        if (!topic) return;
         state.ckaTopics.push({
           id: 'c_' + Date.now(),
-          domain: document.getElementById('cka-domain-select').value,
-          title,
-          doneDate: ''
+          domain: document.getElementById('newCkaDomain').value,
+          topic
         });
-        document.getElementById('cka-topic-input').value = '';
+        document.getElementById('newCkaTopic').value = '';
         saveState();
-        renderCKA();
+        renderCka();
         showToast('CKA topic added!');
       });
 
-      document.getElementById('cka-list').addEventListener('click', e => {
-        const cb = e.target.closest('.cka-cb');
-        if (cb) {
-          const item = state.ckaTopics.find(c => c.id === cb.dataset.ckaId);
-          if (item) {
-            item.doneDate = cb.checked ? state.selectedDate : '';
-            saveState();
-            renderCKA();
-          }
-          return;
-        }
-        const del = e.target.closest('.del-cka-btn');
-        if (del) {
-          state.ckaTopics = state.ckaTopics.filter(c => c.id !== del.dataset.delCka);
-          saveState();
-          renderCKA();
-        }
-      });
-
-      // Nutrition
-      document.getElementById('weight-form').addEventListener('submit', e => {
-        e.preventDefault();
-        const val = document.getElementById('weight-input').value.trim();
-        state.weights[state.selectedDate] = val;
-        saveState();
-        showToast(val ? `Saved weight: ${val} kg` : 'Weight cleared');
-      });
-
-      document.getElementById('add-meal-form').addEventListener('submit', e => {
-        e.preventDefault();
-        const desc = document.getElementById('meal-desc').value.trim();
-        if (!desc) return;
-        state.meals.push({
-          id: 'm_' + Date.now(),
-          time: document.getElementById('meal-time').value,
-          label: document.getElementById('meal-label').value.trim() || 'Meal',
-          desc
-        });
-        document.getElementById('meal-desc').value = '';
-        document.getElementById('meal-label').value = '';
+      document.getElementById('mealsList').addEventListener('change', e => {
+        const id = e.target.dataset.meal;
+        if (!id) return;
+        if (!state.mealLogs[selectedDate]) state.mealLogs[selectedDate] = {};
+        state.mealLogs[selectedDate][id] = e.target.checked;
         saveState();
         renderNutrition();
-        showToast('Meal added!');
+        renderDashboard();
       });
 
-      document.getElementById('meal-list').addEventListener('click', e => {
-        const cb = e.target.closest('.meal-cb');
-        if (cb) {
-          const d = state.selectedDate;
-          if (!state.mealLogs[d]) state.mealLogs[d] = {};
-          state.mealLogs[d][cb.dataset.mealId] = cb.checked;
-          saveState();
-          renderNutrition();
-          return;
-        }
-        const del = e.target.closest('.del-meal-btn');
-        if (del) {
-          state.meals = state.meals.filter(m => m.id !== del.dataset.delMeal);
-          saveState();
-          renderNutrition();
-        }
-      });
-
-      // Night Ritual
-      document.getElementById('save-gratitude-btn').addEventListener('click', () => {
-        state.gratitudeLogs[state.selectedDate] = document.getElementById('gratitude-input').value.trim();
+      document.getElementById('saveWeightBtn').addEventListener('click', () => {
+        const val = document.getElementById('weightInput').value.trim();
+        state.weights[selectedDate] = val;
         saveState();
-        renderNightRitual();
-        showToast('Gratitude saved!');
+        showToast(val ? `Weight ${val} kg saved.` : 'Weight cleared.');
       });
 
-      document.getElementById('budget-check-btn').addEventListener('click', () => {
-        const d = state.selectedDate;
-        state.budgetLogs[d] = !state.budgetLogs[d];
+      document.getElementById('saveJournalBtn').addEventListener('click', () => {
+        state.journals[selectedDate] = {
+          wins: document.getElementById('journalWins').value.trim(),
+          gratitude: document.getElementById('journalGratitude').value.trim(),
+          openLoops: document.getElementById('journalOpenLoops').value.trim(),
+          surrendered: document.getElementById('surrenderDayCheck').checked
+        };
         saveState();
-        renderNightRitual();
+        renderNight();
+        renderDashboard();
+        showToast('2027 Open-Loop Entry saved!');
       });
 
-      document.getElementById('affirmations-list').addEventListener('click', e => {
-        const cb = e.target.closest('.aff-cb');
-        if (cb) {
-          const d = state.selectedDate;
-          if (!state.affLogs[d]) state.affLogs[d] = {};
-          state.affLogs[d][cb.dataset.affId] = cb.checked;
-          saveState();
-          renderNightRitual();
-          return;
-        }
-        const editBtn = e.target.closest('.edit-aff-btn');
-        if (editBtn) {
-          const item = state.affirmations.find(a => a.id === editBtn.dataset.editAff);
-          if (!item) return;
-          const row = editBtn.closest('div');
-          row.innerHTML = `
-            <input type="text" value="${item.text.replace(/"/g, '&quot;')}" class="aff-edit-input flex-1 px-2.5 py-1.5 rounded-lg border border-blue-400 bg-white dark:bg-slate-900 text-xs sm:text-sm" />
-            <button data-save-aff="${item.id}" type="button" class="save-aff-btn px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Save</button>
-          `;
-          return;
-        }
-        const saveBtn = e.target.closest('.save-aff-btn');
-        if (saveBtn) {
-          const row = saveBtn.closest('div');
-          const val = row.querySelector('.aff-edit-input').value.trim();
-          const item = state.affirmations.find(a => a.id === saveBtn.dataset.saveAff);
-          if (item && val) {
-            item.text = val;
-            saveState();
-          }
-          renderNightRitual();
-          showToast('Affirmation updated!');
-        }
-      });
-
-      // Quit Habits
-      document.getElementById('add-quit-form').addEventListener('submit', e => {
-        e.preventDefault();
-        const name = document.getElementById('quit-name').value.trim();
-        if (!name) return;
-        state.quitHabits.push({
-          id: 'q_' + Date.now(),
-          name,
-          replace: document.getElementById('quit-replace').value.trim(),
-          logs: {}
-        });
-        document.getElementById('quit-name').value = '';
-        document.getElementById('quit-replace').value = '';
+      document.getElementById('surrenderDayCheck').addEventListener('change', () => {
+        if (!state.journals[selectedDate]) state.journals[selectedDate] = {};
+        state.journals[selectedDate].surrendered = document.getElementById('surrenderDayCheck').checked;
         saveState();
-        renderQuitHabits();
-        showToast('Quit habit added!');
+        renderDashboard();
       });
 
-      document.getElementById('quit-list').addEventListener('click', e => {
-        const logBtn = e.target.closest('.quit-log-btn');
-        if (logBtn) {
-          const q = state.quitHabits.find(x => x.id === logBtn.dataset.quitId);
-          if (q) {
-            if (!q.logs) q.logs = {};
-            q.logs[state.selectedDate] = logBtn.dataset.quitVal;
-            saveState();
-            renderQuitHabits();
-          }
-          return;
-        }
-        const del = e.target.closest('.del-quit-btn');
-        if (del) {
-          state.quitHabits = state.quitHabits.filter(x => x.id !== del.dataset.delQuit);
-          saveState();
-          renderQuitHabits();
-        }
+      document.getElementById('affirmationsList').addEventListener('change', e => {
+        const idx = e.target.dataset.aff;
+        if (idx === undefined) return;
+        if (!state.affirmationLogs[selectedDate]) state.affirmationLogs[selectedDate] = {};
+        state.affirmationLogs[selectedDate][idx] = e.target.checked;
+        saveState();
+        renderNight();
+        renderDashboard();
       });
 
-      // Export / Import Backup
-      document.getElementById('export-btn').addEventListener('click', () => {
+      document.getElementById('quitList').addEventListener('click', e => {
+        const id = e.target.dataset.quit;
+        const val = e.target.dataset.val;
+        if (!id || !val) return;
+        if (!state.quitLogs[selectedDate]) state.quitLogs[selectedDate] = {};
+        state.quitLogs[selectedDate][id] = val;
+        saveState();
+        renderQuit();
+        renderDashboard();
+      });
+
+      document.getElementById('exportBackupBtn').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `habit-hub-backup-${todayISO()}.json`;
-        document.body.appendChild(a);
+        a.download = `habit-hub-2027-backup-${selectedDate}.json`;
         a.click();
-        a.remove();
         URL.revokeObjectURL(url);
         showToast('Backup exported!');
       });
 
-      document.getElementById('import-input').addEventListener('change', e => {
+      document.getElementById('importBackupInput').addEventListener('change', e => {
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = ev => {
           try {
-            const parsed = JSON.parse(ev.target.result);
-            state = Object.assign(createDefaultState(), parsed);
-            state.tasks = state.tasks.filter(t => !/vcf/i.test(t.title || ''));
-            if (state.activeTab === 'vcf') state.activeTab = 'cka';
+            const imported = JSON.parse(ev.target.result);
+            state = Object.assign(defaultState(), state, imported);
             saveState();
             renderAll();
-            showToast('Backup restored successfully!');
+            showToast('Backup imported successfully!');
           } catch (err) {
             showToast('Invalid backup JSON file.');
           }
@@ -1539,15 +1499,17 @@
         e.target.value = '';
       });
 
-      saveState();
       renderAll();
-      if ('serviceWorker' in navigator && location.protocol === 'https:') {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
-        });
-      }
-
+      updateTimerDisplay();
     })();
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
